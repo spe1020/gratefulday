@@ -34,6 +34,17 @@ describe('extractText', () => {
   });
 });
 
+describe('strip patterns', () => {
+  it('remove inline verse numbers and footnote marks so a multi-verse passage matches', () => {
+    const body = '<p><span class="verse" id="V8">8&#160;</span>Remember the sabbath day, to keep it holy. <span class="verse" id="V9">9&#160;</span>Six days<a href="#FN1" class="notemark">*<span class="popup">note</span></a> shalt thou labour</p>';
+    const entry: SourceEntry = { fetch: '', sha256: '', format: 'html' };
+    const q = 'Remember the sabbath day, to keep it holy. Six days shalt thou labour';
+    expect(verifyQuote(q, extractText(body, entry)).ok).toBe(false);
+    const stripped = extractText(body, { ...entry, strip: ['<span class="verse"[^>]*>[^<]*</span>', '<a [^>]*class="notemark"[^>]*>.*?</span></a>'] });
+    expect(verifyQuote(q, stripped).ok).toBe(true);
+  });
+});
+
 describe('verifyAll', () => {
   const url = 'https://example.org/genesis-1';
   const entry: SourceEntry = { fetch: 'https://example.org/raw', sha256: sha(SOURCE), format: 'text' };

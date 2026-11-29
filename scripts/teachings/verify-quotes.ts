@@ -15,6 +15,7 @@
  *   { "<url>": { "fetch": "<url actually fetched>", "sha256": "<hex sha256 of the fetched body, as UTF-8>",
  *                "format": "text" | "html" | "json", "jsonKey"?: "translation_text", "ocr"?: true } }
  * - sha256 pins the copy. A mismatch fails the item (the edition changed under us).
+ * - strip: apparatus patterns removed after the sha256 check (verse numbers, footnote marks).
  * - ocr: the copy is OCR of a scan, so the loose comparison (no punctuation) decides
  *   and the item's page must have been checked by hand against the image.
  */
@@ -30,6 +31,13 @@ export interface SourceEntry {
   format: 'text' | 'html' | 'json';
   jsonKey?: string;
   ocr?: boolean;
+  /**
+   * Regular expressions (source strings, applied globally) for apparatus to
+   * remove before extraction, such as inline verse numbers and footnote
+   * markers: `<span class="verse"[^>]*>[^<]*</span>`. Each pattern is listed
+   * in the manifest, so a reviewer can see exactly what is removed.
+   */
+  strip?: string[];
 }
 
 export interface Result {
@@ -67,7 +75,9 @@ function collectStrings(v: unknown, out: string[]): void {
   else if (v && typeof v === 'object') Object.values(v).forEach((x) => collectStrings(x, out));
 }
 
-export function extractText(body: string, entry: SourceEntry): string {
+export function extractText(rawBody: string, entry: SourceEntry): string {
+  let body = rawBody;
+  for (const pattern of entry.strip ?? []) body = body.replace(new RegExp(pattern, 'g'), ' ');
   if (entry.format === 'html') return htmlToText(body);
   if (entry.format === 'json') {
     const parsed = JSON.parse(body) as Record<string, unknown>;
