@@ -127,7 +127,7 @@ export default function Library() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-[72px] sm:h-[80px] min-h-[44px]">
             <Link to="/" className="flex items-center gap-3 min-h-[44px] items-center">
-              <Logo showText={false} size="sm" className="flex-shrink-0" />
+              <Logo showText={false} size="sm" variant="mark" className="flex-shrink-0" />
               <span className="text-lg font-medium text-foreground">Library</span>
             </Link>
             <Link to="/">

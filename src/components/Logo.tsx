@@ -7,29 +7,38 @@ interface LogoProps {
   className?: string;
   showText?: boolean;
   size?: 'sm' | 'md' | 'lg' | 'header';
+  /** 'mark' shows the sunrise-and-river symbol alone, for sizes where the
+   *  wordmark's lettering can't be read. */
+  variant?: 'wordmark' | 'mark';
 }
 
-export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
+// Transparent brand images. The wordmark has a dark-mode copy whose lettering
+// is recoloured to read on the dark header; the symbol is the same in both.
+const WORDMARK_LIGHT = '/gratefullogo.png';
+const WORDMARK_DARK = '/gratefullogo-dark.png';
+const MARK = '/gratefulmark.png';
+
+export function Logo({ className, showText = true, size = 'md', variant = 'wordmark' }: LogoProps) {
   const [imageError, setImageError] = useState(false);
 
   const sizeClasses = {
     sm: 'h-6 sm:h-8',
     md: 'h-8 sm:h-10',
     lg: 'h-12 sm:h-14',
-    header: 'h-[140px] sm:h-[160px] md:h-[180px]', // 140px mobile, 160px tablet, 180px desktop (125% of doubled size)
+    // Fits inside the header bar (88/96/104px, see --header-h) with 8px to
+    // spare; the cropped wordmark must not spill past the header.
+    header: 'h-[72px] sm:h-[80px] md:h-[88px]',
   };
 
-  // Try multiple possible file formats
-  const logoPaths = ['/gratefullogo.png', '/logo.png', '/logo.svg', '/logo.webp'];
-  const [currentPathIndex, setCurrentPathIndex] = useState(0);
+  const handleImageError = () => setImageError(true);
 
-  const handleImageError = () => {
-    if (currentPathIndex < logoPaths.length - 1) {
-      setCurrentPathIndex(currentPathIndex + 1);
-    } else {
-      setImageError(true);
-    }
-  };
+  const imgClass = cn(
+    'w-auto object-contain',
+    sizeClasses[size],
+    // The image must never intercept clicks meant for the content below the
+    // header (e.g. the community sub-tabs).
+    size === 'header' && 'pointer-events-none'
+  );
 
   if (imageError) {
     // Fallback to icon if image doesn't exist
@@ -69,18 +78,14 @@ export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
         className
       )}
     >
-      <img
-        src={logoPaths[currentPathIndex]}
-        alt="GratefulDay"
-        className={cn(
-          'w-auto object-contain',
-          sizeClasses[size],
-          // The overflowing image must never intercept clicks meant for the
-          // content below the header (e.g. the community sub-tabs).
-          size === 'header' && 'pointer-events-none'
-        )}
-        onError={handleImageError}
-      />
+      {variant === 'mark' ? (
+        <img src={MARK} alt="GratefulDay" className={imgClass} onError={handleImageError} />
+      ) : (
+        <>
+          <img src={WORDMARK_LIGHT} alt="GratefulDay" className={cn(imgClass, 'dark:hidden')} onError={handleImageError} />
+          <img src={WORDMARK_DARK} alt="GratefulDay" className={cn(imgClass, 'hidden dark:block')} onError={handleImageError} />
+        </>
+      )}
       {showText && (
         <span className={cn(
           'font-semibold text-foreground hidden sm:inline-block',
