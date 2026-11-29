@@ -24,6 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { containsInOrder, normalizeForVerify, normalizeLoose, quoteParts } from './text.ts';
+import { isMain } from './is-main.ts';
 
 export interface SourceEntry {
   fetch: string;
@@ -46,6 +47,10 @@ export interface Result {
   ok: boolean;
   strict: boolean;
   loose: boolean;
+  /** The pinned copy is OCR, so only the loose match decided. Never clears a leftover flag. */
+  ocr: boolean;
+  /** sha256 of the pinned copy the item was checked against. */
+  sha256: string | null;
   reason?: string;
 }
 
@@ -108,7 +113,7 @@ export function verifyAll(
   for (const it of items) {
     if (it.verification?.status !== 'verified') continue;
     const url = it.quoteSource?.url ?? null;
-    const base = { id: it.id, url, strict: false, loose: false };
+    const base = { id: it.id, url, strict: false, loose: false, ocr: false, sha256: null as string | null };
     if (!it.scriptureQuote || !url) {
       out.push({ ...base, ok: false, reason: 'verified item without passage or url' });
       continue;
@@ -130,7 +135,7 @@ export function verifyAll(
       textCache.set(url, text);
     }
     const r = verifyQuote(it.scriptureQuote, text, entry.ocr);
-    out.push({ ...base, ...r, ...(r.ok ? {} : { reason: 'passage not found in edition' }) });
+    out.push({ ...base, ...r, ocr: !!entry.ocr, sha256: entry.sha256, ...(r.ok ? {} : { reason: 'passage not found in edition' }) });
   }
   return out;
 }
@@ -177,4 +182,4 @@ async function main(): Promise<void> {
   process.exit(ok === results.length ? 0 : 1);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

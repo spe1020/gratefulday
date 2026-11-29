@@ -70,6 +70,16 @@ describe('Reader schema', () => {
     expect(fields({ ...verified(), scripture: 'Meditations VI.39' })).toEqual(['scripture']);
   });
 
+  it('rejects unknown keys anywhere, so no text can ride in an unchecked field (Audit #53 finding 2)', () => {
+    expect(fields({ ...flagged(), passage: 'text' })).toEqual(['passage']);
+    expect(fields({ ...verified(), quoteSource: { ...verified().quoteSource, excerpt: 'text' } })).toEqual(['quoteSource.excerpt']);
+    expect(fields({ ...verified(), verification: { status: 'verified', note: '', extra: 'text' } })).toEqual(['verification.extra']);
+  });
+
+  it('rejects a quoteSource on a flagged Reader', () => {
+    expect(fields({ ...flagged(), quoteSource: verified().quoteSource })).toEqual(['quoteSource']);
+  });
+
   it('rejects an unknown status and duplicate ids', () => {
     expect(fields({ ...verified(), verification: { status: 'maybe', note: '' } })).toEqual(['verification.status']);
     expect(validateReaders([verified(), verified()]).map((e) => e.problem)).toEqual(['duplicate']);

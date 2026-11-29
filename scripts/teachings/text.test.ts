@@ -37,6 +37,21 @@ describe('quoteParts and containsInOrder', () => {
   it('treats three dots as an ellipsis too', () => {
     expect(quoteParts('a b ... c')).toEqual(['a b', 'c']);
   });
+  it('matches whole words only (Audit #53 finding 4)', () => {
+    const hay = normalizeForVerify('the beloved disciple went home');
+    expect(containsInOrder(hay, ['eloved disciple went ho']).ok).toBe(false);
+    expect(containsInOrder(hay, ['beloved disciple went home']).ok).toBe(true);
+    expect(containsInOrder(hay, ['the']).ok).toBe(true);
+  });
+  it('finds a later whole-word occurrence after a mid-word one', () => {
+    expect(containsInOrder('thereafter there', ['there']).ok).toBe(true);
+  });
+  it('limits how far apart an ellipsis may join two parts', () => {
+    const hay = 'alpha beta ' + 'x '.repeat(100) + 'gamma delta';
+    expect(containsInOrder(hay, ['alpha beta', 'gamma delta'], 1000).ok).toBe(true);
+    expect(containsInOrder(hay, ['alpha beta', 'gamma delta'], 50).ok).toBe(false);
+    expect(containsInOrder('alpha beta ' + 'x '.repeat(1000) + 'gamma delta', ['alpha beta', 'gamma delta']).ok).toBe(false);
+  });
   it('fails on an empty quote', () => {
     expect(containsInOrder('abc', []).ok).toBe(false);
   });

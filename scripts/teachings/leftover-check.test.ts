@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { check } from './leftover-check.ts';
+import { check, type VerifyResult } from './leftover-check.ts';
 
 const OLD = 'Indeed God is with the patient ones who wait in the long night for the dawn to come';
 const old = [{ id: 1, scriptureQuote: OLD }, { id: 2, scriptureQuote: 'Something else entirely about mountains and seas' }];
@@ -28,14 +28,53 @@ describe('leftover check', () => {
     expect(check(old, [{ id: 1, scriptureQuote: OLD }, { id: 5 }], {}, new Set([1]))).toEqual([]);
   });
 
-  it('lets a near or run flag be cleared with a public-domain URL, but never an exact one', () => {
-    const cleared = { '9': { pdUrl: 'https://example.org/pd' }, '3': { pdUrl: 'https://example.org/pd' } };
-    const near = check(old, [{ id: 9, scriptureQuote: 'Truly God is with the patient ones who wait in the long night for the sunrise' }], cleared, none);
-    expect(near.every((x) => x.cleared)).toBe(true);
-    const exact = check(old, [{ id: 3, scriptureQuote: OLD }], cleared, none);
-    expect(exact.some((x) => x.check === 'exact' && !x.cleared)).toBe(true);
-    const noUrl = check(old, [{ id: 9, scriptureQuote: 'Truly God is with the patient ones who wait in the long night for the sunrise' }], { '9': { pdUrl: '' } }, none);
-    expect(noUrl.every((x) => !x.cleared)).toBe(true);
+  describe('clearing (Chief P268)', () => {
+    const URL = 'https://ebible.org/kjv/PSA023.htm';
+    const item = (id: number, quote: string, translator = 'King James Version', url = URL) => ({
+      id,
+      scriptureQuote: quote,
+      quoteSource: { url, translator },
+    });
+    const pass = (id: number, over: Partial<VerifyResult> = {}): [number, VerifyResult] => [
+      id,
+      { id, url: URL, ok: true, strict: true, ocr: false, ...over },
+    ];
+    const near = 'Truly God is with the patient ones who wait in the long night for the sunrise';
+    const clr = (id: number, pdUrl = URL) => ({ [String(id)]: { pdUrl } });
+    const run = (n: ReturnType<typeof item>, cleared: Record<string, { pdUrl: string }>, verified: [number, VerifyResult][]) =>
+      check(old, [n], cleared, none, new Map(verified));
+
+    it('clears an exact or near flag when all three conditions hold', () => {
+      const exact = run(item(3, OLD), clr(3), [pass(3)]);
+      expect(exact.some((f) => f.check === 'exact')).toBe(true);
+      expect(exact.every((f) => f.cleared)).toBe(true);
+      expect(run(item(9, near), clr(9), [pass(9)]).every((f) => f.cleared)).toBe(true);
+    });
+
+    it('does not clear when the clearance URL differs from quoteSource.url', () => {
+      expect(run(item(3, OLD), clr(3, 'https://example.org/other'), [pass(3)]).some((f) => !f.cleared)).toBe(true);
+    });
+
+    it('does not clear an edition that is not approved', () => {
+      expect(run(item(3, OLD, 'English Standard Version'), clr(3), [pass(3)]).some((f) => !f.cleared)).toBe(true);
+    });
+
+    it('does not clear without a strict, non-OCR verify pass for the same url', () => {
+      for (const v of [
+        pass(3, { ok: false }),
+        pass(3, { strict: false }),
+        pass(3, { ocr: true }),
+        pass(3, { url: 'https://example.org/other' }),
+      ]) {
+        expect(run(item(3, OLD), clr(3), [v]).some((f) => !f.cleared)).toBe(true);
+      }
+      expect(run(item(3, OLD), clr(3), []).some((f) => !f.cleared)).toBe(true);
+    });
+  });
+
+  it('run-checks every other string field, and never clears those flags', () => {
+    const f = check(old, [{ id: 4, verification: { status: 'flagged', note: OLD } }], {}, none);
+    expect(f.map((x) => [x.check, x.againstId, x.cleared])).toEqual([['field-run', 1, false]]);
   });
 
   it('reports ids and scores only', () => {
@@ -56,5 +95,15 @@ describe('leftover-check CLI', () => {
     expect(p.status).toBe(1);
     expect(p.stdout).toContain('FLAG id 3 exact vs id 1');
     expect(p.stdout + p.stderr).not.toMatch(/patient|dawn/i);
+  });
+
+  it('refuses clearances without a verify report', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'readers-leftover-'));
+    const o = join(dir, 'old.json');
+    writeFileSync(o, JSON.stringify(old));
+    const c = join(dir, 'c.json');
+    writeFileSync(c, '{}');
+    const p = spawnSync('node', [join(__dirname, 'leftover-check.ts'), '--old', o, '--new', o, '--cleared', c], { encoding: 'utf8' });
+    expect(p.status).toBe(2);
   });
 });

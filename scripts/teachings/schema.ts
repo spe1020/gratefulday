@@ -8,6 +8,7 @@
  *   node scripts/teachings/schema.ts <teachings.json>
  */
 import { readFileSync } from 'node:fs';
+import { isMain } from './is-main.ts';
 
 export const TRADITIONS = ['Christian', 'Jewish', 'Islamic', 'Buddhist', 'Taoist', 'Stoic'] as const;
 export const RIGHTS_BASES = ['public-domain-us', 'cc0'] as const;
@@ -20,6 +21,15 @@ export const STATUSES = ['verified', 'flagged'] as const;
 export const PD_US_LATEST_YEAR = 1930;
 
 export const SOURCE_FIELDS = ['work', 'author', 'tradition', 'reference', 'edition', 'translator', 'url'] as const;
+
+/**
+ * The only keys a Reader, its quoteSource and its verification may carry.
+ * Anything else fails, so no text can ride in a field the leftover check
+ * doesn't read (Audit #53 finding 2).
+ */
+export const READER_KEYS = ['id', 'tradition', 'category', 'scripture', 'scriptureQuote', 'quoteSource', 'verification'] as const;
+export const QUOTE_SOURCE_KEYS = [...SOURCE_FIELDS, 'year', 'rightsBasis'] as const;
+export const VERIFICATION_KEYS = ['status', 'note'] as const;
 
 /** Commentary fields that r2 §0.1 removes; a Reader must not carry them. */
 export const FORBIDDEN_FIELDS = ['title', 'body'] as const;
@@ -66,6 +76,19 @@ export function validateReader(r: Record<string, unknown>): SchemaError[] {
   if (!TRADITIONS.includes(r.tradition as never)) err('tradition', 'not a known tradition');
   if (!nonEmpty(r.category)) err('category', 'empty');
   for (const f of FORBIDDEN_FIELDS) if (f in r) err(f, 'commentary field must be removed');
+  for (const k of Object.keys(r)) {
+    if (!READER_KEYS.includes(k as never) && !FORBIDDEN_FIELDS.includes(k as never)) err(k, 'unknown field');
+  }
+  const unknownIn = (obj: unknown, allowed: readonly string[], prefix: string) => {
+    if (obj === undefined) return;
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      err(prefix, 'must be an object');
+      return;
+    }
+    for (const k of Object.keys(obj)) if (!allowed.includes(k)) err(`${prefix}.${k}`, 'unknown field');
+  };
+  unknownIn(r.quoteSource, QUOTE_SOURCE_KEYS, 'quoteSource');
+  unknownIn(r.verification, VERIFICATION_KEYS, 'verification');
 
   const v = r.verification as Record<string, unknown> | undefined;
   if (!v || !STATUSES.includes(v.status as never)) {
@@ -75,7 +98,8 @@ export function validateReader(r: Record<string, unknown>): SchemaError[] {
   if (typeof v.note !== 'string') err('verification.note', 'missing');
 
   if (v.status === 'flagged') {
-    if ('scriptureQuote' in r && r.scriptureQuote !== '') err('scriptureQuote', 'a flagged Reader carries no passage text');
+    if ('scriptureQuote' in r) err('scriptureQuote', 'a flagged Reader carries no passage text');
+    if ('quoteSource' in r) err('quoteSource', 'a flagged Reader has no verified source');
     if (!nonEmpty(v.note)) err('verification.note', 'a flagged Reader must say why');
     return errs;
   }
@@ -127,4 +151,4 @@ function main(): void {
   process.exit(errs.length ? 1 : 0);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

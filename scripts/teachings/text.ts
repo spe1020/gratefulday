@@ -108,15 +108,46 @@ export function quoteParts(quote: string): string[] {
     .filter((p) => p.length > 0);
 }
 
-/** True when every part occurs in `haystack`, in order. Both already normalised. */
-export function containsInOrder(haystack: string, parts: readonly string[]): { ok: boolean; offset: number } {
-  let from = 0;
-  let first = -1;
-  for (const p of parts) {
-    const at = haystack.indexOf(p, from);
-    if (at < 0) return { ok: false, offset: -1 };
-    if (first < 0) first = at;
-    from = at + p.length;
+/**
+ * Longest gap, in normalised characters, that one ellipsis may stand for.
+ * Roughly 250 words: enough for an omitted verse or sentence, not enough to
+ * join passages from different parts of a work (Audit #53 finding 4).
+ */
+export const MAX_ELLIPSIS_GAP = 1500;
+
+const WORD_CHAR = /[\p{L}\p{N}]/u;
+
+function atBoundary(hay: string, start: number, end: number): boolean {
+  const before = start === 0 ? '' : hay[start - 1];
+  const after = end >= hay.length ? '' : hay[end];
+  return !(before && WORD_CHAR.test(before)) && !(after && WORD_CHAR.test(after));
+}
+
+function occurrences(hay: string, part: string, from: number, until: number): number[] {
+  const out: number[] = [];
+  for (let at = hay.indexOf(part, from); at >= 0 && at <= until; at = hay.indexOf(part, at + 1)) {
+    if (atBoundary(hay, at, at + part.length)) out.push(at);
   }
-  return { ok: parts.length > 0, offset: first };
+  return out;
+}
+
+/**
+ * True when every part occurs in `haystack`, in order, each starting and
+ * ending on a word boundary, with at most `maxGap` characters between one
+ * part and the next. Both already normalised.
+ */
+export function containsInOrder(
+  haystack: string,
+  parts: readonly string[],
+  maxGap = MAX_ELLIPSIS_GAP,
+): { ok: boolean; offset: number } {
+  if (parts.length === 0) return { ok: false, offset: -1 };
+  const rest = (k: number, from: number): boolean => {
+    if (k === parts.length) return true;
+    return occurrences(haystack, parts[k], from, from + maxGap).some((at) => rest(k + 1, at + parts[k].length));
+  };
+  for (const at of occurrences(haystack, parts[0], 0, haystack.length)) {
+    if (rest(1, at + parts[0].length)) return { ok: true, offset: at };
+  }
+  return { ok: false, offset: -1 };
 }

@@ -22,6 +22,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { contentWords, normalizeLoose, shingles, words } from './text.ts';
+import { isMain } from './is-main.ts';
 
 export interface Target {
   id: number;
@@ -176,4 +177,4 @@ function main(): void {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

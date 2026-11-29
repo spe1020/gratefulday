@@ -14,6 +14,7 @@
  *   node scripts/teachings/strip-restricted.ts <input teachings.json> <output working-copy.json>
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { isMain } from './is-main.ts';
 
 /**
  * §9 of RESEARCH/GRATEFUL_DAY_PHASE1_RISK_RECONCILIATION_AND_TEACHINGS_LICENSING_2026_11_25.md:
@@ -23,8 +24,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 export const KEPT_IDS: ReadonlySet<number> = new Set([
   // Stoic: Long
   80, 232, 233, 235, 236, 244, 245, 248, 250,
-  // Stoic: Carter, Higginson (blend), Gummere, Basore I, Miller, Basore II (probable)
-  72, 25, 83, 252, 71, 241, 240, 247, 251,
+  // Stoic: Carter, Higginson (blend), Gummere, Basore I, Miller.
+  // Not 247 or 251: Basore vol. II (1932) isn't confirmed PD; they stay flagged
+  // until Seth decides on Stewart (1889), and then get the normal checks (Audit #53 finding 3).
+  72, 25, 83, 252, 71, 241, 240,
   // Tanakh: JPS 1917 (edited)
   160,
   // Bible: same wording in KJV
@@ -107,4 +110,4 @@ function mainUnguarded(): void {
   console.log(`kept ids: ${[...KEPT_IDS].sort((a, b) => a - b).join(', ')}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

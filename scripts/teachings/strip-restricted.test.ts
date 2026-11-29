@@ -19,7 +19,9 @@ describe('strip', () => {
     expect(JSON.stringify(out)).not.toContain('commentary');
     expect(JSON.stringify(out)).not.toContain('quote 1"');
   });
-  it('holds the 21 §9 ids', () => {
-    expect(KEPT_IDS.size).toBe(21);
+  it('holds the 19 confirmed-PD §9 ids, without Basore II (247, 251)', () => {
+    expect(KEPT_IDS.size).toBe(19);
+    expect(KEPT_IDS.has(247)).toBe(false);
+    expect(KEPT_IDS.has(251)).toBe(false);
   });
 });

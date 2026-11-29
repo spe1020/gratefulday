@@ -13,6 +13,9 @@ describe('verifyQuote', () => {
     expect(verifyQuote('In the beginning God created … the face of the deep.', SOURCE).ok).toBe(true);
     expect(verifyQuote('In the beginning God created the face of the deep.', SOURCE).ok).toBe(false);
   });
+  it('rejects a quote that starts or ends mid-word', () => {
+    expect(verifyQuote('n the beginning God created the heav', SOURCE).ok).toBe(false);
+  });
   it('rejects a reworded passage', () => {
     expect(verifyQuote('In the beginning God made the heavens and the earth.', SOURCE).ok).toBe(false);
   });
@@ -62,6 +65,7 @@ describe('verifyAll', () => {
       () => SOURCE,
     );
     expect(r.map((x) => [x.id, x.ok])).toEqual([[1, true]]);
+    expect(r[0]).toMatchObject({ strict: true, ocr: false, sha256: entry.sha256 });
   });
 
   it('fails when the pinned copy has changed', () => {
