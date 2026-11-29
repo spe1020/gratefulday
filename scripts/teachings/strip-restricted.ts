@@ -68,6 +68,19 @@ export function strip(items: Teaching[]): WorkingItem[] {
 }
 
 function main(): void {
+  try {
+    mainUnguarded();
+  } catch (e) {
+    // A parser error can quote its input, so only this script's own messages are printed.
+    console.error(e instanceof StripError ? `strip failed: ${e.message}` : 'strip failed: unexpected error (details suppressed)');
+    process.exit(1);
+  }
+}
+
+/** Errors whose messages this script wrote: ids and key names only. */
+export class StripError extends Error {}
+
+function mainUnguarded(): void {
   const [input, output] = process.argv.slice(2);
   if (!input || !output) {
     console.error('usage: node scripts/teachings/strip-restricted.ts <input> <output>');
@@ -79,14 +92,14 @@ function main(): void {
   const allowedKeys = new Set(['id', 'tradition', 'category', 'title', 'scripture', 'keptQuote']);
   for (const w of working) {
     for (const k of Object.keys(w)) {
-      if (!allowedKeys.has(k)) throw new Error(`unexpected key ${k} on id ${w.id}`);
+      if (!allowedKeys.has(k)) throw new StripError(`unexpected key ${k} on id ${w.id}`);
     }
     if (w.keptQuote !== undefined && !KEPT_IDS.has(w.id)) {
-      throw new Error(`quote kept on id ${w.id}, which is not on the kept list`);
+      throw new StripError(`quote kept on id ${w.id}, which is not on the kept list`);
     }
   }
   const missing = [...KEPT_IDS].filter((id) => !working.some((w) => w.id === id && w.keptQuote));
-  if (missing.length) throw new Error(`kept ids without a quote: ${missing.join(', ')}`);
+  if (missing.length) throw new StripError(`kept ids without a quote: ${missing.join(', ')}`);
 
   writeFileSync(output, JSON.stringify(working, null, 2) + '\n');
   const kept = working.filter((w) => w.keptQuote !== undefined).length;

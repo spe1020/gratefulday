@@ -1,0 +1,60 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { check } from './leftover-check.ts';
+
+const OLD = 'Indeed God is with the patient ones who wait in the long night for the dawn to come';
+const old = [{ id: 1, scriptureQuote: OLD }, { id: 2, scriptureQuote: 'Something else entirely about mountains and seas' }];
+const none = new Set<number>();
+
+describe('leftover check', () => {
+  it('catches an exact leftover after normalising (Allah/God, case, punctuation)', () => {
+    const f = check(old, [{ id: 3, scriptureQuote: '"Indeed, ALLAH is with the patient ones who wait in the long night for the dawn to come."' }], {}, none);
+    expect(f.some((x) => x.check === 'exact' && x.againstId === 1 && !x.cleared)).toBe(true);
+  });
+
+  it('catches a lightly edited leftover against any old quote, not only its own', () => {
+    const f = check(old, [{ id: 9, scriptureQuote: 'Truly God is with the patient ones who wait in the long night for the sunrise' }], {}, none);
+    expect(f.filter((x) => x.againstId === 1).map((x) => x.check).sort()).toEqual(['near', 'run']);
+  });
+
+  it('passes a genuinely different translation', () => {
+    expect(check(old, [{ id: 1, scriptureQuote: 'Lo! Allah is with the steadfast.' }], {}, none)).toEqual([]);
+  });
+
+  it('exempts kept ids and items with no passage', () => {
+    expect(check(old, [{ id: 1, scriptureQuote: OLD }, { id: 5 }], {}, new Set([1]))).toEqual([]);
+  });
+
+  it('lets a near or run flag be cleared with a public-domain URL, but never an exact one', () => {
+    const cleared = { '9': { pdUrl: 'https://example.org/pd' }, '3': { pdUrl: 'https://example.org/pd' } };
+    const near = check(old, [{ id: 9, scriptureQuote: 'Truly God is with the patient ones who wait in the long night for the sunrise' }], cleared, none);
+    expect(near.every((x) => x.cleared)).toBe(true);
+    const exact = check(old, [{ id: 3, scriptureQuote: OLD }], cleared, none);
+    expect(exact.some((x) => x.check === 'exact' && !x.cleared)).toBe(true);
+    const noUrl = check(old, [{ id: 9, scriptureQuote: 'Truly God is with the patient ones who wait in the long night for the sunrise' }], { '9': { pdUrl: '' } }, none);
+    expect(noUrl.every((x) => !x.cleared)).toBe(true);
+  });
+
+  it('reports ids and scores only', () => {
+    const f = check(old, [{ id: 3, scriptureQuote: OLD }], {}, none);
+    expect(Object.keys(f[0]).sort()).toEqual(['againstId', 'check', 'cleared', 'id', 'score']);
+    expect(JSON.stringify(f)).not.toMatch(/patient|dawn/i);
+  });
+});
+
+describe('leftover-check CLI', () => {
+  it('exits 1 on an open flag and prints no text', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'readers-leftover-'));
+    const o = join(dir, 'old.json');
+    const n = join(dir, 'new.json');
+    writeFileSync(o, JSON.stringify(old));
+    writeFileSync(n, JSON.stringify([{ id: 3, scriptureQuote: OLD }]));
+    const p = spawnSync('node', [join(__dirname, 'leftover-check.ts'), '--old', o, '--new', n], { encoding: 'utf8' });
+    expect(p.status).toBe(1);
+    expect(p.stdout).toContain('FLAG id 3 exact vs id 1');
+    expect(p.stdout + p.stderr).not.toMatch(/patient|dawn/i);
+  });
+});
