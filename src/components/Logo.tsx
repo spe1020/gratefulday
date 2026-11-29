@@ -16,7 +16,10 @@ export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
     sm: 'h-6 sm:h-8',
     md: 'h-8 sm:h-10',
     lg: 'h-12 sm:h-14',
-    header: 'h-[140px] sm:h-[160px] md:h-[180px]', // 140px mobile, 160px tablet, 180px desktop (125% of doubled size)
+    // Fits inside the header bar (88/96/104px, see --header-h) with 8px to
+    // spare. The wordmark is an opaque, tightly cropped image, so unlike the
+    // old transparent square logo it must not spill past the header.
+    header: 'h-[72px] sm:h-[80px] md:h-[88px]',
   };
 
   // Try multiple possible file formats
@@ -77,7 +80,7 @@ export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
           sizeClasses[size],
           // The overflowing image must never intercept clicks meant for the
           // content below the header (e.g. the community sub-tabs).
-          size === 'header' && 'pointer-events-none'
+          size === 'header' && 'pointer-events-none rounded-md'
         )}
         onError={handleImageError}
       />
