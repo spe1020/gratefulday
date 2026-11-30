@@ -407,6 +407,11 @@
     "format": "json",
     "jsonKey": "translation_text"
   },
+  "https://www.gutenberg.org/ebooks/216": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/216/pg216.txt",
+    "sha256": "041568f8dfef3ac6c2deb7699756f9d26d6aa8669647f4ce611b0ed4a95b0db6",
+    "format": "text"
+  },
   "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
     "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
     "sha256": "e8d31a6405b94f0ec0cdab15c072d684a67f7a4182dc5b9831996e31cd75eb92",

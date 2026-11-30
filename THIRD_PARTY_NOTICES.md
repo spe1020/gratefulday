@@ -10,5 +10,6 @@ The Daily Readers passages (`src/lib/data/teachings.json`) are quoted word for w
 | King James Version (1769 Oxford standard text, eBible.org `kjv`) | Public domain in the US | 13 |
 | Jewish Publication Society (1917), *The Holy Scriptures According to the Masoretic Text: A New Translation*, via Sefaria | Public domain in the US (published 1917; Sefaria lists it as Public Domain) | 30 |
 | Bhikkhu Sujato, translations on SuttaCentral (2018–2021) | CC0 1.0, dedicated to the public domain (https://suttacentral.net/licensing) | 19 |
+| James Legge, *The Tao Teh King* (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216 | Public domain in the US (published 1891) | 11 |
 
 Items marked `flagged` show no passage; see each item's `verification.note`.

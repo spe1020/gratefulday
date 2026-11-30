@@ -444,7 +444,7 @@
     "scripture": "Tao Te Ching, ch. 44",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.167 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -461,10 +461,22 @@
     "id": 24,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Tao Te Ching, ch. 2",
+    "scripture": "Tao Te Ching 2",
+    "scriptureQuote": "Therefore the sage manages affairs without doing anything, and conveys his instructions without the use of speech.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "2",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc2:3.1"
     }
   },
   {
@@ -863,10 +875,22 @@
     "id": 51,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 1",
+    "scripture": "Tao Te Ching 1",
+    "scriptureQuote": "The Tao that can be trodden is not the enduring and unchanging Tao.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "1",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc1:1.1"
     }
   },
   {
@@ -876,17 +900,29 @@
     "scripture": "Tao Te Ching, ch. 19",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
     "id": 53,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 8",
+    "scripture": "Tao Te Ching 8",
+    "scriptureQuote": "The highest excellence is like (that of) water. The excellence of water appears in its benefiting all things, and in its occupying, without striving (to the contrary), the low place which all men dislike.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "8",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc8:1.1 to ttc8:1.2"
     }
   },
   {
@@ -896,27 +932,51 @@
     "scripture": "Tao Te Ching, ch. 16",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.375 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
     "id": 55,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 46",
+    "scripture": "Tao Te Ching 46",
+    "scriptureQuote": "There is no guilt greater than to sanction ambition; no calamity greater than to be discontented with one's lot; no fault greater than the wish to be getting.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "46",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc46:2.1"
     }
   },
   {
     "id": 56,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 36",
+    "scripture": "Tao Te Ching 36",
+    "scriptureQuote": "The soft overcomes the hard; and the weak the strong.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "36",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc36:2.1"
     }
   },
   {
@@ -926,17 +986,29 @@
     "scripture": "Tao Te Ching, ch. 3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
     "id": 58,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 6",
+    "scripture": "Tao Te Ching 6",
+    "scriptureQuote": "The valley spirit dies not, aye the same;",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "6",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc6:1.1"
     }
   },
   {
@@ -946,7 +1018,7 @@
     "scripture": "Tao Te Ching, ch. 67",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.308 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -956,17 +1028,29 @@
     "scripture": "Tao Te Ching, ch. 64",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.32 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
     "id": 61,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Tao Te Ching, ch. 25",
+    "scripture": "Tao Te Ching 25",
+    "scriptureQuote": "Man takes his law from the Earth; the Earth takes its law from Heaven; Heaven takes its law from the Tao.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "25",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc25:4.1 to ttc25:4.2"
     }
   },
   {
@@ -976,7 +1060,7 @@
     "scripture": "Tao Te Ching, ch. 29",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.167 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -986,7 +1070,7 @@
     "scripture": "Tao Te Ching, ch. 28",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.308 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -996,17 +1080,29 @@
     "scripture": "Tao Te Ching, ch. 11",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.235 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
     "id": 65,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 33",
+    "scripture": "Tao Te Ching 33",
+    "scriptureQuote": "He who knows other men is discerning; he who knows himself is intelligent.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "33",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc33:1.1"
     }
   },
   {
@@ -1016,7 +1112,7 @@
     "scripture": "Tao Te Ching, ch. 66",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.25 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -1026,7 +1122,7 @@
     "scripture": "Tao Te Ching, ch. 22",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.143 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -1036,7 +1132,7 @@
     "scripture": "Tao Te Ching, ch. 14",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.324 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -1046,7 +1142,7 @@
     "scripture": "Tao Te Ching, ch. 16",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3183,10 +3279,22 @@
     "id": 211,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 42",
+    "scripture": "Tao Te Ching 42",
+    "scriptureQuote": "The Tao produced One; One produced Two; Two produced Three; Three produced All things.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "42",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc42:1.1 to ttc42:1.4"
     }
   },
   {
@@ -3196,17 +3304,29 @@
     "scripture": "Tao Te Ching, ch. 38",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "The old text conflated chapters 8 and 38 and was reworded; no single passage to quote."
     }
   },
   {
     "id": 213,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 17",
+    "scripture": "Tao Te Ching 17",
+    "scriptureQuote": "Their work was done and their undertakings were successful, while the people all said, 'We are as we are, of ourselves!'",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "17",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc17:2.2"
     }
   },
   {
@@ -3216,7 +3336,7 @@
     "scripture": "Tao Te Ching, ch. 40",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.25 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3226,17 +3346,29 @@
     "scripture": "Tao Te Ching, ch. 39",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.235 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
     "id": 216,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 22",
+    "scripture": "Tao Te Ching 22",
+    "scriptureQuote": "It is because he is thus free from striving that therefore no one in the world is able to strive with him.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "22",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Legge segments ttc22:2.3"
     }
   },
   {
@@ -3246,7 +3378,7 @@
     "scripture": "Tao Te Ching, ch. 76",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.235 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3256,7 +3388,7 @@
     "scripture": "Tao Te Ching, ch. 67",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 59 (chapter 67, the three treasures); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -3266,7 +3398,7 @@
     "scripture": "Tao Te Ching, ch. 67",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.261 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3276,7 +3408,7 @@
     "scripture": "Tao Te Ching, ch. 50",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.162 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3286,7 +3418,7 @@
     "scripture": "Tao Te Ching, ch. 15",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.231 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3296,7 +3428,7 @@
     "scripture": "Zhuangzi, ch. 6",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {
@@ -3306,7 +3438,7 @@
     "scripture": "Zhuangzi, ch. 4",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {
@@ -3316,7 +3448,7 @@
     "scripture": "Tao Te Ching, ch. 10",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.222 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3326,7 +3458,7 @@
     "scripture": "Tao Te Ching, ch. 8",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.375 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3336,7 +3468,7 @@
     "scripture": "Tao Te Ching, ch. 16",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Legge’s chapter (F1 0.148 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
     }
   },
   {
@@ -3346,7 +3478,7 @@
     "scripture": "Zhuangzi, ch. 3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {
@@ -3356,7 +3488,7 @@
     "scripture": "Zhuangzi, ch. 1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {
@@ -3366,7 +3498,7 @@
     "scripture": "Zhuangzi, ch. 3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {
@@ -3376,7 +3508,7 @@
     "scripture": "Zhuangzi, ch. 2",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {
@@ -3386,7 +3518,7 @@
     "scripture": "Zhuangzi, ch. 3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
     }
   },
   {

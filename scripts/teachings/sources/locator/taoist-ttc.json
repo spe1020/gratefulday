@@ -1,0 +1,336 @@
+{
+ "threshold_f1": 0.4,
+ "tool": "scripts/teachings/locate.ts --max-window 4, scoped to the cited chapter",
+ "results": [
+  {
+   "id": 22,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc44:1.4",
+   "end": "ttc44:1.4",
+   "recall": 0.25,
+   "precision": 0.125,
+   "f1": 0.167,
+   "windowSegments": 1
+  },
+  {
+   "id": 24,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc2:3.1",
+   "end": "ttc2:3.1",
+   "recall": 0.5,
+   "precision": 0.417,
+   "f1": 0.455,
+   "windowSegments": 1
+  },
+  {
+   "id": 51,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc1:1.1",
+   "end": "ttc1:1.1",
+   "recall": 0.6,
+   "precision": 0.5,
+   "f1": 0.545,
+   "windowSegments": 1
+  },
+  {
+   "id": 52,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": null,
+   "end": null,
+   "recall": 0,
+   "precision": 0,
+   "f1": 0,
+   "windowSegments": 0
+  },
+  {
+   "id": 53,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc8:1.1",
+   "end": "ttc8:1.2",
+   "recall": 0.7,
+   "precision": 0.368,
+   "f1": 0.483,
+   "windowSegments": 2
+  },
+  {
+   "id": 54,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc16:1.4",
+   "end": "ttc16:1.4",
+   "recall": 0.75,
+   "precision": 0.25,
+   "f1": 0.375,
+   "windowSegments": 1
+  },
+  {
+   "id": 55,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc46:2.1",
+   "end": "ttc46:2.1",
+   "recall": 0.636,
+   "precision": 0.35,
+   "f1": 0.452,
+   "windowSegments": 1
+  },
+  {
+   "id": 56,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc36:2.1",
+   "end": "ttc36:2.1",
+   "recall": 1,
+   "precision": 1,
+   "f1": 1,
+   "windowSegments": 1
+  },
+  {
+   "id": 57,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": null,
+   "end": null,
+   "recall": 0,
+   "precision": 0,
+   "f1": 0,
+   "windowSegments": 0
+  },
+  {
+   "id": 58,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc6:1.1",
+   "end": "ttc6:1.1",
+   "recall": 0.429,
+   "precision": 0.6,
+   "f1": 0.5,
+   "windowSegments": 1
+  },
+  {
+   "id": 59,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc67:2.1",
+   "end": "ttc67:2.1",
+   "recall": 0.286,
+   "precision": 0.333,
+   "f1": 0.308,
+   "windowSegments": 1
+  },
+  {
+   "id": 60,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc64:2.1",
+   "end": "ttc64:2.1",
+   "recall": 0.667,
+   "precision": 0.211,
+   "f1": 0.32,
+   "windowSegments": 1
+  },
+  {
+   "id": 61,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc25:4.1",
+   "end": "ttc25:4.2",
+   "recall": 0.556,
+   "precision": 0.417,
+   "f1": 0.476,
+   "windowSegments": 2
+  },
+  {
+   "id": 62,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc29:2.4",
+   "end": "ttc29:2.4",
+   "recall": 0.125,
+   "precision": 0.25,
+   "f1": 0.167,
+   "windowSegments": 1
+  },
+  {
+   "id": 63,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc28:1.6",
+   "end": "ttc28:1.6",
+   "recall": 0.5,
+   "precision": 0.222,
+   "f1": 0.308,
+   "windowSegments": 1
+  },
+  {
+   "id": 64,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc11:1.2",
+   "end": "ttc11:1.2",
+   "recall": 0.222,
+   "precision": 0.25,
+   "f1": 0.235,
+   "windowSegments": 1
+  },
+  {
+   "id": 65,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc33:1.1",
+   "end": "ttc33:1.1",
+   "recall": 0.667,
+   "precision": 0.571,
+   "f1": 0.615,
+   "windowSegments": 1
+  },
+  {
+   "id": 66,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc66:1.1",
+   "end": "ttc66:1.1",
+   "recall": 0.429,
+   "precision": 0.176,
+   "f1": 0.25,
+   "windowSegments": 1
+  },
+  {
+   "id": 67,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc22:1.1",
+   "end": "ttc22:1.1",
+   "recall": 0.25,
+   "precision": 0.1,
+   "f1": 0.143,
+   "windowSegments": 1
+  },
+  {
+   "id": 68,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc14:1.1",
+   "end": "ttc14:1.1",
+   "recall": 0.75,
+   "precision": 0.207,
+   "f1": 0.324,
+   "windowSegments": 1
+  },
+  {
+   "id": 69,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": null,
+   "end": null,
+   "recall": 0,
+   "precision": 0,
+   "f1": 0,
+   "windowSegments": 0
+  },
+  {
+   "id": 211,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc42:1.1",
+   "end": "ttc42:1.4",
+   "recall": 0.444,
+   "precision": 0.615,
+   "f1": 0.516,
+   "windowSegments": 4
+  },
+  {
+   "id": 213,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc17:2.2",
+   "end": "ttc17:2.2",
+   "recall": 0.444,
+   "precision": 0.444,
+   "f1": 0.444,
+   "windowSegments": 1
+  },
+  {
+   "id": 214,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc40:1.1",
+   "end": "ttc40:1.2",
+   "recall": 0.333,
+   "precision": 0.2,
+   "f1": 0.25,
+   "windowSegments": 2
+  },
+  {
+   "id": 215,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc39:1.6",
+   "end": "ttc39:2.2",
+   "recall": 0.267,
+   "precision": 0.211,
+   "f1": 0.235,
+   "windowSegments": 3
+  },
+  {
+   "id": 216,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc22:2.3",
+   "end": "ttc22:2.3",
+   "recall": 0.556,
+   "precision": 0.455,
+   "f1": 0.5,
+   "windowSegments": 1
+  },
+  {
+   "id": 217,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc76:2.1",
+   "end": "ttc76:2.1",
+   "recall": 0.25,
+   "precision": 0.222,
+   "f1": 0.235,
+   "windowSegments": 1
+  },
+  {
+   "id": 219,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc67:3.1",
+   "end": "ttc67:3.1",
+   "recall": 0.375,
+   "precision": 0.2,
+   "f1": 0.261,
+   "windowSegments": 1
+  },
+  {
+   "id": 220,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc50:4.1",
+   "end": "ttc50:4.1",
+   "recall": 0.214,
+   "precision": 0.13,
+   "f1": 0.162,
+   "windowSegments": 1
+  },
+  {
+   "id": 221,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc15:3.1",
+   "end": "ttc15:3.3",
+   "recall": 0.25,
+   "precision": 0.214,
+   "f1": 0.231,
+   "windowSegments": 3
+  },
+  {
+   "id": 224,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc10:1.3",
+   "end": "ttc10:1.3",
+   "recall": 0.286,
+   "precision": 0.182,
+   "f1": 0.222,
+   "windowSegments": 1
+  },
+  {
+   "id": 225,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc8:1.1",
+   "end": "ttc8:1.1",
+   "recall": 0.25,
+   "precision": 0.75,
+   "f1": 0.375,
+   "windowSegments": 1
+  },
+  {
+   "id": 226,
+   "segments": "Legge, Tao Teh King (Gutenberg #216), split by chapter.paragraph.sentence",
+   "start": "ttc16:1.3",
+   "end": "ttc16:1.3",
+   "recall": 0.125,
+   "precision": 0.182,
+   "f1": 0.148,
+   "windowSegments": 1
+  }
+ ]
+}
