@@ -399,10 +399,22 @@
     "id": 19,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Dhammapada 113–115",
+    "scripture": "Dhammapada 100",
+    "scriptureQuote": "Minor Collection Sayings of the Dhamma 100–115 8. The Thousands Better than a thousand meaningless sayings is a single meaningful saying, hearing which brings you peace.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "100",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp100-115, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp100-115/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp100:0.1 to dhp100:4"
     }
   },
   {
@@ -412,7 +424,7 @@
     "scripture": "Thich Nhat Hanh, Peace Is Every Step",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
@@ -422,7 +434,7 @@
     "scripture": "Dalai Lama, The Art of Happiness",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Dalai Lama (modern, in copyright), source unconfirmed."
     }
   },
   {
@@ -442,7 +454,7 @@
     "scripture": "Thich Nhat Hanh, The Heart of Understanding",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
@@ -588,7 +600,7 @@
     "scripture": "Satipatthana Sutta",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Sujato’s MN 10 (F1 0.35 < 0.4); the research reference names only the whole discourse."
     }
   },
   {
@@ -598,37 +610,73 @@
     "scripture": "Dhammapada 251",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "The old text conflated Dhp 251 and 202; no single passage to quote."
     }
   },
   {
     "id": 36,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Dhammacakkappavattana Sutta",
+    "scripture": "Saṃyutta Nikāya 56.11",
+    "scriptureQuote": "“Mendicants, these two extremes should not be cultivated by one gone forth.",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "56.11",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn56.11, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments sn56.11:2.1"
     }
   },
   {
     "id": 37,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Karaniya Metta Sutta",
+    "scripture": "Sutta Nipāta 1.8",
+    "scriptureQuote": "May they be happy and safe! May all beings be happy!",
+    "quoteSource": {
+      "work": "Sutta Nipāta",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "1.8",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (snp1.8, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments snp1.8:3.3 to snp1.8:3.4"
     }
   },
   {
     "id": 38,
     "tradition": "Buddhist",
     "category": "Practices",
-    "scripture": "Numerical Discourses",
+    "scripture": "Saṃyutta Nikāya 22.87",
+    "scriptureQuote": "One who sees the teaching sees me. One who sees me sees the teaching.",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "22.87",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn22.87, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments sn22.87:3.2 to sn22.87:3.3"
     }
   },
   {
@@ -638,17 +686,29 @@
     "scripture": "Thich Nhat Hanh",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Attributed to Thich Nhat Hanh, unverified and in copyright."
     }
   },
   {
     "id": 40,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Pratityasamutpada",
+    "scripture": "Saṃyutta Nikāya 12.21",
+    "scriptureQuote": "When this doesn’t exist, this doesn’t come to be; due to the cessation of this, this ceases. That is:",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "12.21",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn12.21, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn12.21/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments sn12.21:1.9"
     }
   },
   {
@@ -656,9 +716,21 @@
     "tradition": "Buddhist",
     "category": "Virtues",
     "scripture": "Dhammapada 184",
+    "scriptureQuote": "Patient acceptance is the ultimate fervor. Extinguishment is the ultimate, say the Buddhas. No true renunciate injures another, nor does an ascetic hurt another.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "184",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp179-196, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp179-196/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp184:1 to dhp184:4"
     }
   },
   {
@@ -668,7 +740,7 @@
     "scripture": "Brahma Viharas",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "The old text named a practice, not a text."
     }
   },
   {
@@ -678,7 +750,7 @@
     "scripture": "Shunryu Suzuki, Zen Mind",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Shunryu Suzuki (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
@@ -688,7 +760,7 @@
     "scripture": "Dhammacakkappavattana Sutta",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Sujato’s SN 56.11 (F1 0.27 < 0.4), and the research reference names only the whole discourse."
     }
   },
   {
@@ -698,7 +770,7 @@
     "scripture": "Dana Sutta",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Sujato’s Iti 98 (F1 0.36 < 0.4); research gives only the discourse."
     }
   },
   {
@@ -708,17 +780,29 @@
     "scripture": "Thich Nhat Hanh",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
     "id": 47,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Anattalakkhana Sutta",
+    "scripture": "Saṃyutta Nikāya 22.59",
+    "scriptureQuote": "Feeling is not-self … Perception is not-self … Choices are not-self …",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "22.59",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn22.59, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn22.59/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments sn22.59:3.1 to sn22.59:4.2"
     }
   },
   {
@@ -726,9 +810,21 @@
     "tradition": "Buddhist",
     "category": "Virtues",
     "scripture": "Dhammapada 204",
+    "scriptureQuote": "Health is the ultimate blessing; contentment, the ultimate wealth; trust is the ultimate family; extinguishment, the ultimate happiness.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "204",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp197-208, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp197-208/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp204:1 to dhp204:4"
     }
   },
   {
@@ -738,17 +834,29 @@
     "scripture": "Thich Nhat Hanh",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
     "id": 50,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Dhammapada 367",
+    "scripture": "Dhammapada 348",
+    "scriptureQuote": "Let go of the past, let go of the future, let go of the present, having gone beyond rebirth. With your heart freed in every respect, you’ll not come again to rebirth and old age.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "348",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp334-359, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp348:1 to dhp348:4"
     }
   },
   {
@@ -2745,20 +2853,44 @@
     "id": 190,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Dhammacakkappavattana Sutta",
+    "scripture": "Saṃyutta Nikāya 56.11",
+    "scriptureQuote": "‘This noble truth of the origin of suffering has been given up.’ Such was the vision that arose in me … ‘This is the noble truth of the cessation of suffering.’ Such was the vision that arose in me … ‘This noble truth of the cessation of suffering should be realized.’ Such was the vision that arose in me …",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "56.11",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn56.11, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments sn56.11:6.3 to sn56.11:7.2"
     }
   },
   {
     "id": 191,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Dhammacakkappavattana Sutta",
+    "scripture": "Saṃyutta Nikāya 56.11",
+    "scriptureQuote": "It is simply this noble eightfold path, that is: right view, right purpose, right speech, right action, right livelihood, right effort, right mindfulness, and right immersion.",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "56.11",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn56.11, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments sn56.11:3.2 to sn56.11:3.3"
     }
   },
   {
@@ -2766,29 +2898,65 @@
     "tradition": "Buddhist",
     "category": "Foundational",
     "scripture": "Dhammapada 1–2",
+    "scriptureQuote": "Minor Collection Sayings of the Dhamma 1–20 1. Pairs Intention is the leader of things; intention is first, they’re made by intention. If with corrupt intent you speak or act, suffering follows you, like a wheel, the ox’s foot. Intention is the leader of things; intention is first, they’re made by intention. If with pure intent you speak or act, happiness follows you like a shadow that never leaves.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "1–2",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp1-20, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp1-20/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp1:0.1 to dhp2:6"
     }
   },
   {
     "id": 193,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Khp 1, Saranattaya",
+    "scripture": "Khuddakapāṭha 1",
+    "scriptureQuote": "I take refuge in the Buddha, I take refuge in the Teaching, I take refuge in the Saṅgha.",
+    "quoteSource": {
+      "work": "Khuddakapāṭha",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "1",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (kp1, 2020)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2020,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments kp1:2.1 to kp1:2.3"
     }
   },
   {
     "id": 194,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Majjhima Nikaya 9",
+    "scripture": "Majjhima Nikāya 9",
+    "scriptureQuote": "A noble disciple understands fuel, its origin, its cessation, and the practice that leads to its cessation.",
+    "quoteSource": {
+      "work": "Majjhima Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "9",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (mn9, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/mn9/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments mn9:10.2"
     }
   },
   {
@@ -2798,7 +2966,7 @@
     "scripture": "Tathagatagarbha tradition",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Avataṃsaka paraphrase; no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -2808,7 +2976,7 @@
     "scripture": "Samyutta Nikaya 12.1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 40 (SN 12.21 formula); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -2816,9 +2984,21 @@
     "tradition": "Buddhist",
     "category": "Virtues",
     "scripture": "Dhammapada 183",
+    "scriptureQuote": "Not to do any evil; to embrace the good; to purify one’s mind: this is the instruction of the Buddhas.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "183",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp179-196, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp179-196/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp183:1 to dhp183:4"
     }
   },
   {
@@ -2828,7 +3008,7 @@
     "scripture": "Anguttara Nikaya 5.198",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no match in Sujato’s AN 5.198 (F1 0.22); the old reference follows a different AN numbering."
     }
   },
   {
@@ -2838,7 +3018,7 @@
     "scripture": "Dhammapada 23",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found for the old text."
     }
   },
   {
@@ -2846,9 +3026,21 @@
     "tradition": "Buddhist",
     "category": "Virtues",
     "scripture": "Dhammapada 63",
+    "scriptureQuote": "The fool who thinks they’re a fool is wise at least to that extent. But the true fool is said to be one who imagines that they are wise.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "63",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp60-75, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp60-75/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp63:1 to dhp63:4"
     }
   },
   {
@@ -2858,17 +3050,29 @@
     "scripture": "Dhammapada 184",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 41 (Dhammapada 184); the later item in file order is flagged (Chief P267)."
     }
   },
   {
     "id": 202,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Anguttara Nikaya 3.65",
+    "scripture": "Aṅguttara Nikāya 3.65",
+    "scriptureQuote": "But when you know for yourselves: ‘These things are unskillful, blameworthy, criticized by sensible people, and when you undertake them, they lead to harm and suffering’, then you should give them up. What do you think, Kālāmas?",
+    "quoteSource": {
+      "work": "Aṅguttara Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "3.65",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (an3.65, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments an3.65:4.2 to an3.65:5.1"
     }
   },
   {
@@ -2878,17 +3082,29 @@
     "scripture": "Anapanasati Sutta",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Thich Nhat Hanh’s wording, credited to the Anapanasati Sutta; no canonical passage to quote."
     }
   },
   {
     "id": 204,
     "tradition": "Buddhist",
     "category": "Practices",
-    "scripture": "Karaniya Metta Sutta",
+    "scripture": "Sutta Nipāta 1.8",
+    "scriptureQuote": "Even as a mother would protect with her life her child, her only child, so too for all creatures unfold a boundless heart.",
+    "quoteSource": {
+      "work": "Sutta Nipāta",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "1.8",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (snp1.8, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments snp1.8:7.1 to snp1.8:7.4"
     }
   },
   {
@@ -2898,7 +3114,7 @@
     "scripture": "Vinaya, vassa practice",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 19 (Dhammapada 100); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -2908,7 +3124,7 @@
     "scripture": "Zen monastic forms",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Shunryu Suzuki (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
@@ -2918,7 +3134,7 @@
     "scripture": "Satipatthana Sutta",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Sujato’s MN 10 (F1 0.19 < 0.4); the research reference names only the whole discourse."
     }
   },
   {
@@ -2928,7 +3144,7 @@
     "scripture": "Thich Nhat Hanh",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
     }
   },
   {
@@ -2938,7 +3154,7 @@
     "scripture": "Samyutta Nikaya 45.2",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Sujato’s SN 45.2 (F1 0.24 < 0.4)."
     }
   },
   {
@@ -2946,9 +3162,21 @@
     "tradition": "Buddhist",
     "category": "Practices",
     "scripture": "Dhammapada 354",
+    "scriptureQuote": "The gift of the teaching surmounts all other gifts; the taste of the teaching surmounts all other tastes; the joy of the teaching surmounts all other joys; the ending of craving surmounts all suffering.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "354",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp334-359, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Sujato segments dhp354:1 to dhp354:4"
     }
   },
   {

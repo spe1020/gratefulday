@@ -39,6 +39,18 @@
     "pdUrl": "https://ebible.org/engwebp/2CO09.htm",
     "note": "World English Bible text at 2 Corinthians 9:7, verbatim (strict) against the pinned page; overlap with the old translation is shared wording, not leftover text."
   },
+  "38": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Sa\u1e43yutta Nik\u0101ya 22.87, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "47": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/sn22.59/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Sa\u1e43yutta Nik\u0101ya 22.59, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "50": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Dhammapada 348, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
   "107": {
     "pdUrl": "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
     "note": "Jewish Publication Society (1917) text at Exodus 20:8, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
@@ -126,5 +138,21 @@
   "167": {
     "pdUrl": "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
     "note": "Jewish Publication Society (1917) text at Isaiah 47:4, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "190": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Sa\u1e43yutta Nik\u0101ya 56.11, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "191": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Sa\u1e43yutta Nik\u0101ya 56.11, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "200": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/dhp60-75/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Dhammapada 63, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "204": {
+    "pdUrl": "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en",
+    "note": "Bhikkhu Sujato text at Sutta Nip\u0101ta 1.8, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
   }
 }

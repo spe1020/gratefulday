@@ -1,0 +1,256 @@
+{
+ "threshold_f1": 0.4,
+ "tool": "scripts/teachings/locate.ts --max-window 10",
+ "results": [
+  {
+   "id": 34,
+   "segments": "mn10 (Sujato, bilarasuttas translation_text)",
+   "start": "mn10:3.2",
+   "end": "mn10:3.2",
+   "recall": 0.4,
+   "precision": 0.308,
+   "f1": 0.348,
+   "windowSegments": 1
+  },
+  {
+   "id": 36,
+   "segments": "sn56.11 (Sujato, bilarasuttas translation_text)",
+   "start": "sn56.11:2.1",
+   "end": "sn56.11:2.1",
+   "recall": 0.75,
+   "precision": 0.667,
+   "f1": 0.706,
+   "windowSegments": 1
+  },
+  {
+   "id": 37,
+   "segments": "snp1.8 (Sujato, bilarasuttas translation_text)",
+   "start": "snp1.8:3.3",
+   "end": "snp1.8:3.4",
+   "recall": 0.75,
+   "precision": 0.857,
+   "f1": 0.8,
+   "windowSegments": 2
+  },
+  {
+   "id": 38,
+   "segments": "sn22.87 (Sujato, bilarasuttas translation_text)",
+   "start": "sn22.87:3.2",
+   "end": "sn22.87:3.3",
+   "recall": 0.75,
+   "precision": 0.75,
+   "f1": 0.75,
+   "windowSegments": 2
+  },
+  {
+   "id": 40,
+   "segments": "sn12.21 (Sujato, bilarasuttas translation_text)",
+   "start": "sn12.21:1.9",
+   "end": "sn12.21:1.9",
+   "recall": 1,
+   "precision": 0.625,
+   "f1": 0.769,
+   "windowSegments": 1
+  },
+  {
+   "id": 44,
+   "segments": "sn56.11 (Sujato, bilarasuttas translation_text)",
+   "start": "sn56.11:4.2",
+   "end": "sn56.11:4.2",
+   "recall": 0.667,
+   "precision": 0.167,
+   "f1": 0.267,
+   "windowSegments": 1
+  },
+  {
+   "id": 45,
+   "segments": "iti98 (Sujato, bilarasuttas translation_text)",
+   "start": "iti98:2.2",
+   "end": "iti98:2.2",
+   "recall": 0.333,
+   "precision": 0.4,
+   "f1": 0.364,
+   "windowSegments": 1
+  },
+  {
+   "id": 47,
+   "segments": "sn22.59 (Sujato, bilarasuttas translation_text)",
+   "start": "sn22.59:3.1",
+   "end": "sn22.59:4.2",
+   "recall": 0.833,
+   "precision": 0.833,
+   "f1": 0.833,
+   "windowSegments": 7
+  },
+  {
+   "id": 190,
+   "segments": "sn56.11 (Sujato, bilarasuttas translation_text)",
+   "start": "sn56.11:6.3",
+   "end": "sn56.11:7.2",
+   "recall": 0.786,
+   "precision": 0.423,
+   "f1": 0.55,
+   "windowSegments": 3
+  },
+  {
+   "id": 191,
+   "segments": "sn56.11 (Sujato, bilarasuttas translation_text)",
+   "start": "sn56.11:3.2",
+   "end": "sn56.11:3.3",
+   "recall": 0.895,
+   "precision": 0.85,
+   "f1": 0.872,
+   "windowSegments": 2
+  },
+  {
+   "id": 193,
+   "segments": "kp1 (Sujato, bilarasuttas translation_text)",
+   "start": "kp1:2.1",
+   "end": "kp1:2.3",
+   "recall": 0.444,
+   "precision": 0.444,
+   "f1": 0.444,
+   "windowSegments": 3
+  },
+  {
+   "id": 194,
+   "segments": "mn9 (Sujato, bilarasuttas translation_text)",
+   "start": "mn9:10.2",
+   "end": "mn9:10.2",
+   "recall": 0.429,
+   "precision": 0.667,
+   "f1": 0.522,
+   "windowSegments": 1
+  },
+  {
+   "id": 198,
+   "segments": "an5.198 (Sujato, bilarasuttas translation_text)",
+   "start": "an5.198:0.3",
+   "end": "an5.198:1.1",
+   "recall": 0.25,
+   "precision": 0.2,
+   "f1": 0.222,
+   "windowSegments": 2
+  },
+  {
+   "id": 202,
+   "segments": "an3.65 (Sujato, bilarasuttas translation_text)",
+   "start": "an3.65:4.2",
+   "end": "an3.65:5.1",
+   "recall": 0.571,
+   "precision": 0.364,
+   "f1": 0.444,
+   "windowSegments": 3
+  },
+  {
+   "id": 204,
+   "segments": "snp1.8 (Sujato, bilarasuttas translation_text)",
+   "start": "snp1.8:7.1",
+   "end": "snp1.8:7.4",
+   "recall": 0.667,
+   "precision": 0.714,
+   "f1": 0.69,
+   "windowSegments": 4
+  },
+  {
+   "id": 207,
+   "segments": "mn10 (Sujato, bilarasuttas translation_text)",
+   "start": "mn10:9.1",
+   "end": "mn10:9.2",
+   "recall": 0.222,
+   "precision": 0.167,
+   "f1": 0.19,
+   "windowSegments": 2
+  },
+  {
+   "id": 209,
+   "segments": "sn45.2 (Sujato, bilarasuttas translation_text)",
+   "start": "sn45.2:2.2",
+   "end": "sn45.2:2.2",
+   "recall": 0.2,
+   "precision": 0.286,
+   "f1": 0.235,
+   "windowSegments": 1
+  },
+  {
+   "id": 19,
+   "segments": "dhp100-115 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp100:4",
+   "end": "dhp101:1",
+   "recall": 0.556,
+   "precision": 0.833,
+   "f1": 0.667,
+   "windowSegments": 3
+  },
+  {
+   "id": 41,
+   "segments": "dhp179-196 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp184:1",
+   "end": "dhp184:1",
+   "recall": 0.25,
+   "precision": 0.25,
+   "f1": 0.25,
+   "windowSegments": 1
+  },
+  {
+   "id": 48,
+   "segments": "dhp197-208 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp204:0",
+   "end": "dhp204:2",
+   "recall": 0.5,
+   "precision": 0.5,
+   "f1": 0.5,
+   "windowSegments": 3
+  },
+  {
+   "id": 50,
+   "segments": "dhp334-359 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp348:0",
+   "end": "dhp348:2",
+   "recall": 1,
+   "precision": 0.692,
+   "f1": 0.818,
+   "windowSegments": 3
+  },
+  {
+   "id": 192,
+   "segments": "dhp1-20 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp13:4",
+   "end": "dhp13:4",
+   "recall": 0.1,
+   "precision": 0.5,
+   "f1": 0.167,
+   "windowSegments": 1
+  },
+  {
+   "id": 197,
+   "segments": "dhp179-196 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp183:0",
+   "end": "dhp183:4",
+   "recall": 0.5,
+   "precision": 0.5,
+   "f1": 0.5,
+   "windowSegments": 5
+  },
+  {
+   "id": 200,
+   "segments": "dhp60-75 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp63:0",
+   "end": "dhp63:4",
+   "recall": 0.667,
+   "precision": 0.615,
+   "f1": 0.64,
+   "windowSegments": 5
+  },
+  {
+   "id": 210,
+   "segments": "dhp334-359 (Sujato, bilarasuttas translation_text)",
+   "start": "dhp354:0",
+   "end": "dhp354:2",
+   "recall": 0.6,
+   "precision": 0.5,
+   "f1": 0.545,
+   "windowSegments": 3
+  }
+ ]
+}

@@ -323,6 +323,90 @@
       "<span class=\"verse\"[^>]*>[^<]*</span>"
     ]
   },
+  "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en",
+    "sha256": "d0fdeb2109282076a88c42f91ca436bf251fafdb9e281e8a1bc0fbff8d34541e",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp1-20/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp1-20/sujato?lang=en",
+    "sha256": "3f3c1249e4721c4dca1cd07e15df9643c44c9af87797101467d58ea466227569",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp100-115/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp100-115/sujato?lang=en",
+    "sha256": "e5fc8743d0840fcc4b3a3c0fe91a324804a46d72527dadc578cf0956cabfa1be",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp179-196/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp179-196/sujato?lang=en",
+    "sha256": "c26e26123b01aafbe99f38d1c5ff183a61183b8ad27508d8bd6ad4dffd1f3b18",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp197-208/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp197-208/sujato?lang=en",
+    "sha256": "e8aeb8396fb12d7ff6febc976139a843f26bfe184dfa89ab4035169d40f7bf83",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en",
+    "sha256": "1043ff846912b0a2b263bd964d22cec09c437a6cdfba03638bcbd821adbf3207",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp60-75/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp60-75/sujato?lang=en",
+    "sha256": "598f147a47028ab2f1e8fd5f008f6d0ef9cbc67e6c8b875cd40440fd43b75c8a",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en",
+    "sha256": "b264fcb3ffab0f78ca5c089e083e5c38b77979c4b36ff6413d1dc5252b2a4c21",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/mn9/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/mn9/sujato?lang=en",
+    "sha256": "b16c33c4ff82954c137167d6fddaab1898fb20692f8248f57306834cac4f81ad",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn12.21/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn12.21/sujato?lang=en",
+    "sha256": "f9226d2f9685f7246a40d068a0053b359b171421bffe04834c9b7ec57a20b6a6",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn22.59/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn22.59/sujato?lang=en",
+    "sha256": "b6a1518a7a3afa6f395d6d08ab95338e07c9b9199532d71c2bcf54185955be70",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en",
+    "sha256": "1f332923a672b82af854b21ef2a500bf8ce4a533077888d5ea935d30c665f09d",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en",
+    "sha256": "aca4b0e45b58805c485693ba5c4b147a34c772278140d5468837ad67fb75cdb4",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en",
+    "sha256": "50b09d93c48e44d6277f4d323bdfa3dabeaf8c31f8762d0b5db8aaefbad56782",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
   "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
     "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
     "sha256": "e8d31a6405b94f0ec0cdab15c072d684a67f7a4182dc5b9831996e31cd75eb92",
