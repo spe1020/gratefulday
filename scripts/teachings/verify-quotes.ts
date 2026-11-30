@@ -39,6 +39,8 @@ export interface SourceEntry {
    * in the manifest, so a reviewer can see exactly what is removed.
    */
   strip?: string[];
+  /** Free text for reviewers, e.g. that the copy was pinned from a mirror. Not read by the check. */
+  note?: string;
 }
 
 export interface Result {
