@@ -1300,9 +1300,21 @@
     "tradition": "Islamic",
     "category": "Foundational",
     "scripture": "Quran 14:7",
+    "scriptureQuote": "And when your Lord proclaimed: If ye give thanks, I will give you more; but if ye are thankless, lo! my punishment is dire.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "14:7",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (George Allen & Unwin, London, 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/dli.csl.3756"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n270); machine check is a loose match against the OCR text of dli.csl.3756."
     }
   },
   {
@@ -1310,9 +1322,21 @@
     "tradition": "Islamic",
     "category": "Virtues",
     "scripture": "Quran 2:153",
+    "scriptureQuote": "O ye who believe! Seek help in stedfastness and prayer. Lo! Allah is with the stedfast.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "2:153",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n57); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1320,19 +1344,43 @@
     "tradition": "Islamic",
     "category": "Foundational",
     "scripture": "Quran 3:159",
+    "scriptureQuote": "It was by the mercy of Allah that thou wast lenient with them (O Muhammad), for if thou hadst been stern and fierce of heart they would have dispersed from round about thee. So pardon them and ask forgiveness for them and consult with them upon the conduct of affairs. And when thou art resolved, then put thy trust in Allah. Lo! Allah loveth those who put their trust (in Him).",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "3:159",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n99); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
     "id": 88,
     "tradition": "Islamic",
     "category": "Attributes of God",
-    "scripture": "Quran 1:1–2",
+    "scripture": "Quran 1:1",
+    "scriptureQuote": "In the name of Allah, the Beneficent, the Merciful.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "1:1",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n35); machine check is a loose match against the OCR text of MN40248ucmf_9. Pickthall prints this opening line unnumbered; standard numbering 1:1."
     }
   },
   {
@@ -1340,19 +1388,43 @@
     "tradition": "Islamic",
     "category": "Practices",
     "scripture": "Quran 2:152",
+    "scriptureQuote": "Therefore remember Me, I will remember you. Give thanks to Me, and reject not Me.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "2:152",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n57); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
     "id": 90,
     "tradition": "Islamic",
     "category": "Practices",
-    "scripture": "Quran 1:1–7",
+    "scripture": "Quran 1:2",
+    "scriptureQuote": "Praise be to Allah, Lord of the Worlds,",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "1:2",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n35); machine check is a loose match against the OCR text of MN40248ucmf_9. Pickthall numbers this verse 1; standard numbering 1:2."
     }
   },
   {
@@ -1362,7 +1434,7 @@
     "scripture": "Hadith",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Hadith: no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -1370,9 +1442,21 @@
     "tradition": "Islamic",
     "category": "Practices",
     "scripture": "Quran 2:261",
+    "scriptureQuote": "The likeness of those who spend their wealth in Allah’s way is as the likeness of a grain which groweth seven ears, in every ear a hundred grains. Allah giveth increase manifold to whom He will. Allah is All-Embracing, All-Knowing.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "2:261",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n74); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1380,9 +1464,21 @@
     "tradition": "Islamic",
     "category": "Virtues",
     "scripture": "Quran 25:63",
+    "scriptureQuote": "The (faithful) slaves of the Beneficent are they who walk upon the earth modestly, and when the foolish ones address them answer: Peace;",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "25:63",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n385); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1390,9 +1486,21 @@
     "tradition": "Islamic",
     "category": "Attributes of God",
     "scripture": "Quran 11:6",
+    "scriptureQuote": "And there is not a beast in the earth but the sustenance thereof dependeth on Allah. He knoweth its habitation and its repository. All is in a clear record.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "11:6",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n237); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1400,9 +1508,21 @@
     "tradition": "Islamic",
     "category": "Practices",
     "scripture": "Quran 24:22",
+    "scriptureQuote": "And let not those who possess dignity and ease among you swear not to give to the near of kin and to the needy, and to fugitives for the cause of Allah. Let them forgive and show indulgence. Yearn ye not that Allah may forgive you? Allah is Forgiving, Merciful.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "24:22",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (George Allen & Unwin, London, 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/dli.csl.3756"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n373); machine check is a loose match against the OCR text of dli.csl.3756."
     }
   },
   {
@@ -1410,9 +1530,21 @@
     "tradition": "Islamic",
     "category": "Promises",
     "scripture": "Quran 59:23",
+    "scriptureQuote": "He is Allah, than whom there is no other God, the Sovereign Lord, the Holy One, Peace, the Keeper of Faith, the Guardian, the Majestic, the Compeller, the Superb. Glorified be Allah from all that they ascribe as partner (unto Him).",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "59:23",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n591); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1420,19 +1552,43 @@
     "tradition": "Islamic",
     "category": "Virtues",
     "scripture": "Quran 11:112",
+    "scriptureQuote": "So tread thou the straight path as thou art commanded, and those who turn (unto Allah) with thee, and transgress not. Lo! He is Seer of what ye do.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "11:112",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n248); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
     "id": 98,
     "tradition": "Islamic",
     "category": "Foundational",
-    "scripture": "Quran 2:286",
+    "scripture": "Quran 2:201",
+    "scriptureQuote": "And of them (also) is he who saith: “Our Lord! Give unto us in the world that which is good and in the Hereafter that which is good, and guard us from the doom of Fire.”",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "2:201",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n64); machine check is a loose match against the OCR text of MN40248ucmf_9. The old reference said 2:286, but its text was 2:201; corrected."
     }
   },
   {
@@ -1440,9 +1596,21 @@
     "tradition": "Islamic",
     "category": "Attributes of God",
     "scripture": "Quran 7:180",
+    "scriptureQuote": "Allah’s are the fairest names. Invoke Him by them. And leave the company of those who blaspheme His names. They will be requited what they do.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "7:180",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n191); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1452,17 +1620,29 @@
     "scripture": "Quran 65:3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Quran 65:3 crosses a page in the 1930 edition; the OCR copies interleave the running head, so the transcription cannot be machine-checked."
     }
   },
   {
     "id": 101,
     "tradition": "Islamic",
     "category": "Practices",
-    "scripture": "Quran 17:23–24",
+    "scripture": "Quran 17:23",
+    "scriptureQuote": "Thy Lord hath decreed, that ye worship none save Him, and (that ye show) kindness to parents. If one of them or both of them attain old age with thee, say not “Fie” unto them nor repulse them, but speak unto them a gracious word.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "17:23",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n298); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1472,7 +1652,7 @@
     "scripture": "Hadith",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Hadith: no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -1480,9 +1660,21 @@
     "tradition": "Islamic",
     "category": "Practices",
     "scripture": "Quran 17:79",
+    "scriptureQuote": "And some part of the night awake for it, a largess for thee. It may be that thy Lord will raise thee to a praised estate.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "17:79",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n304); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1490,9 +1682,21 @@
     "tradition": "Islamic",
     "category": "Attributes of God",
     "scripture": "Quran 2:195",
+    "scriptureQuote": "Spend your wealth for the cause of Allah, and be not cast by your own hands to ruin; and do good. Lo! Allah loveth the beneficent.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "2:195",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n62); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -1500,9 +1704,21 @@
     "tradition": "Islamic",
     "category": "Promises",
     "scripture": "Quran 39:53",
+    "scriptureQuote": "Say: O My slaves who have been prodigal to their own hurt! Despair not of the mercy of Allah, Who forgiveth all sins. Lo! He is the Forgiving, the Merciful.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "39:53",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n492); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2740,9 +2956,21 @@
     "tradition": "Islamic",
     "category": "Foundational",
     "scripture": "Quran 112:1–2",
+    "scriptureQuote": "Say: He is Allah, the One! Allah, the eternally Besought of all!",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "112:1–2",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n690); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2750,9 +2978,21 @@
     "tradition": "Islamic",
     "category": "Foundational",
     "scripture": "Quran 30:30",
+    "scriptureQuote": "So set thy purpose (O Muhammad) for religion as a man by nature upright—the nature (framed) of Allah, in which He hath created man. There is no altering (the laws of) Allah’s creation. That is the right religion, but most men know not—",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "30:30",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (George Allen & Unwin, London, 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/dli.csl.3756"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n429); machine check is a loose match against the OCR text of dli.csl.3756."
     }
   },
   {
@@ -2762,7 +3002,7 @@
     "scripture": "Hadith of Gabriel",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Hadith: no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -2772,7 +3012,7 @@
     "scripture": "Hadith",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Hadith: no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -2782,7 +3022,7 @@
     "scripture": "Quran 49:13",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Pickthall’s text shares an 8+ word run with the old translation, and an OCR-checked passage cannot clear that flag (Chief P268)."
     }
   },
   {
@@ -2790,9 +3030,21 @@
     "tradition": "Islamic",
     "category": "Virtues",
     "scripture": "Quran 4:135",
+    "scriptureQuote": "O ye who believe! Be ye staunch in justice, witnesses for Allah, even though it be against yourselves or (your) parents or (your) kindred, whether (the case be of) a rich man or a poor man, for Allah is nearer unto both (than ye are). So follow not passion lest ye lapse (from truth) and if ye lapse or fall away, then lo! Allah is ever Informed of what ye do.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "4:135",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n125); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2802,7 +3054,7 @@
     "scripture": "Quran 49:11–12",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Quran 49:11–12 crosses a page; the OCR copies interleave a footnote and running head, and the scan carries handwritten marks, so it cannot be machine-checked."
     }
   },
   {
@@ -2812,7 +3064,7 @@
     "scripture": "Hadith",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Hadith: no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -2820,9 +3072,21 @@
     "tradition": "Islamic",
     "category": "Virtues",
     "scripture": "Quran 49:10",
+    "scriptureQuote": "The believers are naught else than brothers. Therefore make peace between your brethren and observe your duty to Allah that haply ye may obtain mercy.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "49:10",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n548); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2832,7 +3096,7 @@
     "scripture": "Quran 2:183",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Pickthall’s text shares an 8+ word run with the old translation, and an OCR-checked passage cannot clear that flag (Chief P268)."
     }
   },
   {
@@ -2842,7 +3106,7 @@
     "scripture": "Quran 5:6",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Pickthall’s text shares an 8+ word run with the old translation, and an OCR-checked passage cannot clear that flag (Chief P268)."
     }
   },
   {
@@ -2850,9 +3114,21 @@
     "tradition": "Islamic",
     "category": "Practices",
     "scripture": "Quran 4:86",
+    "scriptureQuote": "When ye are greeted with a greeting, greet ye with a better than it or return it. Lo! Allah taketh count of all things.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "4:86",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n118); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2860,9 +3136,21 @@
     "tradition": "Islamic",
     "category": "Practices",
     "scripture": "Quran 17:78",
+    "scriptureQuote": "Establish worship at the going down of the sun until the dark of night, and (the recital of) the Qur’ân at dawn. Lo! (the recital of) the Qur’ân at dawn is ever witnessed.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "17:78",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n304); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2870,9 +3158,21 @@
     "tradition": "Islamic",
     "category": "Promises",
     "scripture": "Quran 94:5–6",
+    "scriptureQuote": "But lo! with hardship goeth ease, Lo! with hardship goeth ease;",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "94:5–6",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n671); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2882,7 +3182,7 @@
     "scripture": "Quran 9:40",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Quran 9:40 crosses a page and carries a footnote mark; the OCR copies interleave footnotes and the running head, so it cannot be machine-checked."
     }
   },
   {
@@ -2892,7 +3192,7 @@
     "scripture": "Quran 2:201",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 98 (Quran 2:201); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -2900,9 +3200,21 @@
     "tradition": "Islamic",
     "category": "Attributes of God",
     "scripture": "Quran 11:90",
+    "scriptureQuote": "Ask pardon of your Lord and then turn unto Him (repentant). Lo! my Lord is Merciful, Loving.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "11:90",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n246); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2910,9 +3222,21 @@
     "tradition": "Islamic",
     "category": "Attributes of God",
     "scripture": "Quran 27:9",
+    "scriptureQuote": "O Moses! Lo! it is I, Allah, the Mighty, the Wise.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "27:9",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n400); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2922,7 +3246,7 @@
     "scripture": "Quran 24:35",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Pickthall’s text shares an 8+ word run with the old translation, and an OCR-checked passage cannot clear that flag (Chief P268)."
     }
   },
   {
@@ -2930,9 +3254,21 @@
     "tradition": "Islamic",
     "category": "Attributes of God",
     "scripture": "Quran 67:14",
+    "scriptureQuote": "Should He not know what He created? And He is the Subtile, the Aware.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "67:14",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Transcribed from the 1930 page image (archive.org in.ernet.dli.2015.216140, page n613); machine check is a loose match against the OCR text of MN40248ucmf_9."
     }
   },
   {
@@ -2942,7 +3278,7 @@
     "scripture": "Quran 59:23",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 96 (Quran 59:23); the later item in file order is flagged (Chief P267)."
     }
   },
   {

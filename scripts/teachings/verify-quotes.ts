@@ -23,7 +23,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { containsInOrder, normalizeForVerify, normalizeLoose, quoteParts } from './text.ts';
+import { containsInOrder, normalizeForVerify, normalizeLoose, normalizeOcr, quoteParts } from './text.ts';
 import { isMain } from './is-main.ts';
 
 export interface SourceEntry {
@@ -103,9 +103,10 @@ export function extractText(rawBody: string, entry: SourceEntry): string {
 /** Pure check of one quote against one source text. */
 export function verifyQuote(quote: string, sourceText: string, ocr = false): { strict: boolean; loose: boolean; ok: boolean } {
   const strictParts = quoteParts(quote).map(normalizeForVerify);
-  const looseParts = quoteParts(quote).map(normalizeLoose);
   const strict = containsInOrder(normalizeForVerify(sourceText), strictParts).ok;
-  const loose = containsInOrder(normalizeLoose(sourceText), looseParts).ok;
+  // Loose decides only for OCR copies, so it uses the OCR normalisation.
+  const norm = ocr ? normalizeOcr : normalizeLoose;
+  const loose = containsInOrder(norm(sourceText), quoteParts(quote).map(norm)).ok;
   return { strict, loose, ok: ocr ? loose : strict };
 }
 

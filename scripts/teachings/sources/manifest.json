@@ -1,4 +1,24 @@
 {
+  "https://archive.org/details/MN40248ucmf_9": {
+    "fetch": "https://archive.org/download/MN40248ucmf_9/MN40248ucmf_9_djvu.txt",
+    "sha256": "a70b023fe64e31d22f7bca711bbb3adc5463d470b8bc0c1791b901894b7b7a3e",
+    "format": "text",
+    "ocr": true,
+    "strip": [
+      "\\n\\s*\\d{1,3} ?\\. "
+    ],
+    "note": "OCR text of a 1930 scan; every passage was transcribed from the page image and only loose-matched here. The strip pattern removes verse numbers at the start of a line, so a two-verse passage matches."
+  },
+  "https://archive.org/details/dli.csl.3756": {
+    "fetch": "https://archive.org/download/dli.csl.3756/3756_djvu.txt",
+    "sha256": "5a81c3faa6a1e775901743a5d76cbebdcab0ca9c5dbb5d8f47b965ca9dba2d0e",
+    "format": "text",
+    "ocr": true,
+    "strip": [
+      "\\n\\s*\\d{1,3} ?\\. "
+    ],
+    "note": "OCR text of a 1930 scan; every passage was transcribed from the page image and only loose-matched here. The strip pattern removes verse numbers at the start of a line, so a two-verse passage matches."
+  },
   "https://ebible.org/engwebp/1CO12.htm": {
     "fetch": "https://ebible.org/engwebp/1CO12.htm",
     "sha256": "033344ceddc1a4ec4483ef5bb397eff2225373a309b8d7d86500a2631294a1d0",

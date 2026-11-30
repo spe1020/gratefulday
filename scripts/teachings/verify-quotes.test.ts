@@ -26,6 +26,16 @@ describe('verifyQuote', () => {
   });
 });
 
+describe('OCR loose mode', () => {
+  it('ignores lost diacritics and a compound hyphen split across a line, only for OCR copies', () => {
+    const ocrText = 'the Qur\u2019an at dawn. Allah is All-Embracing, All-\nKnowing. 262. Those';
+    const q = 'the Qur\u2019\u00e2n at dawn. Allah is All-Embracing, All-Knowing.';
+    expect(verifyQuote(q, ocrText, true).ok).toBe(true);
+    expect(verifyQuote(q, ocrText, false).ok).toBe(false);
+    expect(verifyQuote('Allah is All-Embracing, All-Wise.', ocrText, true).ok).toBe(false);
+  });
+});
+
 describe('extractText', () => {
   it('strips HTML and decodes entities', () => {
     expect(htmlToText('<p>Faith &amp; hope&#8212;love</p><script>x()</script>')).toContain('Faith & hope—love');
