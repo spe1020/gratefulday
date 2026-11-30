@@ -13,7 +13,7 @@
  *
  * sources.json, keyed by the item's quoteSource.url:
  *   { "<url>": { "fetch": "<url actually fetched>", "sha256": "<hex sha256 of the fetched body, as UTF-8>",
- *                "format": "text" | "html" | "json", "jsonKey"?: "translation_text", "ocr"?: true } }
+ *                "format": "text" | "html" | "json", "jsonKey"?: "translation_text" | "versions.0.text", "ocr"?: true } }
  * - sha256 pins the copy. A mismatch fails the item (the edition changed under us).
  * - strip: apparatus patterns removed after the sha256 check (verse numbers, footnote marks).
  * - ocr: the copy is OCR of a scan, so the loose comparison (no punctuation) decides
@@ -86,7 +86,11 @@ export function extractText(rawBody: string, entry: SourceEntry): string {
   if (entry.format === 'html') return htmlToText(body);
   if (entry.format === 'json') {
     const parsed = JSON.parse(body) as Record<string, unknown>;
-    const root = entry.jsonKey ? parsed[entry.jsonKey] : parsed;
+    // jsonKey is a dotted path; numeric parts index arrays ("versions.0.text").
+    let root: unknown = parsed;
+    for (const part of entry.jsonKey ? entry.jsonKey.split('.') : []) {
+      root = root && typeof root === 'object' ? (root as Record<string, unknown>)[part] : undefined;
+    }
     const parts: string[] = [];
     collectStrings(root, parts);
     return parts.join(' ');

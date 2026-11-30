@@ -322,5 +322,185 @@
       "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
       "<span class=\"verse\"[^>]*>[^<]*</span>"
     ]
+  },
+  "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "e8d31a6405b94f0ec0cdab15c072d684a67f7a4182dc5b9831996e31cd75eb92",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Deuteronomy.6.4-5?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.6.4-5?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "14bb357463adbbd83927977b843432063615e137499442071e8ebda4eec86a5a",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Deuteronomy.8.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.8.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "c23360e361ddbd6994b15529f4f9260c503d10b87bf809977b4375e058201174",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.13.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.13.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "8ee56dc599fb5821cc0dd4192798269b2432235706598ce3cd1701587128f97f",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "b8e9286324d9fca2778b1bb3b0d688e5bd1d1fdf08d3759d23e7d098405f2d4d",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.25.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.25.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "221aba20f6940a8115c37c75b450df9b9958f10a238ef887c8bc85641479eb9e",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.3.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.3.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "9bebd7bee27b03fa84dd215792297989cfd8c9b580d26e0e9eb2968f5c4df45c",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.3.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.3.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "68fcb9dc7926dbb5b998bf575df33b99b4736bd00becd7cb40c3d229fdd21652",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.34.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.34.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "3d27986e5bfe3d352feee991bdd3a0da5dd8863f3c8196c10bf7422dc557a624",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.6.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.6.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "498bebe37e633eb41294803a4770096887de5a3aa64c6aab834c2d1414398235",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.1.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.1.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "94892561a33d0f9bb1ddbfbf4372825a70457d6dae5d19498e73815b51288d2c",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.17.7?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.17.7?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "afcb14afc63b5293df9e75944f2836336dfa091cda3a03d2ae71f5f600eeb154",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.18.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.18.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "32872da4dfe2c05908979c98e3f90752c5995c6578108479f1379cf474779f0c",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.29.35?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.29.35?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "f734a11428f255260db983079da9a87e1616208eae0989496deee25d4d782016",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "3e174e6a6fdaea63f28e357251fb01d4d688402c4dfe9211b14517e7ea4367bc",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Jeremiah.29.11?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Jeremiah.29.11?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "ee773c07fbbd3e4a9f7382b9f0fa5b6c6045281832553abec652d3f673f8453b",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Joel.2.13?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Joel.2.13?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "963cad94480107ea89859b890478be2337438e48a6aadca170a3cb97a38aaf79",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.19.18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.19.18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "31eabfbd1c77d2d2da0bc43077c3155d6f080da1ca210e0c309e319e12af55a6",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.19.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.19.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "e6190ede73078bbb5791e1202ba003e166612248421321ee2f540f33a3b22616",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.19.32?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.19.32?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "b4f3b6c35a05d6647a521a8b9e7220be14859d9cd6a30a2d1a0b618bf3d5592d",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.23.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.23.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "56c5b2ca07444cde8edf4b846874f57669286dcaf8823142a9a3cfc42d8bf8c1",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Numbers.6.26?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Numbers.6.26?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "7e8964fd9404dfb7d3471d0f0eab42cfc9698b2a1288c2a91cc148562f53e1fc",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Proverbs.20.27?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Proverbs.20.27?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "75a73d215241fef2f7ba4c18dd36a35c15d5df5c3ba9770e584fe47f921b8a76",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Proverbs.3.17-18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Proverbs.3.17-18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "b31bac2e25797bf75329216d290ff0c30278dcfc04f7e7961cdd08d7df39fbee",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.27.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.27.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "fbe359ce109a33065a7d99d7b7d14f82682f5b9f49dad62a1090d24674cb9570",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.34.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.34.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "55d63cf184eeed294e053a434fabaaf19312e1d88b55b99d7d259acd960211f1",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.56.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.56.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "bac4c8008ddd5176011a2251cc9828eee97b0c4fac0f91b5a67b73c7c541a474",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.85.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.85.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "ded0711ed120c9705a012e5f8f01ef362a090a0166a80618f6f18aace03564a2",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.89.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.89.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "98702dad5f08456cf101b17b68cff9e3180c83d2ed9457c6b7e4d89e63f787e2",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.89.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.89.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "29544ad5e90f6802936afe4f6bac72b2efa4fa4a5f854f3e28c70328dc0f420f",
+    "format": "json",
+    "jsonKey": "versions.0.text"
   }
 }

@@ -1308,7 +1308,7 @@
     "scripture": "Talmud, Menachot 43b",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Talmud (Menachot 43b): no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -1316,9 +1316,21 @@
     "tradition": "Jewish",
     "category": "Practices",
     "scripture": "Exodus 20:8",
+    "scriptureQuote": "Remember the sabbath day, to keep it holy.",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "20:8",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1326,9 +1338,21 @@
     "tradition": "Jewish",
     "category": "Virtues",
     "scripture": "Psalm 89:3",
+    "scriptureQuote": "For I have said: 'For ever is mercy built; In the very heavens Thou dost establish Thy faithfulness.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "89:3",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.89.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1336,9 +1360,21 @@
     "tradition": "Jewish",
     "category": "Practices",
     "scripture": "Deuteronomy 15:10",
+    "scriptureQuote": "Thou shalt surely give him, and thy heart shall not be grieved when thou givest unto him; because that for this thing the LORD thy God will bless thee in all thy work, and in all that thou puttest thy hand unto.",
+    "quoteSource": {
+      "work": "Deuteronomy",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "15:10",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1348,7 +1384,7 @@
     "scripture": "Jewish liturgy",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Singer, Authorised Daily Prayer Book, 1890); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1358,7 +1394,7 @@
     "scripture": "Mishnah, Pirkei Avot",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Taylor, Sayings of the Jewish Fathers, 1897); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1366,9 +1402,21 @@
     "tradition": "Jewish",
     "category": "Practices",
     "scripture": "Deuteronomy 8:10",
+    "scriptureQuote": "And thou shalt eat and be satisfied, and bless the LORD thy God for the good land which He hath given thee.",
+    "quoteSource": {
+      "work": "Deuteronomy",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "8:10",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Deuteronomy.8.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1378,7 +1426,7 @@
     "scripture": "Talmud, Shabbat 30b",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Talmud (Shabbat 30b), and the old text was a paraphrase: no public-domain or CC0 English translation identified."
     }
   },
   {
@@ -1388,7 +1436,7 @@
     "scripture": "Numbers 12:3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "The old text was a blend with no identifiable source passage."
     }
   },
   {
@@ -1396,9 +1444,21 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Psalm 56:4",
+    "scriptureQuote": "In the day that I am afraid, I will put my trust in Thee.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "56:4",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.56.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1406,9 +1466,21 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Genesis 29:35",
+    "scriptureQuote": "And she conceived again, and bore a son; and she said: ‘This time will I praise the LORD.’ Therefore she called his name Judah; and she left off bearing.",
+    "quoteSource": {
+      "work": "Genesis",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "29:35",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Genesis.29.35?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1418,7 +1490,7 @@
     "scripture": "Pirkei Avot 1:2",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Taylor 1897); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1428,7 +1500,7 @@
     "scripture": "Pirkei Avot 4:1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Taylor 1897); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1438,7 +1510,7 @@
     "scripture": "Jewish liturgy",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Singer 1890); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1446,9 +1518,21 @@
     "tradition": "Jewish",
     "category": "Promises",
     "scripture": "Numbers 6:26",
+    "scriptureQuote": "The LORD lift up His countenance upon thee, and give thee peace.",
+    "quoteSource": {
+      "work": "Numbers",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "6:26",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Numbers.6.26?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1458,7 +1542,7 @@
     "scripture": "Jewish liturgy",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Singer 1890); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1466,9 +1550,21 @@
     "tradition": "Jewish",
     "category": "Attributes of God",
     "scripture": "Psalm 89:2",
+    "scriptureQuote": "I will sing of the mercies of the LORD for ever; To all generations will I make known Thy faithfulness with my mouth.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "89:2",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.89.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1476,9 +1572,21 @@
     "tradition": "Jewish",
     "category": "Virtues",
     "scripture": "Psalm 27:14",
+    "scriptureQuote": "Wait on the LORD; Be strong, and let thy heart take courage; Yea, wait thou for the LORD.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "27:14",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.27.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1488,7 +1596,7 @@
     "scripture": "Pirkei Avot 2:2",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (De Sola & Raphall, Eighteen Treatises from the Mishna, 1843); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1496,9 +1604,21 @@
     "tradition": "Jewish",
     "category": "Attributes of God",
     "scripture": "Exodus 34:6",
+    "scriptureQuote": "And the LORD passed by before him, and proclaimed: ‘The LORD, the LORD, God, merciful and gracious, long-suffering, and abundant in goodness and truth;",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "34:6",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.34.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1506,9 +1626,21 @@
     "tradition": "Jewish",
     "category": "Promises",
     "scripture": "Jeremiah 29:11",
+    "scriptureQuote": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you a future and a hope.",
+    "quoteSource": {
+      "work": "Jeremiah",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "29:11",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Jeremiah.29.11?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1966,9 +2098,21 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Genesis 17:7",
+    "scriptureQuote": "And I will establish My covenant between Me and thee and thy seed after thee throughout their generations for an everlasting covenant, to be a God unto thee and to thy seed after thee.",
+    "quoteSource": {
+      "work": "Genesis",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "17:7",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Genesis.17.7?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1976,9 +2120,21 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Genesis 1:1",
+    "scriptureQuote": "In the beginning God created the heaven and the earth.",
+    "quoteSource": {
+      "work": "Genesis",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "1:1",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Genesis.1.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1986,9 +2142,21 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Exodus 13:3",
+    "scriptureQuote": "And Moses said unto the people: ‘Remember this day, in which ye came out from Egypt, out of the house of bondage; for by strength of hand the LORD brought you out from this place; there shall no leavened bread be eaten.",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "13:3",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.13.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1996,9 +2164,21 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Deuteronomy 6:4–5",
+    "scriptureQuote": "HEAR, O ISRAEL: THE LORD OUR GOD, THE LORD IS ONE. And thou shalt love the LORD thy God with all thy heart, and with all thy soul, and with all thy might.",
+    "quoteSource": {
+      "work": "Deuteronomy",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "6:4–5",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Deuteronomy.6.4-5?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2006,19 +2186,43 @@
     "tradition": "Jewish",
     "category": "Foundational",
     "scripture": "Proverbs 3:17–18",
+    "scriptureQuote": "Her ways are ways of pleasantness, And all her paths are peace. She is a tree of life to them that lay hold upon her, And happy is every one that holdest her fast.",
+    "quoteSource": {
+      "work": "Proverbs",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "3:17–18",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Proverbs.3.17-18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 153,
     "tradition": "Jewish",
     "category": "Virtues",
-    "scripture": "Psalm 85:11",
+    "scripture": "Psalm 85:12",
+    "scriptureQuote": "Truth springeth out of the earth; And righteousness hath looked down from heaven.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "85:12",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.85.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2026,9 +2230,21 @@
     "tradition": "Jewish",
     "category": "Virtues",
     "scripture": "Leviticus 19:32",
+    "scriptureQuote": "Thou shalt rise up before the hoary head, and honour the face of the old man, and thou shalt fear thy God: I am the LORD.",
+    "quoteSource": {
+      "work": "Leviticus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "19:32",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus.19.32?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2036,9 +2252,21 @@
     "tradition": "Jewish",
     "category": "Virtues",
     "scripture": "Joel 2:13",
+    "scriptureQuote": "And rend your heart, and not your garments, And turn unto the LORD your God; For He is gracious and compassionate, long-suffering, and abundant in mercy, And repenteth Him of the evil.",
+    "quoteSource": {
+      "work": "Joel",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "2:13",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Joel.2.13?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2046,29 +2274,65 @@
     "tradition": "Jewish",
     "category": "Virtues",
     "scripture": "Leviticus 19:18",
+    "scriptureQuote": "Thou shalt not take vengeance, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am the LORD.",
+    "quoteSource": {
+      "work": "Leviticus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "19:18",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus.19.18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 157,
     "tradition": "Jewish",
     "category": "Virtues",
-    "scripture": "Psalm 34:13",
+    "scripture": "Psalm 34:14",
+    "scriptureQuote": "Keep thy tongue from evil, And thy lips from speaking guile.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "34:14",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.34.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 158,
     "tradition": "Jewish",
     "category": "Practices",
-    "scripture": "Genesis 18:1–2",
+    "scripture": "Genesis 18:1",
+    "scriptureQuote": "And the LORD appeared unto him by the terebinths of Mamre, as he sat in the tent door in the heat of the day;",
+    "quoteSource": {
+      "work": "Genesis",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "18:1",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Genesis.18.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2078,7 +2342,7 @@
     "scripture": "Jewish liturgy",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs an edition outside the approved list (Singer 1890); flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -2086,9 +2350,21 @@
     "tradition": "Jewish",
     "category": "Practices",
     "scripture": "Proverbs 20:27",
+    "scriptureQuote": "The spirit of man is the lamp of the LORD, searching all the inward parts.",
+    "quoteSource": {
+      "work": "Proverbs",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "20:27",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Proverbs.20.27?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2096,9 +2372,21 @@
     "tradition": "Jewish",
     "category": "Practices",
     "scripture": "Leviticus 23:4",
+    "scriptureQuote": "These are the appointed seasons of the LORD, even holy convocations, which ye shall proclaim in their appointed season.",
+    "quoteSource": {
+      "work": "Leviticus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "23:4",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus.23.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2106,9 +2394,21 @@
     "tradition": "Jewish",
     "category": "Promises",
     "scripture": "Exodus 3:12",
+    "scriptureQuote": "And He said: ‘Certainly I will be with thee; and this shall be the token unto thee, that I have sent thee: when thou hast brought forth the people out of Egypt, ye shall serve God upon this mountain.’",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "3:12",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.3.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2116,9 +2416,21 @@
     "tradition": "Jewish",
     "category": "Promises",
     "scripture": "Exodus 6:6",
+    "scriptureQuote": "Wherefore say unto the children of Israel: I am the LORD, and I will bring you out from under the burdens of the Egyptians, and I will deliver you from their bondage, and I will redeem you with an outstretched arm, and with great judgments;",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "6:6",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.6.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2128,7 +2440,7 @@
     "scripture": "Jeremiah 29:11",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Duplicate of id 126 (Jeremiah 29:11); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -2136,9 +2448,21 @@
     "tradition": "Jewish",
     "category": "Attributes of God",
     "scripture": "Leviticus 19:2",
+    "scriptureQuote": "Speak unto all the congregation of the children of Israel, and say unto them: Ye shall be holy; for I the LORD your God am holy.",
+    "quoteSource": {
+      "work": "Leviticus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "19:2",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus.19.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2146,9 +2470,21 @@
     "tradition": "Jewish",
     "category": "Attributes of God",
     "scripture": "Exodus 25:8",
+    "scriptureQuote": "And let them make Me a sanctuary, that I may dwell among them.",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "25:8",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.25.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2156,9 +2492,21 @@
     "tradition": "Jewish",
     "category": "Attributes of God",
     "scripture": "Isaiah 47:4",
+    "scriptureQuote": "Our Redeemer, the LORD of hosts is His name, The Holy One of Israel.",
+    "quoteSource": {
+      "work": "Isaiah",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "47:4",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -2166,9 +2514,21 @@
     "tradition": "Jewish",
     "category": "Attributes of God",
     "scripture": "Exodus 3:14",
+    "scriptureQuote": "And God said unto Moses: ‘I AM THAT I AM’; and He said: ‘Thus shalt thou say unto the children of Israel: I AM hath sent me unto you.’",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Jewish",
+      "tradition": "Jewish",
+      "reference": "3:14",
+      "edition": "The Holy Scriptures According to the Masoretic Text: A New Translation (Jewish Publication Society, 1917), via Sefaria",
+      "translator": "Jewish Publication Society (1917)",
+      "year": 1917,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus.3.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {

@@ -39,6 +39,14 @@
     "pdUrl": "https://ebible.org/engwebp/2CO09.htm",
     "note": "World English Bible text at 2 Corinthians 9:7, verbatim (strict) against the pinned page; overlap with the old translation is shared wording, not leftover text."
   },
+  "107": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Exodus 20:8, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "126": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Jeremiah.29.11?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Jeremiah 29:11, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
   "130": {
     "pdUrl": "https://ebible.org/engwebp/1CO12.htm",
     "note": "World English Bible text at 1 Corinthians 12:27, verbatim (strict) against the pinned page; overlap with the old translation is shared wording, not leftover text."
@@ -82,5 +90,41 @@
   "147": {
     "pdUrl": "https://ebible.org/kjv/ISA06.htm",
     "note": "King James Version text at Isaiah 6:3, verbatim (strict) against the pinned page; overlap with the old translation is shared wording, not leftover text."
+  },
+  "148": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Genesis.17.7?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Genesis 17:7, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "150": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Exodus.13.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Exodus 13:3, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "151": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Deuteronomy.6.4-5?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Deuteronomy 6:4\u20135, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "152": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Proverbs.3.17-18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Proverbs 3:17\u201318, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "155": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Joel.2.13?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Joel 2:13, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "163": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Exodus.6.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Exodus 6:6, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "165": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Leviticus.19.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Leviticus 19:2, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "166": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Exodus.25.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Exodus 25:8, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "167": {
+    "pdUrl": "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "note": "Jewish Publication Society (1917) text at Isaiah 47:4, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
   }
 }

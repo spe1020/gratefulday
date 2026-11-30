@@ -48,6 +48,14 @@ describe('strip patterns', () => {
   });
 });
 
+describe('extractText with a dotted jsonKey', () => {
+  it('reads only the text at that path, not notes beside it', () => {
+    const body = JSON.stringify({ versions: [{ versionNotes: 'notes here', text: ['Hear, O Israel', 'and thou shalt love'] }] });
+    const text = extractText(body, { fetch: '', sha256: '', format: 'json', jsonKey: 'versions.0.text' });
+    expect(text).toBe('Hear, O Israel and thou shalt love');
+  });
+});
+
 describe('verifyAll', () => {
   const url = 'https://example.org/genesis-1';
   const entry: SourceEntry = { fetch: 'https://example.org/raw', sha256: sha(SOURCE), format: 'text' };
