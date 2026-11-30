@@ -1,0 +1,76 @@
+{
+ "threshold_f1": 0.4,
+ "tool": "scripts/teachings/locate.ts --max-window 4, scoped to the cited chapter (228: chapter 4 per research)",
+ "results": [
+  {
+   "id": 222,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz6:124.2",
+   "end": "zz6:125.1",
+   "recall": 0.182,
+   "precision": 0.5,
+   "f1": 0.267,
+   "windowSegments": 2
+  },
+  {
+   "id": 223,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz4:27.1",
+   "end": "zz4:27.1",
+   "recall": 0.571,
+   "precision": 0.8,
+   "f1": 0.667,
+   "windowSegments": 1
+  },
+  {
+   "id": 227,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz3:6.3",
+   "end": "zz3:6.3",
+   "recall": 0.214,
+   "precision": 0.3,
+   "f1": 0.25,
+   "windowSegments": 1
+  },
+  {
+   "id": 228,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz4:78.11",
+   "end": "zz4:78.11",
+   "recall": 0.444,
+   "precision": 0.364,
+   "f1": 0.4,
+   "windowSegments": 1
+  },
+  {
+   "id": 229,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz3:7.4",
+   "end": "zz3:8.1",
+   "recall": 0.526,
+   "precision": 0.4,
+   "f1": 0.455,
+   "windowSegments": 2
+  },
+  {
+   "id": 230,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz2:101.4",
+   "end": "zz2:101.5",
+   "recall": 0.375,
+   "precision": 0.286,
+   "f1": 0.324,
+   "windowSegments": 2
+  },
+  {
+   "id": 231,
+   "segments": "Giles, Chuang Tzu (Gutenberg #59709), chapter.paragraph.sentence, notes removed",
+   "start": "zz3:2.3",
+   "end": "zz3:2.4",
+   "recall": 0.143,
+   "precision": 0.133,
+   "f1": 0.138,
+   "windowSegments": 2
+  }
+ ]
+}

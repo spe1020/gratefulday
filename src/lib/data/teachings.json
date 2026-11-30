@@ -3764,17 +3764,29 @@
     "scripture": "Zhuangzi, ch. 6",
     "verification": {
       "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "note": "Locator found no confident match in Giles’s chapter (F1 0.267 < 0.4)."
     }
   },
   {
     "id": 223,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Zhuangzi, ch. 4",
+    "scripture": "Zhuangzi 4",
+    "scriptureQuote": "\"You hear not with the ears, but with the mind; not with the mind, but with your soul.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "4",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "status": "verified",
+      "note": "Giles segments zz4:27.1. Legge’s Zhuangzi has no clean public text available; Giles is on the approved list."
     }
   },
   {
@@ -3814,27 +3826,51 @@
     "scripture": "Zhuangzi, ch. 3",
     "verification": {
       "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "note": "Locator found no confident match in Giles’s chapter (F1 0.25 < 0.4)."
     }
   },
   {
     "id": 228,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Zhuangzi, ch. 1",
+    "scripture": "Zhuangzi 4",
+    "scriptureQuote": "All men know the use of useful things; but they do not know the use of useless things.\"",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "4",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "status": "verified",
+      "note": "Giles segments zz4:78.11. Legge’s Zhuangzi has no clean public text available; Giles is on the approved list."
     }
   },
   {
     "id": 229,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Zhuangzi, ch. 3",
+    "scripture": "Zhuangzi 3",
+    "scriptureQuote": "For at the joints there are always interstices, and the edge of a chopper being without thickness, it remains only to insert that which is without thickness into such an interstice. By these means the interstice will be enlarged, and the blade will find plenty of room.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "3",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "status": "verified",
+      "note": "Giles segments zz3:7.4 to zz3:8.1. Legge’s Zhuangzi has no clean public text available; Giles is on the approved list."
     }
   },
   {
@@ -3844,7 +3880,7 @@
     "scripture": "Zhuangzi, ch. 2",
     "verification": {
       "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "note": "Locator found no confident match in Giles’s chapter (F1 0.324 < 0.4)."
     }
   },
   {
@@ -3854,7 +3890,7 @@
     "scripture": "Zhuangzi, ch. 3",
     "verification": {
       "status": "flagged",
-      "note": "Zhuangzi: pending, Project Gutenberg was unavailable when this commit was made."
+      "note": "Locator found no confident match in Giles’s chapter (F1 0.138 < 0.4)."
     }
   },
   {

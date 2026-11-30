@@ -11,6 +11,7 @@ The Daily Readers passages (`src/lib/data/teachings.json`) are quoted word for w
 | Jewish Publication Society (1917), *The Holy Scriptures According to the Masoretic Text: A New Translation*, via Sefaria | Public domain in the US (published 1917; Sefaria lists it as Public Domain) | 30 |
 | Bhikkhu Sujato, translations on SuttaCentral (2018–2021) | CC0 1.0, dedicated to the public domain (https://suttacentral.net/licensing) | 19 |
 | James Legge, *The Tao Teh King* (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216 | Public domain in the US (published 1891) | 11 |
+| Herbert A. Giles, *Chuang Tzu: Mystic, Moralist, and Social Reformer* (1889), Project Gutenberg #59709 | Public domain in the US (published 1889) | 3 |
 | Marmaduke Pickthall, *The Meaning of the Glorious Koran* (1930; Knopf and George Allen & Unwin printings, archive.org scans) | Public domain in the US (published 1930; US term ended 2025-12-31) | 28 |
 
 Items marked `flagged` show no passage; see each item's `verification.note`.

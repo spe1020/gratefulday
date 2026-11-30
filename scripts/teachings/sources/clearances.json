@@ -154,5 +154,9 @@
   "204": {
     "pdUrl": "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en",
     "note": "Bhikkhu Sujato text at Sutta Nip\u0101ta 1.8, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
+  },
+  "223": {
+    "pdUrl": "https://www.gutenberg.org/ebooks/59709",
+    "note": "Herbert A. Giles text at Zhuangzi 4, verbatim (strict) against the pinned source; overlap with the old translation is shared wording, not leftover text."
   }
 }
