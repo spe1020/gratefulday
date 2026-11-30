@@ -8,6 +8,7 @@
  *   node scripts/teachings/schema.ts <teachings.json>
  */
 import { readFileSync } from 'node:fs';
+import { PD_BY_DEDICATION } from './editions.ts';
 import { isMain } from './is-main.ts';
 
 export const TRADITIONS = ['Christian', 'Jewish', 'Islamic', 'Buddhist', 'Taoist', 'Stoic'] as const;
@@ -115,7 +116,7 @@ export function validateReader(r: Record<string, unknown>): SchemaError[] {
   if (s.tradition !== r.tradition) err('quoteSource.tradition', 'differs from item tradition');
   if (!RIGHTS_BASES.includes(s.rightsBasis as never)) err('quoteSource.rightsBasis', 'must be public-domain-us or cc0');
   if (typeof s.year !== 'number' || !Number.isInteger(s.year)) err('quoteSource.year', 'not an integer');
-  else if (s.rightsBasis === 'public-domain-us' && s.year > PD_US_LATEST_YEAR) {
+  else if (s.rightsBasis === 'public-domain-us' && s.year > PD_US_LATEST_YEAR && !PD_BY_DEDICATION.has(s.translator as string)) {
     err('quoteSource.year', `public-domain-us needs publication in ${PD_US_LATEST_YEAR} or earlier`);
   }
   if (nonEmpty(s.url) && !/^https:\/\//.test(s.url as string)) err('quoteSource.url', 'must be https');

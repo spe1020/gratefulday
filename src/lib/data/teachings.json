@@ -4,19 +4,43 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "Ephesians 2:8",
+    "scriptureQuote": "for by grace you have been saved through faith, and that not of yourselves; it is the gift of God,",
+    "quoteSource": {
+      "work": "Ephesians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "2:8",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/EPH02.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 2,
     "tradition": "Christian",
     "category": "Practices",
-    "scripture": "Exodus 20:8–11",
+    "scripture": "Exodus 20:8–10",
+    "scriptureQuote": "Remember the sabbath day, to keep it holy. Six days shalt thou labour, and do all thy work: But the seventh day is the sabbath of the LORD thy God: in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy manservant, nor thy maidservant, nor thy cattle, nor thy stranger that is within thy gates:",
+    "quoteSource": {
+      "work": "Exodus",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "20:8–10",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/EXO20.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -24,9 +48,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "Hebrews 11:1",
+    "scriptureQuote": "Now faith is assurance of things hoped for, proof of things not seen.",
+    "quoteSource": {
+      "work": "Hebrews",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "11:1",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/HEB11.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -34,9 +70,21 @@
     "tradition": "Christian",
     "category": "Promises",
     "scripture": "Romans 15:13",
+    "scriptureQuote": "Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit.",
+    "quoteSource": {
+      "work": "Romans",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "15:13",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/ROM15.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -44,9 +92,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Matthew 5:7",
+    "scriptureQuote": "Blessed are the merciful, for they shall obtain mercy.",
+    "quoteSource": {
+      "work": "Matthew",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "5:7",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/MAT05.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -54,9 +114,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Romans 8:28",
+    "scriptureQuote": "We know that all things work together for good for those who love God, for those who are called according to his purpose.",
+    "quoteSource": {
+      "work": "Romans",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "8:28",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/ROM08.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -64,9 +136,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "James 4:6",
+    "scriptureQuote": "But he gives more grace. Therefore it says, “God resists the proud, but gives grace to the humble.”",
+    "quoteSource": {
+      "work": "James",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "4:6",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/JAS04.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -74,9 +158,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Nehemiah 8:10",
+    "scriptureQuote": "Then he said unto them, Go your way, eat the fat, and drink the sweet, and send portions unto them for whom nothing is prepared: for this day is holy unto our Lord: neither be ye sorry; for the joy of the LORD is your strength.",
+    "quoteSource": {
+      "work": "Nehemiah",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "8:10",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/NEH08.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -84,9 +180,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Philippians 4:11–12",
+    "scriptureQuote": "Not that I speak because of lack, for I have learned in whatever state I am, to be content in it. I know how to be humbled, and I also know how to abound. In any and all circumstances I have learned the secret both to be filled and to be hungry, both to abound and to be in need.",
+    "quoteSource": {
+      "work": "Philippians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "4:11–12",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/PHP04.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -94,9 +202,21 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "1 Peter 4:10",
+    "scriptureQuote": "As each has received a gift, employ it in serving one another, as good managers of the grace of God in its various forms.",
+    "quoteSource": {
+      "work": "1 Peter",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "4:10",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/1PE04.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -104,9 +224,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "James 1:4",
+    "scriptureQuote": "Let endurance have its perfect work, that you may be perfect and complete, lacking in nothing.",
+    "quoteSource": {
+      "work": "James",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "1:4",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/JAS01.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -114,9 +246,21 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "Psalm 95:6",
+    "scriptureQuote": "O come, let us worship and bow down: let us kneel before the LORD our maker.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "95:6",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/PSA095.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -124,9 +268,21 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "Philippians 4:6",
+    "scriptureQuote": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",
+    "quoteSource": {
+      "work": "Philippians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "4:6",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/PHP04.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -134,9 +290,21 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "Colossians 3:13",
+    "scriptureQuote": "bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do.",
+    "quoteSource": {
+      "work": "Colossians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "3:13",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/COL03.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -144,9 +312,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "Proverbs 3:5–6",
+    "scriptureQuote": "¶ Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",
+    "quoteSource": {
+      "work": "Proverbs",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "3:5–6",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/PRO03.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -154,9 +334,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Lamentations 3:22–23",
+    "scriptureQuote": "¶ It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.",
+    "quoteSource": {
+      "work": "Lamentations",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "3:22–23",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/LAM03.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -164,9 +356,21 @@
     "tradition": "Christian",
     "category": "Promises",
     "scripture": "Philippians 4:7",
+    "scriptureQuote": "And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
+    "quoteSource": {
+      "work": "Philippians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "4:7",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/PHP04.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -174,9 +378,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "1 John 4:19",
+    "scriptureQuote": "We love him, because he first loved us.",
+    "quoteSource": {
+      "work": "1 John",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "4:19",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/1JN04.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -304,19 +520,43 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "2 Corinthians 9:7",
+    "scriptureQuote": "Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver.",
+    "quoteSource": {
+      "work": "2 Corinthians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "9:7",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/2CO09.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 32,
     "tradition": "Christian",
     "category": "Practices",
-    "scripture": "Matthew 11:28–30",
+    "scripture": "Matthew 11:28",
+    "scriptureQuote": "“Come to me, all you who labor and are heavily burdened, and I will give you rest.",
+    "quoteSource": {
+      "work": "Matthew",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "11:28",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/MAT11.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -324,9 +564,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "Colossians 3:2",
+    "scriptureQuote": "Set your mind on the things that are above, not on the things that are on the earth.",
+    "quoteSource": {
+      "work": "Colossians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "3:2",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/COL03.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1264,9 +1516,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "John 1:14",
+    "scriptureQuote": "The Word became flesh and lived among us. We saw his glory, such glory as of the only born Son of the Father, full of grace and truth.",
+    "quoteSource": {
+      "work": "John",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "1:14",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/JHN01.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1274,9 +1538,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "Romans 5:8",
+    "scriptureQuote": "But God commends his own love toward us, in that while we were yet sinners, Christ died for us.",
+    "quoteSource": {
+      "work": "Romans",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "5:8",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/ROM05.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1284,9 +1560,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "1 Corinthians 15:20",
+    "scriptureQuote": "But now Christ has been raised from the dead. He became the first fruit of those who are asleep.",
+    "quoteSource": {
+      "work": "1 Corinthians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "15:20",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/1CO15.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1294,9 +1582,21 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "1 Corinthians 12:27",
+    "scriptureQuote": "Now you are the body of Christ, and members individually.",
+    "quoteSource": {
+      "work": "1 Corinthians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "12:27",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/1CO12.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1304,9 +1604,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Luke 10:27",
+    "scriptureQuote": "He answered, “You shall love the Lord your God with all your heart, with all your soul, with all your strength, and with all your mind; and your neighbor as yourself.”",
+    "quoteSource": {
+      "work": "Luke",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "10:27",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/LUK10.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1314,9 +1626,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Joshua 1:9",
+    "scriptureQuote": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.",
+    "quoteSource": {
+      "work": "Joshua",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "1:9",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/JOS01.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1324,9 +1648,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Matthew 11:29",
+    "scriptureQuote": "Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls.",
+    "quoteSource": {
+      "work": "Matthew",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "11:29",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/MAT11.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1334,9 +1670,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Hebrews 13:2",
+    "scriptureQuote": "Don’t forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it.",
+    "quoteSource": {
+      "work": "Hebrews",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "13:2",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/HEB13.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1344,9 +1692,21 @@
     "tradition": "Christian",
     "category": "Virtues",
     "scripture": "Galatians 5:22–23",
+    "scriptureQuote": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control. Against such things there is no law.",
+    "quoteSource": {
+      "work": "Galatians",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "5:22–23",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/GAL05.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1354,29 +1714,65 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "1 John 1:9",
+    "scriptureQuote": "If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness.",
+    "quoteSource": {
+      "work": "1 John",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "1:9",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/1JN01.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 137,
     "tradition": "Christian",
     "category": "Practices",
-    "scripture": "Psalm 13:1–2",
+    "scripture": "Psalm 13:1",
+    "scriptureQuote": "How long wilt thou forget me, O LORD ? for ever? how long wilt thou hide thy face from me?",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "13:1",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/PSA013.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
     "id": 138,
     "tradition": "Christian",
     "category": "Practices",
-    "scripture": "Matthew 6:16–18",
+    "scripture": "Matthew 6:17–18",
+    "scriptureQuote": "But you, when you fast, anoint your head and wash your face, so that you are not seen by men to be fasting, but by your Father who is in secret; and your Father, who sees in secret, will reward you.",
+    "quoteSource": {
+      "work": "Matthew",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "6:17–18",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/MAT06.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1384,9 +1780,21 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "1 Kings 19:12",
+    "scriptureQuote": "And after the earthquake a fire; but the LORD was not in the fire: and after the fire a still small voice.",
+    "quoteSource": {
+      "work": "1 Kings",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "19:12",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/1KI19.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1394,9 +1802,21 @@
     "tradition": "Christian",
     "category": "Promises",
     "scripture": "Matthew 6:11",
+    "scriptureQuote": "Give us this day our daily bread.",
+    "quoteSource": {
+      "work": "Matthew",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "6:11",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/MAT06.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1406,7 +1826,7 @@
     "scripture": "Lamentations 3:22–23",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Duplicate of id 16 (Lamentations 3:22–23); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -1414,9 +1834,21 @@
     "tradition": "Christian",
     "category": "Promises",
     "scripture": "Psalm 23:1–2",
+    "scriptureQuote": "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "23:1–2",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/PSA023.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1424,9 +1856,21 @@
     "tradition": "Christian",
     "category": "Promises",
     "scripture": "John 14:16–18",
+    "scriptureQuote": "I will pray to the Father, and he will give you another Counselor, that he may be with you forever: the Spirit of truth, whom the world can’t receive, for it doesn’t see him and doesn’t know him. You know him, for he lives with you and will be in you. I will not leave you orphans. I will come to you.",
+    "quoteSource": {
+      "work": "John",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "14:16–18",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/JHN14.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1434,9 +1878,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Genesis 1:31",
+    "scriptureQuote": "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.",
+    "quoteSource": {
+      "work": "Genesis",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "1:31",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/GEN01.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1444,9 +1900,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Psalm 145:18",
+    "scriptureQuote": "The LORD is nigh unto all them that call upon him, to all that call upon him in truth.",
+    "quoteSource": {
+      "work": "Psalm",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "145:18",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/PSA145.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1454,9 +1922,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "James 1:5",
+    "scriptureQuote": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.",
+    "quoteSource": {
+      "work": "James",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "1:5",
+      "edition": "World English Bible (protocanon edition, eBible.org engwebp, updated 2026-10-30)",
+      "translator": "World English Bible",
+      "year": 2026,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/engwebp/JAS01.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {
@@ -1464,9 +1944,21 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Isaiah 6:3",
+    "scriptureQuote": "And one cried unto another, and said, Holy, holy, holy, is the LORD of hosts: the whole earth is full of his glory.",
+    "quoteSource": {
+      "work": "Isaiah",
+      "author": "Christian",
+      "tradition": "Christian",
+      "reference": "6:3",
+      "edition": "King James Version (1769 Oxford standard text, eBible.org kjv)",
+      "translator": "King James Version",
+      "year": 1769,
+      "rightsBasis": "public-domain-us",
+      "url": "https://ebible.org/kjv/ISA06.htm"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": ""
     }
   },
   {

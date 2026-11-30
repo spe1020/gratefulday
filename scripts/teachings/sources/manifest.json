@@ -1,0 +1,326 @@
+{
+  "https://ebible.org/engwebp/1CO12.htm": {
+    "fetch": "https://ebible.org/engwebp/1CO12.htm",
+    "sha256": "033344ceddc1a4ec4483ef5bb397eff2225373a309b8d7d86500a2631294a1d0",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1CO15.htm": {
+    "fetch": "https://ebible.org/engwebp/1CO15.htm",
+    "sha256": "812e7267ab8fdd61d2f8d700cc7e3eb82a823a4668ae0a49681c79150888aef6",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1JN01.htm": {
+    "fetch": "https://ebible.org/engwebp/1JN01.htm",
+    "sha256": "7b905a938572e51cd7d62de6864c1020e875734a2074bb90a8bfcfe58a875566",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1JN04.htm": {
+    "fetch": "https://ebible.org/engwebp/1JN04.htm",
+    "sha256": "81eacc809aad278430b2298c6aa68621fea5a0e73a1a8841221915a4724b14b0",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1PE04.htm": {
+    "fetch": "https://ebible.org/engwebp/1PE04.htm",
+    "sha256": "6c5a47ef0355d099cd41cf8c649a2c8322958be2b41ca54456095510a76fdc20",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/2CO09.htm": {
+    "fetch": "https://ebible.org/engwebp/2CO09.htm",
+    "sha256": "16f0a2420208bcf8d4826fb6d66662050205b45b1ef9be0fb29973e7da714eb2",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/COL03.htm": {
+    "fetch": "https://ebible.org/engwebp/COL03.htm",
+    "sha256": "340977a05e054a8d28b6b9381817e5900cfff5ec6a3676749198d1ec0cc9553e",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/EPH02.htm": {
+    "fetch": "https://ebible.org/engwebp/EPH02.htm",
+    "sha256": "44ff24a22b3809a0354d0f65b902f004f51cf84591b836ee888b02cf1e78bce5",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/GAL05.htm": {
+    "fetch": "https://ebible.org/engwebp/GAL05.htm",
+    "sha256": "bcd88bd0b425f7b8a3c0bc9913939be8d6d4ce88d0c28d5d58f55f15d8b00af2",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/HEB11.htm": {
+    "fetch": "https://ebible.org/engwebp/HEB11.htm",
+    "sha256": "17b9acea6f12ff1b64f1d479d349b8b5fdfcc3d28d8003b22331e05282de222b",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/HEB13.htm": {
+    "fetch": "https://ebible.org/engwebp/HEB13.htm",
+    "sha256": "03e12d6ea19d4ea146c59ea958a150e2bcd462b87cb29629b2d56d83d171302d",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JAS01.htm": {
+    "fetch": "https://ebible.org/engwebp/JAS01.htm",
+    "sha256": "e62dbccc63fba6a0d5dd289551ad50e20cfa65d31634af739faea497b557363c",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JAS04.htm": {
+    "fetch": "https://ebible.org/engwebp/JAS04.htm",
+    "sha256": "ebc909a31d5b80d388df2c017fe67500bc3898d073019022255da371709a3bf5",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JHN01.htm": {
+    "fetch": "https://ebible.org/engwebp/JHN01.htm",
+    "sha256": "bf961539707ba8dd14b325a42c6d64d0b6d04e1a7c2b5e1aec7369f5f035c4a9",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JHN14.htm": {
+    "fetch": "https://ebible.org/engwebp/JHN14.htm",
+    "sha256": "129ab0443b9de6106cc900709e847f40988c4571e265eb4a65c90b2b9b6cf24e",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/LUK10.htm": {
+    "fetch": "https://ebible.org/engwebp/LUK10.htm",
+    "sha256": "fbfcec63c101bd0bd6932c7138fecb98995f887ce1537c4b945dc1eeb41aa935",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/MAT05.htm": {
+    "fetch": "https://ebible.org/engwebp/MAT05.htm",
+    "sha256": "c6646ca05d84d9ca5ec4d00e284b089ad0fb7f34980fd2630937359d06e089bd",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/MAT06.htm": {
+    "fetch": "https://ebible.org/engwebp/MAT06.htm",
+    "sha256": "27071afea7915afb461f8919f32277277f209e1c4081c77ea7da83bdb6ace7e1",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/MAT11.htm": {
+    "fetch": "https://ebible.org/engwebp/MAT11.htm",
+    "sha256": "1c9d6113ae96e1ba3d4a14390654ecae8674852ef9ee52f047f90697feae4d8d",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/PHP04.htm": {
+    "fetch": "https://ebible.org/engwebp/PHP04.htm",
+    "sha256": "920ba8adc23ba7b553f11cad62f1bb60123e9ca501122509dc4d0e101776c9be",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/ROM05.htm": {
+    "fetch": "https://ebible.org/engwebp/ROM05.htm",
+    "sha256": "ea448395f6b52f1a335a39d9829752fbce2b6d1b6060defe952b8167456a06ac",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/ROM08.htm": {
+    "fetch": "https://ebible.org/engwebp/ROM08.htm",
+    "sha256": "c8bff3bd22860cc29a725e1bb763ebbec73c5eea3012aad5a200fb98ce66206f",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/ROM15.htm": {
+    "fetch": "https://ebible.org/engwebp/ROM15.htm",
+    "sha256": "e18b2f66dd77b8f25a7cdfd2cc5cb761d06f54ce08fe355affa0afe38b562aab",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/1KI19.htm": {
+    "fetch": "https://ebible.org/kjv/1KI19.htm",
+    "sha256": "98a6a7c88bd876a229d85dc58d4ef72efb2c191349be2cf92bd2c7bde60035b8",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/EXO20.htm": {
+    "fetch": "https://ebible.org/kjv/EXO20.htm",
+    "sha256": "b7aadaee302b58ff5538530e9f7f06da5e761bbf10c4eb218e24dfe40686ffe2",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/GEN01.htm": {
+    "fetch": "https://ebible.org/kjv/GEN01.htm",
+    "sha256": "5af695ce0c380d92341f9dc27ba7fac359c07eb19fb4a8f613781ba153a9d0a3",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/ISA06.htm": {
+    "fetch": "https://ebible.org/kjv/ISA06.htm",
+    "sha256": "34857b520113860cd19d2b95d8a7b3347d8199b8f654ae07cbc4c8486a77de45",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/JOS01.htm": {
+    "fetch": "https://ebible.org/kjv/JOS01.htm",
+    "sha256": "5743857de6f4bac2ca13bab1080aaeb43985ab91023debd7f6b2c65935d05ac1",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/LAM03.htm": {
+    "fetch": "https://ebible.org/kjv/LAM03.htm",
+    "sha256": "80acfb8600ef3f62e4e84d87d093d8062adac3144416b2529a2726c84aa22a58",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/MAT06.htm": {
+    "fetch": "https://ebible.org/kjv/MAT06.htm",
+    "sha256": "3a1a116bf350822f226b7cc568117a1414226cc0e17cad6d0b3d3235d4bcef5c",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/NEH08.htm": {
+    "fetch": "https://ebible.org/kjv/NEH08.htm",
+    "sha256": "7e2b154234282a4f1bb7489ce84c972cd95715ae464e0f03db4cec968553d807",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PRO03.htm": {
+    "fetch": "https://ebible.org/kjv/PRO03.htm",
+    "sha256": "474567b21474de3a4041af9ee3862db2fc58e082c2d26a18ca4e5a94aeb01ac8",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA013.htm": {
+    "fetch": "https://ebible.org/kjv/PSA013.htm",
+    "sha256": "2e85b29ecddf9345c4bedad052eff7ed41dd3a5b00d9f826252b2478ca0fbe85",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA023.htm": {
+    "fetch": "https://ebible.org/kjv/PSA023.htm",
+    "sha256": "abf5b705a45df4711de29be505bec6e036f7ac9408c3c7fd3c2ade7995f699f7",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA095.htm": {
+    "fetch": "https://ebible.org/kjv/PSA095.htm",
+    "sha256": "4da68e0e00055e561bbc3b7cacf09e4184e55603f5901c1beaeeea486aa2b4e3",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA145.htm": {
+    "fetch": "https://ebible.org/kjv/PSA145.htm",
+    "sha256": "05ad69ba320d2dbff930888d362e1e6efa0458195a38c91d722b22563b6c5719",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  }
+}
