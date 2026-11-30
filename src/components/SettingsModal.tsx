@@ -114,17 +114,17 @@ function SettingsContent() {
 
       <Separator />
 
-      {/* Teaching Preferences */}
+      {/* Reading Preferences */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-medium">Teaching Preferences</h3>
+          <h3 className="font-medium">Reading Preferences</h3>
           <Button variant="ghost" size="sm" onClick={resetPreferences} className="h-7 px-2 text-xs text-muted-foreground">
             <RotateCcw className="h-3 w-3 mr-1" />
             Reset
           </Button>
         </div>
         <p className="text-sm text-muted-foreground">
-          Adjust how often each tradition appears in your daily teaching.
+          Adjust how often each tradition appears in your Daily Readers.
         </p>
 
         {/* Radar chart */}

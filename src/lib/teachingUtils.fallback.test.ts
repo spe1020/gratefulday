@@ -108,3 +108,17 @@ describe('fallback days on the real data', () => {
     expect(current()).toEqual(JSON.parse(readFileSync(FIXTURE, 'utf8')));
   });
 });
+
+describe('formatReaderAttribution', () => {
+  it('shows a translator key that carries its year only once (Prep)', async () => {
+    const { formatReaderAttribution } = await import('./teachingUtils');
+    const t: Teaching = {
+      id: 1, tradition: 'Jewish', category: 'Virtues', scripture: 'Psalm 23:1', scriptureQuote: 'x',
+      quoteSource: { work: 'Psalm', author: 'Jewish', tradition: 'Jewish', reference: '23:1', edition: 'JPS 1917', translator: 'Jewish Publication Society (1917)', year: 1917, rightsBasis: 'public-domain-us', url: 'https://example.org' },
+      verification: { status: 'verified', note: '' },
+    };
+    expect(formatReaderAttribution(t)).toBe('Psalm 23:1 (Jewish Publication Society, 1917)');
+    expect(formatReaderAttribution({ ...t, tradition: 'Stoic', scripture: 'Meditations 4.3', quoteSource: { ...t.quoteSource!, author: 'Marcus Aurelius', translator: 'George Long', year: 1862 } }))
+      .toBe('Marcus Aurelius, Meditations 4.3 (George Long, 1862)');
+  });
+});

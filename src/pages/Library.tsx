@@ -74,7 +74,7 @@ export default function Library() {
       {
         name: 'description',
         content:
-          'Browse teachings from Christian, Jewish, Islamic, Buddhist, Taoist, and Stoic traditions. Daily wisdom for your gratitude practice.',
+          'Daily readings from Christian, Jewish, Islamic, Buddhist, Taoist and Stoic traditions, for your gratitude practice.',
       },
     ],
   });
@@ -146,7 +146,7 @@ export default function Library() {
       {/* Main */}
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-4xl">
         <p className="text-sm text-muted-foreground mb-4">
-          Teachings from various wisdom traditions. Filter by tradition or category.
+          Passages from six wisdom traditions, each with its source and translator. Filter by tradition or category.
         </p>
 
         {/* Search */}
@@ -286,7 +286,7 @@ export default function Library() {
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                   'min-h-[44px]'
                 )}
-                aria-label={`Open reader: ${t.scripture}`}
+                aria-label={`Open reading: ${t.scripture}`}
               >
                 <CardContent className="p-4 sm:p-5">
                   <div className="flex flex-wrap items-start gap-2 mb-1">

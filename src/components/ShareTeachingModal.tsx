@@ -107,7 +107,7 @@ export function ShareTeachingModal({ defaultContent, children }: ShareTeachingMo
             </DrawerClose>
             <DrawerTitle className="flex items-center justify-center gap-2 pt-2">
               <Share2 className="h-5 w-5" />
-              Share Teaching
+              Share Reading
             </DrawerTitle>
             <DrawerDescription>Edit your note before publishing.</DrawerDescription>
           </DrawerHeader>
@@ -126,7 +126,7 @@ export function ShareTeachingModal({ defaultContent, children }: ShareTeachingMo
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Share2 className="h-5 w-5" />
-            Share Teaching
+            Share Reading
           </DialogTitle>
           <DialogDescription>Edit your note before publishing.</DialogDescription>
         </DialogHeader>

@@ -111,7 +111,7 @@ export function TodayTeachingCard({
                     }
                   }}
                   className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded"
-                  aria-label="Teaching preferences"
+                  aria-label="Reading preferences"
                 >
                   <Settings className="h-4 w-4" />
                 </span>
@@ -127,7 +127,7 @@ export function TodayTeachingCard({
                     }
                   }}
                   className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded"
-                  aria-label="Get another teaching"
+                  aria-label="Show another reading"
                 >
                   <RefreshCw className="h-4 w-4" />
                 </span>

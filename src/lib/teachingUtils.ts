@@ -263,7 +263,10 @@ export function formatReaderAttribution(teaching: Teaching): string {
   const src = teaching.quoteSource;
   if (!src) return teaching.scripture;
   const author = src.author && src.author !== teaching.tradition ? `${src.author}, ` : '';
-  return `${author}${teaching.scripture} (${src.translator}, ${src.year})`;
+  // An approved-list key may carry its year, e.g. "Jewish Publication Society (1917)";
+  // show the year once (Prep, 2026-11-30).
+  const translator = src.translator.replace(/\s*\(\d{4}\)$/, '');
+  return `${author}${teaching.scripture} (${translator}, ${src.year})`;
 }
 
 /**
