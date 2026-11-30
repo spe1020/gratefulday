@@ -312,7 +312,7 @@
     "tradition": "Christian",
     "category": "Foundational",
     "scripture": "Proverbs 3:5–6",
-    "scriptureQuote": "¶ Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",
+    "scriptureQuote": "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",
     "quoteSource": {
       "work": "Proverbs",
       "author": "Christian",
@@ -334,7 +334,7 @@
     "tradition": "Christian",
     "category": "Attributes of God",
     "scripture": "Lamentations 3:22–23",
-    "scriptureQuote": "¶ It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.",
+    "scriptureQuote": "It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.",
     "quoteSource": {
       "work": "Lamentations",
       "author": "Christian",
@@ -400,7 +400,7 @@
     "tradition": "Buddhist",
     "category": "Foundational",
     "scripture": "Dhammapada 100",
-    "scriptureQuote": "Minor Collection Sayings of the Dhamma 100–115 8. The Thousands Better than a thousand meaningless sayings is a single meaningful saying, hearing which brings you peace.",
+    "scriptureQuote": "Better than a thousand meaningless sayings is a single meaningful saying, hearing which brings you peace.",
     "quoteSource": {
       "work": "Dhammapada",
       "author": "Buddhist",
@@ -414,7 +414,7 @@
     },
     "verification": {
       "status": "verified",
-      "note": "Sujato segments dhp100:0.1 to dhp100:4"
+      "note": "Sujato segments dhp100:1 to dhp100:4"
     }
   },
   {
@@ -2324,7 +2324,7 @@
     "tradition": "Christian",
     "category": "Practices",
     "scripture": "Psalm 13:1",
-    "scriptureQuote": "How long wilt thou forget me, O LORD ? for ever? how long wilt thou hide thy face from me?",
+    "scriptureQuote": "How long wilt thou forget me, O LORD? for ever? how long wilt thou hide thy face from me?",
     "quoteSource": {
       "work": "Psalm",
       "author": "Christian",
@@ -3366,7 +3366,7 @@
     "tradition": "Buddhist",
     "category": "Foundational",
     "scripture": "Dhammapada 1–2",
-    "scriptureQuote": "Minor Collection Sayings of the Dhamma 1–20 1. Pairs Intention is the leader of things; intention is first, they’re made by intention. If with corrupt intent you speak or act, suffering follows you, like a wheel, the ox’s foot. Intention is the leader of things; intention is first, they’re made by intention. If with pure intent you speak or act, happiness follows you like a shadow that never leaves.",
+    "scriptureQuote": "Intention is the leader of things; intention is first, they’re made by intention. If with corrupt intent you speak or act, suffering follows you, like a wheel, the ox’s foot. Intention is the leader of things; intention is first, they’re made by intention. If with pure intent you speak or act, happiness follows you like a shadow that never leaves.",
     "quoteSource": {
       "work": "Dhammapada",
       "author": "Buddhist",
@@ -3380,7 +3380,7 @@
     },
     "verification": {
       "status": "verified",
-      "note": "Sujato segments dhp1:0.1 to dhp2:6"
+      "note": "Sujato segments dhp1:1 to dhp2:6"
     }
   },
   {
@@ -3808,7 +3808,7 @@
     "tradition": "Taoist",
     "category": "Practices",
     "scripture": "Zhuangzi 4",
-    "scriptureQuote": "\"You hear not with the ears, but with the mind; not with the mind, but with your soul.",
+    "scriptureQuote": "You hear not with the ears, but with the mind; not with the mind, but with your soul.",
     "quoteSource": {
       "work": "Zhuangzi",
       "author": "Zhuangzi",
@@ -3870,7 +3870,7 @@
     "tradition": "Taoist",
     "category": "Foundational",
     "scripture": "Zhuangzi 4",
-    "scriptureQuote": "All men know the use of useful things; but they do not know the use of useless things.\"",
+    "scriptureQuote": "All men know the use of useful things; but they do not know the use of useless things.",
     "quoteSource": {
       "work": "Zhuangzi",
       "author": "Zhuangzi",

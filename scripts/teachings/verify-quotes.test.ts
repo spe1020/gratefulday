@@ -40,6 +40,9 @@ describe('extractText', () => {
   it('strips HTML and decodes entities', () => {
     expect(htmlToText('<p>Faith &amp; hope&#8212;love</p><script>x()</script>')).toContain('Faith & hope—love');
   });
+  it('drops inline spans without adding a space', () => {
+    expect(htmlToText("O <span class='nd'>LORD</span>? The <span class='nd'>LORD</span> <span class='add'>is</span> my")).toBe('O LORD? The LORD is my');
+  });
   it('reads one JSON key', () => {
     const body = JSON.stringify({ translation_text: { 'dhp1:1': 'Mind is the forerunner', 'dhp1:2': 'of all things.' }, comment_text: { x: 'not this' } });
     const text = extractText(body, { fetch: '', sha256: '', format: 'json', jsonKey: 'translation_text' });

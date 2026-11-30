@@ -154,7 +154,7 @@ export default function Library() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden />
           <Input
             type="search"
-            placeholder="Search teachings..."
+            placeholder="Search readings…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9 bg-white dark:bg-gray-900 border-amber-200 dark:border-gray-700 min-h-[44px]"
@@ -252,8 +252,8 @@ export default function Library() {
         {/* Result count for screen readers */}
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {filtered.length === 0
-            ? 'No teachings found.'
-            : `Showing ${filtered.length} teaching${filtered.length === 1 ? '' : 's'}.`}
+            ? 'No readings found.'
+            : `Showing ${filtered.length} reading${filtered.length === 1 ? '' : 's'}.`}
         </p>
 
         {/* Card list */}
@@ -262,12 +262,12 @@ export default function Library() {
             <div
               className="flex flex-col items-center justify-center py-16 px-4 text-center"
               role="status"
-              aria-label="No teachings found"
+              aria-label="No readings found"
             >
               <BookOpen className="h-12 w-12 text-muted-foreground/60 mb-4" aria-hidden />
-              <p className="text-base font-medium text-foreground mb-1">No teachings found</p>
+              <p className="text-base font-medium text-foreground mb-1">No readings found</p>
               <p className="text-sm text-muted-foreground max-w-sm">
-                Try selecting &quot;All categories&quot; or choose a different tradition.
+                Try a different search, tradition or category.
               </p>
             </div>
           ) : (
