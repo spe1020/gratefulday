@@ -486,7 +486,7 @@
     "scripture": "Epictetus, Enchiridion 1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "The only clean Higginson text found (Project Gutenberg #45109) is a 1948 reprint; a pre-1930 copy is needed."
     }
   },
   {
@@ -496,7 +496,7 @@
     "scripture": "Marcus Aurelius, Meditations IV 23",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.231 < 0.4)."
     }
   },
   {
@@ -506,7 +506,7 @@
     "scripture": "Marcus Aurelius, Meditations II 12",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.19 < 0.4)."
     }
   },
   {
@@ -516,7 +516,7 @@
     "scripture": "Epictetus, Discourses I 30",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found: Stoic doctrine, not a passage of Epictetus."
     }
   },
   {
@@ -526,7 +526,7 @@
     "scripture": "Seneca, Letters to Lucilius",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No pinned public copy of Gummere’s Loeb Epistles found yet."
     }
   },
   {
@@ -536,7 +536,7 @@
     "scripture": "Marcus Aurelius, Meditations II 5",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.065 < 0.4)."
     }
   },
   {
@@ -1149,10 +1149,22 @@
     "id": 70,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Marcus Aurelius, Meditations V 1",
+    "scripture": "Meditations II.1",
+    "scriptureQuote": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "II.1",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Long segments med2.1:1"
     }
   },
   {
@@ -1162,7 +1174,7 @@
     "scripture": "Seneca, On Anger",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No pinned public copy of Basore’s Moral Essays vol. I found yet."
     }
   },
   {
@@ -1172,7 +1184,7 @@
     "scripture": "Epictetus, Enchiridion",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No pinned public copy of Carter’s 1758 translation found yet."
     }
   },
   {
@@ -1182,7 +1194,7 @@
     "scripture": "Marcus Aurelius, Meditations IX 30",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.087 < 0.4)."
     }
   },
   {
@@ -1192,7 +1204,7 @@
     "scripture": "Epictetus, Discourses",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.231 < 0.4)."
     }
   },
   {
@@ -1202,7 +1214,7 @@
     "scripture": "Marcus Aurelius, Meditations IV 10",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same section as id 26 (Meditations VI.39), which is itself below the locator threshold."
     }
   },
   {
@@ -1212,7 +1224,7 @@
     "scripture": "Marcus Aurelius, Meditations V 20",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.105 < 0.4)."
     }
   },
   {
@@ -1222,7 +1234,7 @@
     "scripture": "Epictetus, Enchiridion",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found: a general Stoic formula."
     }
   },
   {
@@ -1232,7 +1244,7 @@
     "scripture": "Seneca, On the Shortness of Life",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs Stewart (1889) instead of Basore vol. II; flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -1242,17 +1254,29 @@
     "scripture": "Marcus Aurelius, Meditations IV 3",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found: a modern internet quote."
     }
   },
   {
     "id": 80,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Marcus Aurelius, Meditations VI 39",
+    "scripture": "Meditations VII.73",
+    "scriptureQuote": "When thou hast done a good act and another has received it, why dost thou still look for a third thing besides these, as fools do, either to have the reputation of having done a good act or to obtain a return?",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VII.73",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Long segments med7.73:1"
     }
   },
   {
@@ -1262,7 +1286,7 @@
     "scripture": "Epictetus, Enchiridion",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.133 < 0.4)."
     }
   },
   {
@@ -1272,7 +1296,7 @@
     "scripture": "Marcus Aurelius, Meditations XII 26",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found."
     }
   },
   {
@@ -1282,17 +1306,29 @@
     "scripture": "Seneca, Letters",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No pinned public copy of Gummere’s Loeb Epistles found yet."
     }
   },
   {
     "id": 84,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Marcus Aurelius, Meditations VII 9",
+    "scripture": "Meditations VII.9",
+    "scriptureQuote": "All things are implicated with one another, and the bond is holy; and there is hardly anything unconnected with any other thing.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VII.9",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Long segments med7.9:1"
     }
   },
   {
@@ -3900,17 +3936,29 @@
     "scripture": "Marcus Aurelius, Meditations IV 4",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.318 < 0.4)."
     }
   },
   {
     "id": 233,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Epictetus, Discourses I 1",
+    "scripture": "Enchiridion 19",
+    "scriptureQuote": "You can be invincible, if you enter into no contest in which it is not in your power to conquer.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "19",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Long segments ench19:1.1"
     }
   },
   {
@@ -3920,17 +3968,29 @@
     "scripture": "Marcus Aurelius, Meditations IV 4",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found: an inference from Meditations IV.4."
     }
   },
   {
     "id": 235,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Marcus Aurelius, Meditations V 27",
+    "scripture": "Meditations V.27",
+    "scriptureQuote": "Live with the gods. And he does live with the gods who constantly shows to them that his own soul is satisfied with that which is assigned to him, and that it does all that the daemon wishes, which Zeus hath given to every man for his guardian and guide, a portion of himself.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "V.27",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Long segments med5.27:1 to med5.27:2"
     }
   },
   {
@@ -3940,7 +4000,7 @@
     "scripture": "Epictetus, Enchiridion 1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.19 < 0.4)."
     }
   },
   {
@@ -3950,7 +4010,7 @@
     "scripture": "Musonius Rufus, Lecture 18",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Musonius Rufus: no public-domain English translation (Lutz 1947)."
     }
   },
   {
@@ -3960,7 +4020,7 @@
     "scripture": "Seneca, Letters 66",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found."
     }
   },
   {
@@ -3970,7 +4030,7 @@
     "scripture": "Marcus Aurelius, Meditations IX 1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.167 < 0.4)."
     }
   },
   {
@@ -3980,7 +4040,7 @@
     "scripture": "Cicero, On Duties I",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Miller’s De Officiis II.5 (F1 0.32 < 0.4)."
     }
   },
   {
@@ -3990,7 +4050,7 @@
     "scripture": "Seneca, On Anger III",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No pinned public copy of Basore’s Moral Essays vol. I found yet."
     }
   },
   {
@@ -4000,7 +4060,7 @@
     "scripture": "Epictetus, Discourses III 12",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found: topic only."
     }
   },
   {
@@ -4010,7 +4070,7 @@
     "scripture": "Epictetus, Enchiridion 20",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.118 < 0.4)."
     }
   },
   {
@@ -4020,7 +4080,7 @@
     "scripture": "Marcus Aurelius, Meditations II 1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Same passage as id 70 (Meditations II.1); the later item in file order is flagged (Chief P267)."
     }
   },
   {
@@ -4030,7 +4090,7 @@
     "scripture": "Epictetus, Discourses II 10",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.286 < 0.4)."
     }
   },
   {
@@ -4040,7 +4100,7 @@
     "scripture": "Seneca, Letters 9",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No source found."
     }
   },
   {
@@ -4050,17 +4110,29 @@
     "scripture": "Seneca, Letters 7",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs Stewart (1889) instead of Basore vol. II; flagged until Seth decides (Chief P267)."
     }
   },
   {
     "id": 248,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Epictetus, Enchiridion 49",
+    "scripture": "Enchiridion 49",
+    "scriptureQuote": "When a man is proud because he can understand and explain the writings of Chrysippus, say to yourself, If Chrysippus had not written obscurely, this man would have had nothing to be proud of.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "49",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "status": "verified",
+      "note": "Long segments ench49:1.1"
     }
   },
   {
@@ -4070,7 +4142,7 @@
     "scripture": "Seneca, On Tranquility of Mind",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs Stewart (1889) instead of Basore vol. II; flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -4080,7 +4152,7 @@
     "scripture": "Marcus Aurelius, Meditations II 1",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.206 < 0.4)."
     }
   },
   {
@@ -4090,7 +4162,7 @@
     "scripture": "Seneca, Letters 96",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "Needs Stewart (1889) instead of Basore vol. II; flagged until Seth decides (Chief P267)."
     }
   },
   {
@@ -4100,7 +4172,7 @@
     "scripture": "Seneca, Letters 2",
     "verification": {
       "status": "flagged",
-      "note": "Pending: not yet re-sourced from an approved public-domain edition."
+      "note": "No pinned public copy of Gummere’s Loeb Epistles found yet."
     }
   }
 ]

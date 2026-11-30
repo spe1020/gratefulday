@@ -13,5 +13,6 @@ The Daily Readers passages (`src/lib/data/teachings.json`) are quoted word for w
 | James Legge, *The Tao Teh King* (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216 | Public domain in the US (published 1891) | 11 |
 | Herbert A. Giles, *Chuang Tzu: Mystic, Moralist, and Social Reformer* (1889), Project Gutenberg #59709 | Public domain in the US (published 1889) | 3 |
 | Marmaduke Pickthall, *The Meaning of the Glorious Koran* (1930; Knopf and George Allen & Unwin printings, archive.org scans) | Public domain in the US (published 1930; US term ended 2025-12-31) | 28 |
+| George Long, *The Thoughts of the Emperor Marcus Aurelius Antoninus* (1862) and *A Selection from the Discourses of Epictetus with the Encheiridion* (1877), Project Gutenberg #15877 and #10661 | Public domain in the US (published 1862 and 1877) | 6 |
 
 Items marked `flagged` show no passage; see each item's `verification.note`.

@@ -427,6 +427,24 @@
     "format": "json",
     "jsonKey": "translation_text"
   },
+  "https://www.gutenberg.org/ebooks/10661": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/10661/pg10661.txt",
+    "sha256": "7915eac7442daed1fbc461b8a281ecc315c5e619126d50d914c29c39fa3b2209",
+    "format": "text",
+    "strip": [
+      "\\[[A-Z]{1,2}\\]"
+    ],
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip pattern: Gutenberg footnote markers such as [A]."
+  },
+  "https://www.gutenberg.org/ebooks/15877": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/15877/pg15877.txt",
+    "sha256": "6584df7e90d6035eece30d8028527290bf2508076963ee0376cb41db9cf88d5b",
+    "format": "text",
+    "strip": [
+      "\\[[A-Z]{1,2}\\]"
+    ],
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip pattern: Gutenberg footnote markers such as [A]."
+  },
   "https://www.gutenberg.org/ebooks/216": {
     "fetch": "https://aleph.pglaf.org/cache/epub/216/pg216.txt",
     "sha256": "041568f8dfef3ac6c2deb7699756f9d26d6aa8669647f4ce611b0ed4a95b0db6",
