@@ -431,20 +431,46 @@
     "id": 21,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Dalai Lama, The Art of Happiness",
+    "scripture": "Aṅguttara Nikāya 2.119",
+    "scriptureQuote": "These two individuals are rare in the world. What two? One who takes the initiative, and one who is grateful and thankful. These are the two individuals who are rare in the world.",
+    "quoteSource": {
+      "work": "Aṅguttara Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "2.119",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (an2.118-129, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/an2.118-129/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Dalai Lama (modern, in copyright), source unconfirmed."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 22,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 44",
+    "scripture": "Zhuangzi 1",
+    "scriptureQuote": "The tit, building its nest in the mighty forest, occupies but a single twig. The tapir slakes its thirst from the river, but drinks enough only to fill its belly.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "1",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.167 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -493,30 +519,69 @@
     "id": 26,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Marcus Aurelius, Meditations IV 23",
+    "scripture": "Meditations I.17",
+    "scriptureQuote": "To the gods I am indebted for having good grandfathers, good parents, a good sister, good teachers, good associates, good kinsmen and friends, nearly everything good.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "I.17",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.231 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 27,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Marcus Aurelius, Meditations II 12",
+    "scripture": "Meditations VII.27",
+    "scriptureQuote": "Think not so much of what thou hast not as of what thou hast: but of the things which thou hast select the best, and then reflect how eagerly they would have been sought, if thou hadst them not.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VII.27",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.19 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 28,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Epictetus, Discourses I 30",
+    "scripture": "Discourses I.12",
+    "scriptureQuote": "But you ought when you are alone to call this condition by the name of tranquillity and freedom, and to think yourself like to the gods; and when you are with many, you ought not to call it crowd, nor trouble, nor uneasiness, but festival and assembly, and so accept all contentedly.",
+    "quoteSource": {
+      "work": "Discourses",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "I.12",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found: Stoic doctrine, not a passage of Epictetus."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -533,10 +598,23 @@
     "id": 30,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Marcus Aurelius, Meditations II 5",
+    "scripture": "Meditations II.5",
+    "scriptureQuote": "Every moment think steadily as a Roman and a man to do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice, and to give thyself relief from all other thoughts.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "II.5",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.065 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -619,10 +697,23 @@
     "id": 35,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Dhammapada 251",
+    "scripture": "Dhammapada 5",
+    "scriptureQuote": "For never is hatred laid to rest by hate, it’s laid to rest by love: this is an ancient teaching.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "5",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp1-20, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp1-20/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "The old text conflated Dhp 251 and 202; no single passage to quote."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -749,20 +840,46 @@
     "id": 42,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Brahma Viharas",
+    "scripture": "Aṅguttara Nikāya 2.33",
+    "scriptureQuote": "Parents are very helpful to their children: they raise them, nurture them, and show them the world.",
+    "quoteSource": {
+      "work": "Aṅguttara Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "2.33",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (an2.32-41, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/an2.32-41/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "The old text named a practice, not a text."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 43,
     "tradition": "Buddhist",
     "category": "Practices",
-    "scripture": "Shunryu Suzuki, Zen Mind",
+    "scripture": "Dhammapada 49",
+    "scriptureQuote": "A bee takes the nectar and moves on, doing no damage to the flower’s beauty and fragrance; and that’s how a sage should walk in the village.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "49",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp44-59, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp44-59/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Shunryu Suzuki (modern, in copyright); no public-domain or CC0 form."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -779,20 +896,46 @@
     "id": 45,
     "tradition": "Buddhist",
     "category": "Practices",
-    "scripture": "Dana Sutta",
+    "scripture": "Itivuttaka 26",
+    "scriptureQuote": "Mendicants, if sentient beings only knew, as I do, the fruit of giving and sharing, they would not eat without first giving, and the stain of stinginess would not occupy their minds. They would not eat without sharing even their last mouthful, their last morsel, so long as there was someone to receive it.",
+    "quoteSource": {
+      "work": "Itivuttaka",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "26",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (iti26, 2020)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2020,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/iti26/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Sujato’s Iti 98 (F1 0.36 < 0.4); research gives only the discourse."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 46,
     "tradition": "Buddhist",
     "category": "Practices",
-    "scripture": "Thich Nhat Hanh",
+    "scripture": "Itivuttaka 27",
+    "scriptureQuote": "Loving just one creature with a hateless heart makes you a good person. Sympathetic for all creatures, a noble one creates abundant merit.",
+    "quoteSource": {
+      "work": "Itivuttaka",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "27",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (iti27, 2020)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2020,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/iti27/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -843,10 +986,23 @@
     "id": 49,
     "tradition": "Buddhist",
     "category": "Practices",
-    "scripture": "Thich Nhat Hanh",
+    "scripture": "Dhammapada 223",
+    "scriptureQuote": "Defeat anger with kindness, villainy with virtue, stinginess with giving, and lies with truth.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "223",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp221-234, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp221-234/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Thich Nhat Hanh (modern, in copyright); no public-domain or CC0 form."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -929,10 +1085,23 @@
     "id": 54,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 16",
+    "scripture": "Zhuangzi 6",
+    "scriptureQuote": "TAO gives me this form, this toil in manhood, this repose in old age, this rest in death. And surely that which is such a kind arbiter of my life is the best arbiter of my death.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "6",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.375 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1015,20 +1184,46 @@
     "id": 59,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 67",
+    "scripture": "Tao Te Ching 67",
+    "scriptureQuote": "But I have three precious things which I prize and hold fast. The first is gentleness; the second is economy; and the third is shrinking from taking precedence of others.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "67",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.308 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 60,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Tao Te Ching, ch. 64",
+    "scripture": "Tao Te Ching 64",
+    "scriptureQuote": "The tree which fills the arms grew from the tiniest sprout; the tower of nine storeys rose from a (small) heap of earth; the journey of a thousand li commenced with a single step.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "64",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.32 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1057,20 +1252,46 @@
     "id": 62,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 29",
+    "scripture": "Tao Te Ching 63",
+    "scriptureQuote": "(It is the way of the Tao) to act without (thinking of) acting; to conduct affairs without (feeling the) trouble of them; to taste without discerning any flavour; to consider what is small as great, and a few as many; and to recompense injury with kindness.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "63",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.167 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 63,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 28",
+    "scripture": "Zhuangzi 6",
+    "scriptureQuote": "I obtained life because it was my time: I am now parting with it in accordance with the same law. Content with the natural sequence of these states, joy and sorrow touch me not.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "6",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.308 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1109,10 +1330,23 @@
     "id": 66,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 66",
+    "scripture": "Tao Te Ching 81",
+    "scriptureQuote": "The sage does not accumulate (for himself). The more that he expends for others, the more does he possess of his own; the more that he gives to others, the more does he have himself.",
+    "quoteSource": {
+      "work": "Tao Te Ching",
+      "author": "Laozi",
+      "tradition": "Taoist",
+      "reference": "81",
+      "edition": "The Tao Teh King, translated by James Legge (Sacred Books of the East vol. 39, 1891), Project Gutenberg #216",
+      "translator": "James Legge",
+      "year": 1891,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/216"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.25 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1129,10 +1363,23 @@
     "id": 68,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 14",
+    "scripture": "Zhuangzi 6",
+    "scriptureQuote": "To have attained to the human form must be always a source of joy.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "6",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.324 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1181,60 +1428,138 @@
     "id": 72,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Epictetus, Enchiridion",
+    "scripture": "Discourses I.6",
+    "scriptureQuote": "Come, then, do you also having observed these things look to the faculties which you have, and when you have looked at them, say: Bring now, O Zeus, any difficulty that thou pleasest, for I have means given to me by thee and powers for honoring myself through the things which happen.",
+    "quoteSource": {
+      "work": "Discourses",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "I.6",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No pinned public copy of Carter’s 1758 translation found yet."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 73,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Marcus Aurelius, Meditations IX 30",
+    "scripture": "Meditations VI.48",
+    "scriptureQuote": "When thou wishest to delight thyself, think of the virtues of those who live with thee; for instance, the activity of one, and the modesty of another, and the liberality of a third, and some other good quality of a fourth.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VI.48",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.087 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 74,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Epictetus, Discourses",
+    "scripture": "Enchiridion 17",
+    "scriptureQuote": "For this is your duty, to act well the part that is given to you; but to select the part, belongs to another.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "17",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.231 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 75,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Marcus Aurelius, Meditations IV 10",
+    "scripture": "Meditations VII.22",
+    "scriptureQuote": "It is peculiar to man to love even those who do wrong.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VII.22",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Same section as id 26 (Meditations VI.39), which is itself below the locator threshold."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 76,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Marcus Aurelius, Meditations V 20",
+    "scripture": "Meditations IV.49",
+    "scriptureQuote": "Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "IV.49",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.105 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 77,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Epictetus, Enchiridion",
+    "scripture": "Enchiridion 8",
+    "scriptureQuote": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "8",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found: a general Stoic formula."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1251,10 +1576,23 @@
     "id": 79,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Marcus Aurelius, Meditations IV 3",
+    "scripture": "Meditations IV.48",
+    "scriptureQuote": "Pass then through this little space of time conformably to nature, and end thy journey in content, as an olive falls off when it is ripe, blessing nature who produced it, and thanking the tree on which it grew.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "IV.48",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found: a modern internet quote."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1283,20 +1621,46 @@
     "id": 81,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Epictetus, Enchiridion",
+    "scripture": "Meditations VI.7",
+    "scriptureQuote": "Take pleasure in one thing and rest in it, in passing from one social act to another social act, thinking of God.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VI.7",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.133 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 82,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Marcus Aurelius, Meditations XII 26",
+    "scripture": "Meditations X.16",
+    "scriptureQuote": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "X.16",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -1467,10 +1831,23 @@
     "id": 91,
     "tradition": "Islamic",
     "category": "Virtues",
-    "scripture": "Hadith",
+    "scripture": "Quran 31:12",
+    "scriptureQuote": "And verily We gave Luqmân wisdom, saying: Give thanks unto Allah; and whosoever giveth thanks, he giveth thanks for (the good of) his soul. And whosoever refuseth—Lo! Allah is Absolute, Owner of Praise.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "31:12",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Hadith: no public-domain or CC0 English translation identified."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3311,10 +3688,23 @@
     "id": 189,
     "tradition": "Islamic",
     "category": "Attributes of God",
-    "scripture": "Quran 59:23",
+    "scripture": "Quran 16:18",
+    "scriptureQuote": "And if ye would count the favour of Allah ye cannot reckon it. Lo! Allah is indeed Forgiving, Merciful.",
+    "quoteSource": {
+      "work": "Quran",
+      "author": "Islamic",
+      "tradition": "Islamic",
+      "reference": "16:18",
+      "edition": "The Meaning of the Glorious Koran, an explanatory translation by Marmaduke Pickthall (Alfred A. Knopf, New York (printed in England), 1930)",
+      "translator": "Marmaduke Pickthall",
+      "year": 1930,
+      "rightsBasis": "public-domain-us",
+      "url": "https://archive.org/details/MN40248ucmf_9"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Same passage as id 96 (Quran 59:23); the later item in file order is flagged (Chief P267)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3473,20 +3863,46 @@
     "id": 198,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Anguttara Nikaya 5.198",
+    "scripture": "Aṅguttara Nikāya 2.32",
+    "scriptureQuote": "The true person is grateful and thankful, for the virtuous only know how to be grateful and thankful. It is totally the level of a true person to be grateful and thankful.",
+    "quoteSource": {
+      "work": "Aṅguttara Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "2.32",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (an2.32-41, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/an2.32-41/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no match in Sujato’s AN 5.198 (F1 0.22); the old reference follows a different AN numbering."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 199,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Dhammapada 23",
+    "scripture": "Khuddakapāṭha 5",
+    "scriptureQuote": "Respect and placidity, contentment and gratitude, and timely listening to the teaching: this is the highest blessing.",
+    "quoteSource": {
+      "work": "Khuddakapāṭha",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "5",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (kp5, 2020)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2020,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/kp5/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found for the old text."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3515,10 +3931,23 @@
     "id": 201,
     "tradition": "Buddhist",
     "category": "Virtues",
-    "scripture": "Dhammapada 184",
+    "scripture": "Dhammapada 199",
+    "scriptureQuote": "Let us live so very happily, content among the greedy. Among greedy humans, let us live content.",
+    "quoteSource": {
+      "work": "Dhammapada",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "199",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (dhp197-208, 2021)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2021,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/dhp197-208/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Same passage as id 41 (Dhammapada 184); the later item in file order is flagged (Chief P267)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3619,10 +4048,23 @@
     "id": 209,
     "tradition": "Buddhist",
     "category": "Foundational",
-    "scripture": "Samyutta Nikaya 45.2",
+    "scripture": "Saṃyutta Nikāya 3.18",
+    "scriptureQuote": "Good friends, companions, and associates are the whole of the spiritual life.",
+    "quoteSource": {
+      "work": "Saṃyutta Nikāya",
+      "author": "Buddhist",
+      "tradition": "Buddhist",
+      "reference": "3.18",
+      "edition": "SuttaCentral, translated by Bhikkhu Sujato (sn3.18, 2018)",
+      "translator": "Bhikkhu Sujato",
+      "year": 2018,
+      "rightsBasis": "cc0",
+      "url": "https://suttacentral.net/api/bilarasuttas/sn3.18/sujato?lang=en"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Sujato’s SN 45.2 (F1 0.24 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3673,10 +4115,23 @@
     "id": 212,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 38",
+    "scripture": "Zhuangzi 2",
+    "scriptureQuote": "The universe and I came into being together; and I, and everything therein, are ONE.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "2",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "The old text conflated chapters 8 and 38 and was reworded; no single passage to quote."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3705,10 +4160,23 @@
     "id": 214,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Tao Te Ching, ch. 40",
+    "scripture": "Zhuangzi 22",
+    "scriptureQuote": "The universe is very beautiful, yet it says nothing. The four seasons abide by a fixed law, yet they are not heard. All creation is based upon absolute principles, yet nothing speaks.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "22",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.25 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3747,10 +4215,23 @@
     "id": 217,
     "tradition": "Taoist",
     "category": "Virtues",
-    "scripture": "Tao Te Ching, ch. 76",
+    "scripture": "Zhuangzi 10",
+    "scriptureQuote": "They were contented with what food and raiment they could get. They lived simple and peaceful lives.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "10",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.235 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3829,20 +4310,46 @@
     "id": 224,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Tao Te Ching, ch. 10",
+    "scripture": "Zhuangzi 7",
+    "scriptureQuote": "For the perfect man employs his mind as a mirror. It grasps nothing: it refuses nothing. It receives, but does not keep.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "7",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.222 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 225,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Tao Te Ching, ch. 8",
+    "scripture": "Zhuangzi 13",
+    "scriptureQuote": "And if water thus derives lucidity from stillness, how much more the faculties of the mind? The mind of the Sage being in repose becomes the mirror of the universe, the speculum of all creation.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "13",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Legge’s chapter (F1 0.375 < 0.4); Legge’s 1891 wording differs from the modern translation the old text used."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3859,10 +4366,23 @@
     "id": 227,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Zhuangzi, ch. 3",
+    "scripture": "Zhuangzi 17",
+    "scriptureQuote": "See how the minnows are darting about! That is the pleasure of fishes.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "17",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Giles’s chapter (F1 0.25 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3913,30 +4433,69 @@
     "id": 230,
     "tradition": "Taoist",
     "category": "Foundational",
-    "scripture": "Zhuangzi, ch. 2",
+    "scripture": "Zhuangzi 2",
+    "scriptureQuote": "Once upon a time, I, Chuang Tzŭ, dreamt I was a butterfly, fluttering hither and thither, to all intents and purposes a butterfly. I was conscious only of following my fancies as a butterfly, and was unconscious of my individuality as a man.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "2",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Giles’s chapter (F1 0.324 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 231,
     "tradition": "Taoist",
     "category": "Practices",
-    "scripture": "Zhuangzi, ch. 3",
+    "scripture": "Zhuangzi 28",
+    "scriptureQuote": "In winter I wear fur clothes. In summer I wear grass-cloth. In spring I plough and sow, toiling with my body. In autumn I gather in the harvest, and devote myself to rest and enjoyment. At dawn I go to work; at sunset I leave off. Contented with my lot I pass through life with a light heart.",
+    "quoteSource": {
+      "work": "Zhuangzi",
+      "author": "Zhuangzi",
+      "tradition": "Taoist",
+      "reference": "28",
+      "edition": "Chuang Tzu: Mystic, Moralist, and Social Reformer, translated by Herbert A. Giles (1889), Project Gutenberg #59709",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/59709"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Giles’s chapter (F1 0.138 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 232,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Marcus Aurelius, Meditations IV 4",
+    "scripture": "Meditations VII.59",
+    "scriptureQuote": "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "VII.59",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.318 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3965,10 +4524,23 @@
     "id": 234,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Marcus Aurelius, Meditations IV 4",
+    "scripture": "Meditations V.16",
+    "scriptureQuote": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
+    "quoteSource": {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "tradition": "Stoic",
+      "reference": "V.16",
+      "edition": "The Thoughts of the Emperor Marcus Aurelius Antoninus, translated by George Long (1862), Project Gutenberg #15877",
+      "translator": "George Long",
+      "year": 1862,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/15877"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found: an inference from Meditations IV.4."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -3997,10 +4569,23 @@
     "id": 236,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Epictetus, Enchiridion 1",
+    "scripture": "Discourses I.6",
+    "scriptureQuote": "From everything, which is or happens in the world, it is easy to praise Providence, if a man possesses these two qualities: the faculty of seeing what belongs and happens to all persons and things, and a grateful disposition.",
+    "quoteSource": {
+      "work": "Discourses",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "I.6",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.19 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -4017,20 +4602,46 @@
     "id": 238,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Seneca, Letters 66",
+    "scripture": "Discourses IV.1",
+    "scriptureQuote": "But the solemnity is ended; go away like a grateful and modest man; make room for others; others also must be born, as you were, and, being born, they must have a place, and houses, and necessary things.",
+    "quoteSource": {
+      "work": "Discourses",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "IV.1",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 239,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Marcus Aurelius, Meditations IX 1",
+    "scripture": "Discourses IV.1",
+    "scriptureQuote": "Will you not then, as long as you have been permitted, after seeing the spectacle and the solemnity, when he leads you out, go with adoration of him and thanks for what you have heard and seen?",
+    "quoteSource": {
+      "work": "Discourses",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "IV.1",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.167 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -4057,50 +4668,115 @@
     "id": 242,
     "tradition": "Stoic",
     "category": "Virtues",
-    "scripture": "Epictetus, Discourses III 12",
+    "scripture": "Enchiridion 9",
+    "scriptureQuote": "Disease is an impediment to the body, but not to the will, unless the will itself chooses. Lameness is an impediment to the leg, but not to the will.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "9",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found: topic only."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 243,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Epictetus, Enchiridion 20",
+    "scripture": "Enchiridion 11",
+    "scriptureQuote": "Never say about anything, I have lost it, but say I have restored it.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "11",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.118 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 244,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Marcus Aurelius, Meditations II 1",
+    "scripture": "Enchiridion 43",
+    "scriptureQuote": "Everything has two handles, the one by which it may be borne, the other by which it may not.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "43",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Same passage as id 70 (Meditations II.1); the later item in file order is flagged (Chief P267)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 245,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Epictetus, Discourses II 10",
+    "scripture": "Enchiridion 10",
+    "scriptureQuote": "On the occasion of every accident (event) that befalls you, remember to turn to yourself and inquire what power you have for turning it to use.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "10",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.286 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
     "id": 246,
     "tradition": "Stoic",
     "category": "Practices",
-    "scripture": "Seneca, Letters 9",
+    "scripture": "Enchiridion 21",
+    "scriptureQuote": "Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death: and you will never think of anything mean nor will you desire anything extravagantly.",
+    "quoteSource": {
+      "work": "Enchiridion",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "21",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "No source found."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {
@@ -4149,10 +4825,23 @@
     "id": 250,
     "tradition": "Stoic",
     "category": "Foundational",
-    "scripture": "Marcus Aurelius, Meditations II 1",
+    "scripture": "Discourses I.12",
+    "scriptureQuote": "Know you not how small a part you are compared with the whole.",
+    "quoteSource": {
+      "work": "Discourses",
+      "author": "Epictetus",
+      "tradition": "Stoic",
+      "reference": "I.12",
+      "edition": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877), Project Gutenberg #10661",
+      "translator": "George Long",
+      "year": 1877,
+      "rightsBasis": "public-domain-us",
+      "url": "https://www.gutenberg.org/ebooks/10661"
+    },
     "verification": {
-      "status": "flagged",
-      "note": "Locator found no confident match in Long’s text at the cited section (F1 0.206 < 0.4)."
+      "status": "verified",
+      "note": "",
+      "selection": "P274"
     }
   },
   {

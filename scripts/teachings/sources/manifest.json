@@ -343,6 +343,18 @@
       "<span class=\"verse\"[^>]*>[^<]*</span>"
     ]
   },
+  "https://suttacentral.net/api/bilarasuttas/an2.118-129/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/an2.118-129/sujato?lang=en",
+    "sha256": "fd0cc09efedfe46a5041b5ec9850c55ff1a6df1573d86b2f024141d863582f6f",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/an2.32-41/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/an2.32-41/sujato?lang=en",
+    "sha256": "68a0884c1c7b23b3b0ff1b280580c8099a56009ad5eb62053bf3a02ad1e778e7",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
   "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en": {
     "fetch": "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en",
     "sha256": "d0fdeb2109282076a88c42f91ca436bf251fafdb9e281e8a1bc0fbff8d34541e",
@@ -373,9 +385,21 @@
     "format": "json",
     "jsonKey": "translation_text"
   },
+  "https://suttacentral.net/api/bilarasuttas/dhp221-234/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp221-234/sujato?lang=en",
+    "sha256": "d621fa5af780c9dfc8d2e72e9adb34a654964011d15579dfe8ac544e356994bd",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
   "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en": {
     "fetch": "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en",
     "sha256": "1043ff846912b0a2b263bd964d22cec09c437a6cdfba03638bcbd821adbf3207",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp44-59/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp44-59/sujato?lang=en",
+    "sha256": "5ce587cbd93b6640c5bba51cd65ef28d9f0750ef9d674eea7f28e8748b908825",
     "format": "json",
     "jsonKey": "translation_text"
   },
@@ -385,9 +409,27 @@
     "format": "json",
     "jsonKey": "translation_text"
   },
+  "https://suttacentral.net/api/bilarasuttas/iti26/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/iti26/sujato?lang=en",
+    "sha256": "ddd301841bd883824c3c1057329e2ed4a9673a34dbb92303afe89e874ca7ebc6",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/iti27/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/iti27/sujato?lang=en",
+    "sha256": "c657965e5c2e9d7876cacf21a7d792e1e7d633b59955fe612625c0bdf0abd4b0",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
   "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en": {
     "fetch": "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en",
     "sha256": "b264fcb3ffab0f78ca5c089e083e5c38b77979c4b36ff6413d1dc5252b2a4c21",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/kp5/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/kp5/sujato?lang=en",
+    "sha256": "36efd3a9bc8b1c4df5f1467ff7ceea69509eead6cdf9adafd487a732361d5331",
     "format": "json",
     "jsonKey": "translation_text"
   },
@@ -412,6 +454,12 @@
   "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en": {
     "fetch": "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en",
     "sha256": "1f332923a672b82af854b21ef2a500bf8ce4a533077888d5ea935d30c665f09d",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn3.18/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn3.18/sujato?lang=en",
+    "sha256": "41820050e6735396934f5bf7b180eea18ac39ffe4226825b71144013fe445986",
     "format": "json",
     "jsonKey": "translation_text"
   },
@@ -459,7 +507,7 @@
       "\\n [^\\n]*",
       "_"
     ],
-    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip patterns: Giles\u2019s commentary notes (lines indented by one space) and the underscores Gutenberg uses for italics."
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip patterns: Giles’s commentary notes (lines indented by one space) and the underscores Gutenberg uses for italics."
   },
   "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
     "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
