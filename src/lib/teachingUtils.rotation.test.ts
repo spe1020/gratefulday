@@ -3,7 +3,10 @@
  *
  * The remediation edits passage text and provenance only. Item ids, their
  * traditions and their file order must stay exactly as at main 2b15ce6, and
- * so must the item chosen for every date from 2026 to 2028 (1,096 dates).
+ * so must the rotation slot for every date from 2026 to 2028 (1,096 dates).
+ * The slot is the item rotation lands on before the flagged-item fallback
+ * (spec R7); the fallback's own effect is listed by
+ * teachingUtils.fallback.test.ts.
  *
  * The fixture was generated from 2b15ce6's teachings.json (byte-identical at
  * 1b1ac3b) with:
@@ -15,7 +18,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getTotalDaysInYear } from './gratitudeUtils';
-import { getTeachingForDay, getTeachings } from './teachingUtils';
+import { getReaderSlotForDay, getTeachings } from './teachingUtils';
 
 const FIXTURE = join(__dirname, '../../scripts/teachings/fixtures/rotation-2b15ce6.json');
 const YEARS = [2026, 2027, 2028];
@@ -31,8 +34,9 @@ function current(): Pin {
   const days: Record<string, number> = {};
   for (const year of YEARS) {
     for (let d = 1; d <= getTotalDaysInYear(year); d++) {
-      const t = getTeachingForDay(d, undefined, 0, year);
-      days[`${year}-${d}`] = t ? t.id : -1;
+      // The slot, before the flagged-item fallback: flagging never moves the rotation.
+      const slot = getReaderSlotForDay(d, undefined, 0, year);
+      days[`${year}-${d}`] = slot ? slot.item.id : -1;
     }
   }
   return { base: '2b15ce6', order: getTeachings().map((t) => [t.id, t.tradition]), days };

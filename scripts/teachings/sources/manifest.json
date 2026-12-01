@@ -1,0 +1,644 @@
+{
+  "https://archive.org/details/MN40248ucmf_9": {
+    "fetch": "https://archive.org/download/MN40248ucmf_9/MN40248ucmf_9_djvu.txt",
+    "sha256": "a70b023fe64e31d22f7bca711bbb3adc5463d470b8bc0c1791b901894b7b7a3e",
+    "format": "text",
+    "ocr": true,
+    "strip": [
+      "\\n\\s*\\d{1,3} ?\\. "
+    ],
+    "note": "OCR text of a 1930 scan; every passage was transcribed from the page image and only loose-matched here. The strip pattern removes verse numbers at the start of a line, so a two-verse passage matches."
+  },
+  "https://archive.org/details/dli.csl.3756": {
+    "fetch": "https://archive.org/download/dli.csl.3756/3756_djvu.txt",
+    "sha256": "5a81c3faa6a1e775901743a5d76cbebdcab0ca9c5dbb5d8f47b965ca9dba2d0e",
+    "format": "text",
+    "ocr": true,
+    "strip": [
+      "\\n\\s*\\d{1,3} ?\\. "
+    ],
+    "note": "OCR text of a 1930 scan; every passage was transcribed from the page image and only loose-matched here. The strip pattern removes verse numbers at the start of a line, so a two-verse passage matches."
+  },
+  "https://ebible.org/engwebp/1CO12.htm": {
+    "fetch": "https://ebible.org/engwebp/1CO12.htm",
+    "sha256": "033344ceddc1a4ec4483ef5bb397eff2225373a309b8d7d86500a2631294a1d0",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1CO15.htm": {
+    "fetch": "https://ebible.org/engwebp/1CO15.htm",
+    "sha256": "812e7267ab8fdd61d2f8d700cc7e3eb82a823a4668ae0a49681c79150888aef6",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1JN01.htm": {
+    "fetch": "https://ebible.org/engwebp/1JN01.htm",
+    "sha256": "7b905a938572e51cd7d62de6864c1020e875734a2074bb90a8bfcfe58a875566",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1JN04.htm": {
+    "fetch": "https://ebible.org/engwebp/1JN04.htm",
+    "sha256": "81eacc809aad278430b2298c6aa68621fea5a0e73a1a8841221915a4724b14b0",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/1PE04.htm": {
+    "fetch": "https://ebible.org/engwebp/1PE04.htm",
+    "sha256": "6c5a47ef0355d099cd41cf8c649a2c8322958be2b41ca54456095510a76fdc20",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/2CO09.htm": {
+    "fetch": "https://ebible.org/engwebp/2CO09.htm",
+    "sha256": "16f0a2420208bcf8d4826fb6d66662050205b45b1ef9be0fb29973e7da714eb2",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/COL03.htm": {
+    "fetch": "https://ebible.org/engwebp/COL03.htm",
+    "sha256": "340977a05e054a8d28b6b9381817e5900cfff5ec6a3676749198d1ec0cc9553e",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/EPH02.htm": {
+    "fetch": "https://ebible.org/engwebp/EPH02.htm",
+    "sha256": "44ff24a22b3809a0354d0f65b902f004f51cf84591b836ee888b02cf1e78bce5",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/GAL05.htm": {
+    "fetch": "https://ebible.org/engwebp/GAL05.htm",
+    "sha256": "bcd88bd0b425f7b8a3c0bc9913939be8d6d4ce88d0c28d5d58f55f15d8b00af2",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/HEB11.htm": {
+    "fetch": "https://ebible.org/engwebp/HEB11.htm",
+    "sha256": "17b9acea6f12ff1b64f1d479d349b8b5fdfcc3d28d8003b22331e05282de222b",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/HEB13.htm": {
+    "fetch": "https://ebible.org/engwebp/HEB13.htm",
+    "sha256": "03e12d6ea19d4ea146c59ea958a150e2bcd462b87cb29629b2d56d83d171302d",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JAS01.htm": {
+    "fetch": "https://ebible.org/engwebp/JAS01.htm",
+    "sha256": "e62dbccc63fba6a0d5dd289551ad50e20cfa65d31634af739faea497b557363c",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JAS04.htm": {
+    "fetch": "https://ebible.org/engwebp/JAS04.htm",
+    "sha256": "ebc909a31d5b80d388df2c017fe67500bc3898d073019022255da371709a3bf5",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JHN01.htm": {
+    "fetch": "https://ebible.org/engwebp/JHN01.htm",
+    "sha256": "bf961539707ba8dd14b325a42c6d64d0b6d04e1a7c2b5e1aec7369f5f035c4a9",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/JHN14.htm": {
+    "fetch": "https://ebible.org/engwebp/JHN14.htm",
+    "sha256": "129ab0443b9de6106cc900709e847f40988c4571e265eb4a65c90b2b9b6cf24e",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/LUK10.htm": {
+    "fetch": "https://ebible.org/engwebp/LUK10.htm",
+    "sha256": "fbfcec63c101bd0bd6932c7138fecb98995f887ce1537c4b945dc1eeb41aa935",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/MAT05.htm": {
+    "fetch": "https://ebible.org/engwebp/MAT05.htm",
+    "sha256": "c6646ca05d84d9ca5ec4d00e284b089ad0fb7f34980fd2630937359d06e089bd",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/MAT06.htm": {
+    "fetch": "https://ebible.org/engwebp/MAT06.htm",
+    "sha256": "27071afea7915afb461f8919f32277277f209e1c4081c77ea7da83bdb6ace7e1",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/MAT11.htm": {
+    "fetch": "https://ebible.org/engwebp/MAT11.htm",
+    "sha256": "1c9d6113ae96e1ba3d4a14390654ecae8674852ef9ee52f047f90697feae4d8d",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/PHP04.htm": {
+    "fetch": "https://ebible.org/engwebp/PHP04.htm",
+    "sha256": "920ba8adc23ba7b553f11cad62f1bb60123e9ca501122509dc4d0e101776c9be",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/ROM05.htm": {
+    "fetch": "https://ebible.org/engwebp/ROM05.htm",
+    "sha256": "ea448395f6b52f1a335a39d9829752fbce2b6d1b6060defe952b8167456a06ac",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/ROM08.htm": {
+    "fetch": "https://ebible.org/engwebp/ROM08.htm",
+    "sha256": "c8bff3bd22860cc29a725e1bb763ebbec73c5eea3012aad5a200fb98ce66206f",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/engwebp/ROM15.htm": {
+    "fetch": "https://ebible.org/engwebp/ROM15.htm",
+    "sha256": "e18b2f66dd77b8f25a7cdfd2cc5cb761d06f54ce08fe355affa0afe38b562aab",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/1KI19.htm": {
+    "fetch": "https://ebible.org/kjv/1KI19.htm",
+    "sha256": "98a6a7c88bd876a229d85dc58d4ef72efb2c191349be2cf92bd2c7bde60035b8",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/EXO20.htm": {
+    "fetch": "https://ebible.org/kjv/EXO20.htm",
+    "sha256": "b7aadaee302b58ff5538530e9f7f06da5e761bbf10c4eb218e24dfe40686ffe2",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/GEN01.htm": {
+    "fetch": "https://ebible.org/kjv/GEN01.htm",
+    "sha256": "5af695ce0c380d92341f9dc27ba7fac359c07eb19fb4a8f613781ba153a9d0a3",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/ISA06.htm": {
+    "fetch": "https://ebible.org/kjv/ISA06.htm",
+    "sha256": "34857b520113860cd19d2b95d8a7b3347d8199b8f654ae07cbc4c8486a77de45",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/JOS01.htm": {
+    "fetch": "https://ebible.org/kjv/JOS01.htm",
+    "sha256": "5743857de6f4bac2ca13bab1080aaeb43985ab91023debd7f6b2c65935d05ac1",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/LAM03.htm": {
+    "fetch": "https://ebible.org/kjv/LAM03.htm",
+    "sha256": "80acfb8600ef3f62e4e84d87d093d8062adac3144416b2529a2726c84aa22a58",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/MAT06.htm": {
+    "fetch": "https://ebible.org/kjv/MAT06.htm",
+    "sha256": "3a1a116bf350822f226b7cc568117a1414226cc0e17cad6d0b3d3235d4bcef5c",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/NEH08.htm": {
+    "fetch": "https://ebible.org/kjv/NEH08.htm",
+    "sha256": "7e2b154234282a4f1bb7489ce84c972cd95715ae464e0f03db4cec968553d807",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PRO03.htm": {
+    "fetch": "https://ebible.org/kjv/PRO03.htm",
+    "sha256": "474567b21474de3a4041af9ee3862db2fc58e082c2d26a18ca4e5a94aeb01ac8",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA013.htm": {
+    "fetch": "https://ebible.org/kjv/PSA013.htm",
+    "sha256": "2e85b29ecddf9345c4bedad052eff7ed41dd3a5b00d9f826252b2478ca0fbe85",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA023.htm": {
+    "fetch": "https://ebible.org/kjv/PSA023.htm",
+    "sha256": "abf5b705a45df4711de29be505bec6e036f7ac9408c3c7fd3c2ade7995f699f7",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA095.htm": {
+    "fetch": "https://ebible.org/kjv/PSA095.htm",
+    "sha256": "4da68e0e00055e561bbc3b7cacf09e4184e55603f5901c1beaeeea486aa2b4e3",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://ebible.org/kjv/PSA145.htm": {
+    "fetch": "https://ebible.org/kjv/PSA145.htm",
+    "sha256": "05ad69ba320d2dbff930888d362e1e6efa0458195a38c91d722b22563b6c5719",
+    "format": "html",
+    "strip": [
+      "<a [^>]*class=\"notemark\"[^>]*>.*?</span></a>",
+      "<span class=\"verse\"[^>]*>[^<]*</span>"
+    ]
+  },
+  "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/an3.65/sujato?lang=en",
+    "sha256": "d0fdeb2109282076a88c42f91ca436bf251fafdb9e281e8a1bc0fbff8d34541e",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp1-20/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp1-20/sujato?lang=en",
+    "sha256": "3f3c1249e4721c4dca1cd07e15df9643c44c9af87797101467d58ea466227569",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp100-115/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp100-115/sujato?lang=en",
+    "sha256": "e5fc8743d0840fcc4b3a3c0fe91a324804a46d72527dadc578cf0956cabfa1be",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp179-196/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp179-196/sujato?lang=en",
+    "sha256": "c26e26123b01aafbe99f38d1c5ff183a61183b8ad27508d8bd6ad4dffd1f3b18",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp197-208/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp197-208/sujato?lang=en",
+    "sha256": "e8aeb8396fb12d7ff6febc976139a843f26bfe184dfa89ab4035169d40f7bf83",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp334-359/sujato?lang=en",
+    "sha256": "1043ff846912b0a2b263bd964d22cec09c437a6cdfba03638bcbd821adbf3207",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/dhp60-75/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/dhp60-75/sujato?lang=en",
+    "sha256": "598f147a47028ab2f1e8fd5f008f6d0ef9cbc67e6c8b875cd40440fd43b75c8a",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/kp1/sujato?lang=en",
+    "sha256": "b264fcb3ffab0f78ca5c089e083e5c38b77979c4b36ff6413d1dc5252b2a4c21",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/mn9/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/mn9/sujato?lang=en",
+    "sha256": "b16c33c4ff82954c137167d6fddaab1898fb20692f8248f57306834cac4f81ad",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn12.21/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn12.21/sujato?lang=en",
+    "sha256": "f9226d2f9685f7246a40d068a0053b359b171421bffe04834c9b7ec57a20b6a6",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn22.59/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn22.59/sujato?lang=en",
+    "sha256": "b6a1518a7a3afa6f395d6d08ab95338e07c9b9199532d71c2bcf54185955be70",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn22.87/sujato?lang=en",
+    "sha256": "1f332923a672b82af854b21ef2a500bf8ce4a533077888d5ea935d30c665f09d",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/sn56.11/sujato?lang=en",
+    "sha256": "aca4b0e45b58805c485693ba5c4b147a34c772278140d5468837ad67fb75cdb4",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en": {
+    "fetch": "https://suttacentral.net/api/bilarasuttas/snp1.8/sujato?lang=en",
+    "sha256": "50b09d93c48e44d6277f4d323bdfa3dabeaf8c31f8762d0b5db8aaefbad56782",
+    "format": "json",
+    "jsonKey": "translation_text"
+  },
+  "https://www.gutenberg.org/ebooks/10661": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/10661/pg10661.txt",
+    "sha256": "7915eac7442daed1fbc461b8a281ecc315c5e619126d50d914c29c39fa3b2209",
+    "format": "text",
+    "strip": [
+      "\\[[A-Z]{1,2}\\]"
+    ],
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip pattern: Gutenberg footnote markers such as [A]."
+  },
+  "https://www.gutenberg.org/ebooks/15877": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/15877/pg15877.txt",
+    "sha256": "6584df7e90d6035eece30d8028527290bf2508076963ee0376cb41db9cf88d5b",
+    "format": "text",
+    "strip": [
+      "\\[[A-Z]{1,2}\\]"
+    ],
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip pattern: Gutenberg footnote markers such as [A]."
+  },
+  "https://www.gutenberg.org/ebooks/216": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/216/pg216.txt",
+    "sha256": "041568f8dfef3ac6c2deb7699756f9d26d6aa8669647f4ce611b0ed4a95b0db6",
+    "format": "text",
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org because www.gutenberg.org was down for maintenance (2026-11-30). Before Audit: confirm the canonical pg216.txt has this sha256, or re-pin from it (Chief P272)."
+  },
+  "https://www.gutenberg.org/ebooks/59709": {
+    "fetch": "https://aleph.pglaf.org/cache/epub/59709/pg59709.txt",
+    "sha256": "71e7d719aa5b75b4cf234fcf02e38e5aa15a327c257ed77950504bfb758ca6c8",
+    "format": "text",
+    "strip": [
+      "\\n [^\\n]*",
+      "_"
+    ],
+    "note": "Pinned from the Project Gutenberg mirror aleph.pglaf.org (www.gutenberg.org down, 2026-11-30); confirm the canonical sha256 before Audit (P272). Strip patterns: Giles\u2019s commentary notes (lines indented by one space) and the underscores Gutenberg uses for italics."
+  },
+  "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "e8d31a6405b94f0ec0cdab15c072d684a67f7a4182dc5b9831996e31cd75eb92",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Deuteronomy.6.4-5?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.6.4-5?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "14bb357463adbbd83927977b843432063615e137499442071e8ebda4eec86a5a",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Deuteronomy.8.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Deuteronomy.8.10?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "c23360e361ddbd6994b15529f4f9260c503d10b87bf809977b4375e058201174",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.13.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.13.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "8ee56dc599fb5821cc0dd4192798269b2432235706598ce3cd1701587128f97f",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.20.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "b8e9286324d9fca2778b1bb3b0d688e5bd1d1fdf08d3759d23e7d098405f2d4d",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.25.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.25.8?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "221aba20f6940a8115c37c75b450df9b9958f10a238ef887c8bc85641479eb9e",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.3.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.3.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "9bebd7bee27b03fa84dd215792297989cfd8c9b580d26e0e9eb2968f5c4df45c",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.3.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.3.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "68fcb9dc7926dbb5b998bf575df33b99b4736bd00becd7cb40c3d229fdd21652",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.34.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.34.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "3d27986e5bfe3d352feee991bdd3a0da5dd8863f3c8196c10bf7422dc557a624",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Exodus.6.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Exodus.6.6?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "498bebe37e633eb41294803a4770096887de5a3aa64c6aab834c2d1414398235",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.1.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.1.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "94892561a33d0f9bb1ddbfbf4372825a70457d6dae5d19498e73815b51288d2c",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.17.7?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.17.7?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "afcb14afc63b5293df9e75944f2836336dfa091cda3a03d2ae71f5f600eeb154",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.18.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.18.1?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "32872da4dfe2c05908979c98e3f90752c5995c6578108479f1379cf474779f0c",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Genesis.29.35?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Genesis.29.35?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "f734a11428f255260db983079da9a87e1616208eae0989496deee25d4d782016",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Isaiah.47.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "3e174e6a6fdaea63f28e357251fb01d4d688402c4dfe9211b14517e7ea4367bc",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Jeremiah.29.11?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Jeremiah.29.11?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "ee773c07fbbd3e4a9f7382b9f0fa5b6c6045281832553abec652d3f673f8453b",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Joel.2.13?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Joel.2.13?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "963cad94480107ea89859b890478be2337438e48a6aadca170a3cb97a38aaf79",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.19.18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.19.18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "31eabfbd1c77d2d2da0bc43077c3155d6f080da1ca210e0c309e319e12af55a6",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.19.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.19.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "e6190ede73078bbb5791e1202ba003e166612248421321ee2f540f33a3b22616",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.19.32?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.19.32?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "b4f3b6c35a05d6647a521a8b9e7220be14859d9cd6a30a2d1a0b618bf3d5592d",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Leviticus.23.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Leviticus.23.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "56c5b2ca07444cde8edf4b846874f57669286dcaf8823142a9a3cfc42d8bf8c1",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Numbers.6.26?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Numbers.6.26?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "7e8964fd9404dfb7d3471d0f0eab42cfc9698b2a1288c2a91cc148562f53e1fc",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Proverbs.20.27?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Proverbs.20.27?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "75a73d215241fef2f7ba4c18dd36a35c15d5df5c3ba9770e584fe47f921b8a76",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Proverbs.3.17-18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Proverbs.3.17-18?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "b31bac2e25797bf75329216d290ff0c30278dcfc04f7e7961cdd08d7df39fbee",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.27.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.27.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "fbe359ce109a33065a7d99d7b7d14f82682f5b9f49dad62a1090d24674cb9570",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.34.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.34.14?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "55d63cf184eeed294e053a434fabaaf19312e1d88b55b99d7d259acd960211f1",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.56.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.56.4?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "bac4c8008ddd5176011a2251cc9828eee97b0c4fac0f91b5a67b73c7c541a474",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.85.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.85.12?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "ded0711ed120c9705a012e5f8f01ef362a090a0166a80618f6f18aace03564a2",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.89.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.89.2?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "98702dad5f08456cf101b17b68cff9e3180c83d2ed9457c6b7e4d89e63f787e2",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  },
+  "https://www.sefaria.org/api/v3/texts/Psalms.89.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29": {
+    "fetch": "https://www.sefaria.org/api/v3/texts/Psalms.89.3?version=english%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20%28JPS%201917%29",
+    "sha256": "29544ad5e90f6802936afe4f6bac72b2efa4fa4a5f854f3e28c70328dc0f420f",
+    "format": "json",
+    "jsonKey": "versions.0.text"
+  }
+}

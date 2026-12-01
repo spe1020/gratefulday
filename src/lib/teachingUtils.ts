@@ -1,6 +1,11 @@
 /**
- * Teaching card types and rotation logic for Brief Teaching Cards feature.
+ * Daily Readers: types and rotation logic.
  * Supports multiple traditions: Christian, Jewish, Islamic, Buddhist, Taoist, Stoic.
+ *
+ * A Reader is a passage plus its attribution, with no commentary (remediation
+ * plan §0 r2). A flagged Reader keeps its id and place in the file but has no
+ * passage; on a day whose rotation slot is flagged, the next verified Reader
+ * in the same tradition is shown (spec R7 option (a)).
  */
 
 import teachingsData from './data/teachings.json';
@@ -9,18 +14,56 @@ import type { TeachingPreferences } from '@/contexts/AppContext';
 
 export type TeachingTradition = 'Christian' | 'Jewish' | 'Islamic' | 'Buddhist' | 'Taoist' | 'Stoic';
 
+export interface QuoteSource {
+  work: string;
+  /** The author, or for scripture with none, the tradition. */
+  author: string;
+  tradition: string;
+  reference: string;
+  edition: string;
+  translator: string;
+  year: number;
+  rightsBasis: 'public-domain-us' | 'cc0';
+  url: string;
+}
+
 export interface Teaching {
   id: number;
-  title: string;
-  body: string;
+  /** Display reference; for a verified Reader, `${quoteSource.work} ${quoteSource.reference}`. */
   scripture: string;
-  /** Actual quoted text from the reference (e.g. Bible verse). Shown in same style as reference. */
+  /** The passage, verbatim. Absent on a flagged Reader. */
   scriptureQuote?: string;
+  quoteSource?: QuoteSource;
+  verification: { status: 'verified' | 'flagged'; note: string };
   category: string;
   tradition: TeachingTradition;
 }
 
-const teachings = teachingsData as Teaching[];
+let teachings = teachingsData as Teaching[];
+
+/** Test-only: replace the data set. Pass undefined to restore the bundled data. */
+export function __setTeachingsForTest(data: Teaching[] | undefined): void {
+  teachings = data ?? (teachingsData as Teaching[]);
+}
+
+export function isVerified(t: Teaching): boolean {
+  return t.verification?.status === 'verified' && typeof t.scriptureQuote === 'string' && t.scriptureQuote !== '';
+}
+
+/**
+ * Spec R7 option (a): the slot's Reader if verified, else the next verified
+ * Reader in the same tradition, in file order, wrapping round. Each item in
+ * the tradition is visited at most once. Null when every one is flagged: there
+ * is no Readers card that day, and no fallback to another tradition.
+ */
+export function resolveVerified(pool: readonly Teaching[], index: number): Teaching | null {
+  const n = pool.length;
+  for (let k = 0; k < n; k++) {
+    const t = pool[(index + k) % n];
+    if (isVerified(t)) return t;
+  }
+  return null;
+}
 
 // Traditions for filter UI and daily rotation: Christian, Stoic, Buddhist, Taoist, Jewish, Islamic
 export const TEACHING_TRADITIONS: TeachingTradition[] = ['Christian', 'Stoic', 'Buddhist', 'Taoist', 'Jewish', 'Islamic'];
@@ -106,6 +149,22 @@ export function getTeachingForDay(
   shuffle = 0,
   year?: number,
 ): Teaching | null {
+  const slot = getReaderSlotForDay(dayOfYear, preferences, shuffle, year);
+  if (!slot) return null;
+  return resolveVerified(slot.pool, slot.index);
+}
+
+/**
+ * The rotation slot for a day, before the flagged-item fallback: the
+ * tradition's pool and the index into it. The rotation pin compares these,
+ * so a change to flagging never moves the rotation.
+ */
+export function getReaderSlotForDay(
+  dayOfYear: number,
+  preferences?: TeachingPreferences,
+  shuffle = 0,
+  year?: number,
+): { pool: Teaching[]; index: number; item: Teaching } | null {
   const all = getTeachings();
   if (all.length === 0) return null;
 
@@ -123,7 +182,8 @@ export function getTeachingForDay(
   const activeCount = countActiveTraditions(preferences);
   const visit = Math.floor((dayOfYear - 1) / Math.max(activeCount, 1)) + shuffle;
   const index = dailyPoolIndex(visit + 1, y, byTradition.length, stride, yearStride);
-  return byTradition[index] ?? null;
+  const item = byTradition[index];
+  return item ? { pool: byTradition, index, item } : null;
 }
 
 function countActiveTraditions(preferences?: TeachingPreferences): number {
@@ -196,23 +256,32 @@ export function getNextTeachingForDay(dayOfYear: number, year: number, preferenc
 }
 
 /**
- * Format a teaching as plain text suitable for a Nostr kind-1 note.
+ * The attribution line (spec §6 item 22): author (omitted when it is only the
+ * tradition, which the card shows already), work and reference, translator.
+ */
+export function formatReaderAttribution(teaching: Teaching): string {
+  const src = teaching.quoteSource;
+  if (!src) return teaching.scripture;
+  const author = src.author && src.author !== teaching.tradition ? `${src.author}, ` : '';
+  // An approved-list key may carry its year, e.g. "Jewish Publication Society (1917)";
+  // show the year once (Prep, 2026-11-30).
+  const translator = src.translator.replace(/\s*\(\d{4}\)$/, '');
+  return `${author}${teaching.scripture} (${translator}, ${src.year})`;
+}
+
+/**
+ * Format a Reader as plain text suitable for a Nostr kind-1 note: the
+ * passage and its attribution, nothing else.
  */
 export function formatTeachingNote(teaching: Teaching): string {
   const lines: string[] = [];
-
-  lines.push(`${teaching.title} (${teaching.tradition})`);
-  lines.push('');
-  lines.push(teaching.body);
-
+  lines.push(`Daily Readers (${teaching.tradition})`);
   if (teaching.scriptureQuote) {
     lines.push('');
     lines.push(`"${teaching.scriptureQuote}"`);
   }
-
-  lines.push(`— ${teaching.scripture}`);
+  lines.push(`— ${formatReaderAttribution(teaching)}`);
   lines.push('');
   lines.push('https://gratefulday.space');
-
   return lines.join('\n');
 }

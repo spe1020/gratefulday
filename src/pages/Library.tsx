@@ -6,6 +6,8 @@ import {
   getTeachings,
   TEACHING_CATEGORIES,
   TEACHING_TRADITIONS,
+  formatReaderAttribution,
+  isVerified,
   type Teaching,
 } from '@/lib/teachingUtils';
 import { Logo } from '@/components/Logo';
@@ -72,7 +74,7 @@ export default function Library() {
       {
         name: 'description',
         content:
-          'Browse teachings from Christian, Jewish, Islamic, Buddhist, Taoist, and Stoic traditions. Daily wisdom for your gratitude practice.',
+          'Daily readings from Christian, Jewish, Islamic, Buddhist, Taoist and Stoic traditions, for your gratitude practice.',
       },
     ],
   });
@@ -83,7 +85,7 @@ export default function Library() {
   const [selectedTeaching, setSelectedTeaching] = useState<Teaching | null>(null);
   const [seenIds, setSeenIds] = useState<Set<number>>(getSeenIds);
 
-  const teachings = useMemo(() => getTeachings(), []);
+  const teachings = useMemo(() => getTeachings().filter(isVerified), []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -92,8 +94,6 @@ export default function Library() {
       const matchTradition = tradition === 'all' || t.tradition === tradition;
       const matchSearch =
         !q ||
-        t.title.toLowerCase().includes(q) ||
-        t.body.toLowerCase().includes(q) ||
         t.scripture.toLowerCase().includes(q) ||
         (t.scriptureQuote && t.scriptureQuote.toLowerCase().includes(q)) ||
         t.category.toLowerCase().includes(q) ||
@@ -146,7 +146,7 @@ export default function Library() {
       {/* Main */}
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-4xl">
         <p className="text-sm text-muted-foreground mb-4">
-          Teachings from various wisdom traditions. Filter by tradition or category.
+          Passages from six wisdom traditions, each with its source and translator. Filter by tradition or category.
         </p>
 
         {/* Search */}
@@ -154,11 +154,11 @@ export default function Library() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden />
           <Input
             type="search"
-            placeholder="Search teachings..."
+            placeholder="Search readings…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9 bg-white dark:bg-gray-900 border-amber-200 dark:border-gray-700 min-h-[44px]"
-            aria-label="Search teachings by title, body, scripture, or tags"
+            aria-label="Search by reference, passage, tradition or category"
           />
         </div>
 
@@ -252,8 +252,8 @@ export default function Library() {
         {/* Result count for screen readers */}
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {filtered.length === 0
-            ? 'No teachings found.'
-            : `Showing ${filtered.length} teaching${filtered.length === 1 ? '' : 's'}.`}
+            ? 'No readings found.'
+            : `Showing ${filtered.length} reading${filtered.length === 1 ? '' : 's'}.`}
         </p>
 
         {/* Card list */}
@@ -262,12 +262,12 @@ export default function Library() {
             <div
               className="flex flex-col items-center justify-center py-16 px-4 text-center"
               role="status"
-              aria-label="No teachings found"
+              aria-label="No readings found"
             >
               <BookOpen className="h-12 w-12 text-muted-foreground/60 mb-4" aria-hidden />
-              <p className="text-base font-medium text-foreground mb-1">No teachings found</p>
+              <p className="text-base font-medium text-foreground mb-1">No readings found</p>
               <p className="text-sm text-muted-foreground max-w-sm">
-                Try selecting &quot;All categories&quot; or choose a different tradition.
+                Try a different search, tradition or category.
               </p>
             </div>
           ) : (
@@ -286,12 +286,12 @@ export default function Library() {
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                   'min-h-[44px]'
                 )}
-                aria-label={`Open teaching: ${t.title}`}
+                aria-label={`Open reading: ${t.scripture}`}
               >
                 <CardContent className="p-4 sm:p-5">
                   <div className="flex flex-wrap items-start gap-2 mb-1">
                     <h3 className="text-lg font-bold text-foreground leading-tight flex-1 min-w-0">
-                      {t.title}
+                      {formatScripture(t.scripture)}
                     </h3>
                     {seenIds.has(t.id) && (
                       <span
@@ -303,11 +303,8 @@ export default function Library() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-muted-foreground mb-1.5">
-                    {formatScripture(t.scripture)}
-                  </p>
                   <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
-                    {getBodyPreview(t.body)}
+                    {getBodyPreview(t.scriptureQuote ?? '')}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {showTraditionOnCard && (
@@ -351,7 +348,7 @@ export default function Library() {
             <>
               <DialogHeader>
                 <DialogTitle className="text-xl pr-8">
-                  {selectedTeaching.title}
+                  {formatScripture(selectedTeaching.scripture)}
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-4 pt-2">
@@ -369,16 +366,13 @@ export default function Library() {
                     {selectedTeaching.category}
                   </Badge>
                 </div>
-                <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-                  {selectedTeaching.body}
-                </p>
                 <div className="space-y-1 text-sm font-medium text-amber-700 dark:text-amber-300">
                   {selectedTeaching.scriptureQuote && (
                     <p className="italic leading-relaxed">
                       "{selectedTeaching.scriptureQuote}"
                     </p>
                   )}
-                  <p>{formatScripture(selectedTeaching.scripture)}</p>
+                  <p>— {formatReaderAttribution(selectedTeaching)}</p>
                 </div>
               </div>
             </>

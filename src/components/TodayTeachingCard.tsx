@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/collapsible';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { getTeachingForDay, formatTeachingNote } from '@/lib/teachingUtils';
+import { getTeachingForDay, formatTeachingNote, formatReaderAttribution } from '@/lib/teachingUtils';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAppContext } from '@/hooks/useAppContext';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
@@ -82,7 +82,7 @@ export function TodayTeachingCard({
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
               )}
               aria-expanded={open}
-              aria-label={open ? 'Collapse teaching' : 'Expand teaching'}
+              aria-label={open ? 'Collapse Daily Readers' : 'Expand Daily Readers'}
             >
               <div className="flex items-center gap-2 min-w-0 flex-1">
                 <span
@@ -95,10 +95,7 @@ export function TodayTeachingCard({
                   <ChevronDown className="h-5 w-5" />
                 </span>
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Today's Teaching
-                </span>
-                <span className="text-sm font-medium text-foreground truncate">
-                  — {teaching.title}
+                  Daily Readers
                 </span>
               </div>
               <div className="flex items-center shrink-0 -mr-1">
@@ -114,7 +111,7 @@ export function TodayTeachingCard({
                     }
                   }}
                   className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded"
-                  aria-label="Teaching preferences"
+                  aria-label="Reading preferences"
                 >
                   <Settings className="h-4 w-4" />
                 </span>
@@ -130,7 +127,7 @@ export function TodayTeachingCard({
                     }
                   }}
                   className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded"
-                  aria-label="Get another teaching"
+                  aria-label="Show another reading"
                 >
                   <RefreshCw className="h-4 w-4" />
                 </span>
@@ -146,9 +143,6 @@ export function TodayTeachingCard({
                 >
                   {teaching.tradition}
                 </span>
-                <p className="text-sm text-foreground/85 leading-relaxed">
-                  {teaching.body}
-                </p>
                 <div className="space-y-1">
                   {teaching.scriptureQuote && (
                     <p
@@ -162,7 +156,7 @@ export function TodayTeachingCard({
                     </p>
                   )}
                   <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
-                    {teaching.scripture}
+                    — {formatReaderAttribution(teaching)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 pt-1">

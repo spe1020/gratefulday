@@ -13,7 +13,7 @@
  *
  * sources.json, keyed by the item's quoteSource.url:
  *   { "<url>": { "fetch": "<url actually fetched>", "sha256": "<hex sha256 of the fetched body, as UTF-8>",
- *                "format": "text" | "html" | "json", "jsonKey"?: "translation_text", "ocr"?: true } }
+ *                "format": "text" | "html" | "json", "jsonKey"?: "translation_text" | "versions.0.text", "ocr"?: true } }
  * - sha256 pins the copy. A mismatch fails the item (the edition changed under us).
  * - strip: apparatus patterns removed after the sha256 check (verse numbers, footnote marks).
  * - ocr: the copy is OCR of a scan, so the loose comparison (no punctuation) decides
@@ -23,7 +23,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { containsInOrder, normalizeForVerify, normalizeLoose, quoteParts } from './text.ts';
+import { containsInOrder, normalizeForVerify, normalizeLoose, normalizeOcr, quoteParts } from './text.ts';
 import { isMain } from './is-main.ts';
 
 export interface SourceEntry {
@@ -39,6 +39,8 @@ export interface SourceEntry {
    * in the manifest, so a reviewer can see exactly what is removed.
    */
   strip?: string[];
+  /** Free text for reviewers, e.g. that the copy was pinned from a mirror. Not read by the check. */
+  note?: string;
 }
 
 export interface Result {
@@ -68,6 +70,8 @@ export function htmlToText(html: string): string {
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|div|h\d|li|tr)>/gi, '\n')
+    // Inline spans (e.g. eBible's small caps for LORD) add no space of their own.
+    .replace(/<\/?span\b[^>]*>/gi, '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
@@ -86,7 +90,11 @@ export function extractText(rawBody: string, entry: SourceEntry): string {
   if (entry.format === 'html') return htmlToText(body);
   if (entry.format === 'json') {
     const parsed = JSON.parse(body) as Record<string, unknown>;
-    const root = entry.jsonKey ? parsed[entry.jsonKey] : parsed;
+    // jsonKey is a dotted path; numeric parts index arrays ("versions.0.text").
+    let root: unknown = parsed;
+    for (const part of entry.jsonKey ? entry.jsonKey.split('.') : []) {
+      root = root && typeof root === 'object' ? (root as Record<string, unknown>)[part] : undefined;
+    }
     const parts: string[] = [];
     collectStrings(root, parts);
     return parts.join(' ');
@@ -97,9 +105,10 @@ export function extractText(rawBody: string, entry: SourceEntry): string {
 /** Pure check of one quote against one source text. */
 export function verifyQuote(quote: string, sourceText: string, ocr = false): { strict: boolean; loose: boolean; ok: boolean } {
   const strictParts = quoteParts(quote).map(normalizeForVerify);
-  const looseParts = quoteParts(quote).map(normalizeLoose);
   const strict = containsInOrder(normalizeForVerify(sourceText), strictParts).ok;
-  const loose = containsInOrder(normalizeLoose(sourceText), looseParts).ok;
+  // Loose decides only for OCR copies, so it uses the OCR normalisation.
+  const norm = ocr ? normalizeOcr : normalizeLoose;
+  const loose = containsInOrder(norm(sourceText), quoteParts(quote).map(norm)).ok;
   return { strict, loose, ok: ocr ? loose : strict };
 }
 

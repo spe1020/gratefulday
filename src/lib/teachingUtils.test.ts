@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterAll, beforeAll, describe, it, expect } from 'vitest';
 import {
   DEFAULT_TEACHING_PREFERENCES,
   TEACHING_TRADITIONS,
@@ -6,7 +6,23 @@ import {
   getTeachingForDay,
   getTeachings,
   getTeachingsByTradition,
+  __setTeachingsForTest,
+  type Teaching,
 } from './teachingUtils';
+import teachingsData from './data/teachings.json';
+
+/**
+ * The rotation tests below are about selection, not content: they run on the
+ * real ids, traditions and order with every item marked verified (synthetic
+ * passages). Flagged-item behaviour is in teachingUtils.fallback.test.ts.
+ */
+const allVerified: Teaching[] = (teachingsData as Teaching[]).map((t) => ({
+  ...t,
+  scriptureQuote: `passage ${t.id}`,
+  verification: { status: 'verified', note: '' },
+}));
+beforeAll(() => __setTeachingsForTest(allVerified));
+afterAll(() => __setTeachingsForTest(undefined));
 import type { TeachingPreferences } from '@/contexts/AppContext';
 
 const weights = (overrides: Partial<TeachingPreferences>): TeachingPreferences =>

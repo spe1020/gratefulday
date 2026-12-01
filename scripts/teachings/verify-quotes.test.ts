@@ -26,9 +26,22 @@ describe('verifyQuote', () => {
   });
 });
 
+describe('OCR loose mode', () => {
+  it('ignores lost diacritics and a compound hyphen split across a line, only for OCR copies', () => {
+    const ocrText = 'the Qur\u2019an at dawn. Allah is All-Embracing, All-\nKnowing. 262. Those';
+    const q = 'the Qur\u2019\u00e2n at dawn. Allah is All-Embracing, All-Knowing.';
+    expect(verifyQuote(q, ocrText, true).ok).toBe(true);
+    expect(verifyQuote(q, ocrText, false).ok).toBe(false);
+    expect(verifyQuote('Allah is All-Embracing, All-Wise.', ocrText, true).ok).toBe(false);
+  });
+});
+
 describe('extractText', () => {
   it('strips HTML and decodes entities', () => {
     expect(htmlToText('<p>Faith &amp; hope&#8212;love</p><script>x()</script>')).toContain('Faith & hope—love');
+  });
+  it('drops inline spans without adding a space', () => {
+    expect(htmlToText("O <span class='nd'>LORD</span>? The <span class='nd'>LORD</span> <span class='add'>is</span> my")).toBe('O LORD? The LORD is my');
   });
   it('reads one JSON key', () => {
     const body = JSON.stringify({ translation_text: { 'dhp1:1': 'Mind is the forerunner', 'dhp1:2': 'of all things.' }, comment_text: { x: 'not this' } });
@@ -45,6 +58,14 @@ describe('strip patterns', () => {
     expect(verifyQuote(q, extractText(body, entry)).ok).toBe(false);
     const stripped = extractText(body, { ...entry, strip: ['<span class="verse"[^>]*>[^<]*</span>', '<a [^>]*class="notemark"[^>]*>.*?</span></a>'] });
     expect(verifyQuote(q, stripped).ok).toBe(true);
+  });
+});
+
+describe('extractText with a dotted jsonKey', () => {
+  it('reads only the text at that path, not notes beside it', () => {
+    const body = JSON.stringify({ versions: [{ versionNotes: 'notes here', text: ['Hear, O Israel', 'and thou shalt love'] }] });
+    const text = extractText(body, { fetch: '', sha256: '', format: 'json', jsonKey: 'versions.0.text' });
+    expect(text).toBe('Hear, O Israel and thou shalt love');
   });
 });
 

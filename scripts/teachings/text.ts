@@ -36,6 +36,18 @@ export function normalizeLoose(s: string): string {
 }
 
 /**
+ * OCR comparison (verify-quotes' loose mode only). On top of normalizeLoose:
+ * drops diacritics (OCR often loses the circumflex in "Qur'ân") and deletes
+ * hyphens without a space, so a compound split across a line ("All-\nKnowing",
+ * re-joined to "AllKnowing") compares equal to "All-Knowing".
+ */
+export function normalizeOcr(s: string): string {
+  return normalizeLoose(
+    s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/(\w)-\s*\n\s*(\w)/g, '$1$2').replace(/-/g, ''),
+  );
+}
+
+/**
  * Leftover-check normalisation (parent plan §5): lower-case, strip
  * punctuation and quotation marks, collapse whitespace, and map Allah/God to
  * one token (LORD/Lord already fold by lower-casing).

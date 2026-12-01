@@ -66,6 +66,15 @@ describe('Reader schema', () => {
     expect(fields(cc0)).toEqual([]);
   });
 
+  it('allows a later year only for an edition dedicated to the public domain', () => {
+    const web = verified();
+    web.quoteSource = { ...web.quoteSource, translator: 'World English Bible', year: 2026 };
+    expect(fields(web)).toEqual([]);
+    const other = verified();
+    other.quoteSource = { ...other.quoteSource, translator: 'Someone Else', year: 2026 };
+    expect(fields(other)).toEqual(['quoteSource.year']);
+  });
+
   it('needs scripture to equal work + reference', () => {
     expect(fields({ ...verified(), scripture: 'Meditations VI.39' })).toEqual(['scripture']);
   });

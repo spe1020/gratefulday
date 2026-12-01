@@ -24,3 +24,12 @@ export const APPROVED_TRANSLATORS: ReadonlySet<string> = new Set([
   'John W. Basore', // Moral Essays vol. I (1928) only; the schema rejects vol. II's 1932
   'Walter Miller',
 ]);
+
+/**
+ * Editions that are public domain by their translators' dedication, not by
+ * age, so public-domain-us is allowed with a year after 1930. The World
+ * English Bible: "dedicating it to the Public Domain"
+ * (https://ebible.org/engwebp/copyright.htm). The name is eBible.org's
+ * trademark; it may be used for unchanged text, which verify-quotes enforces.
+ */
+export const PD_BY_DEDICATION: ReadonlySet<string> = new Set(['World English Bible']);

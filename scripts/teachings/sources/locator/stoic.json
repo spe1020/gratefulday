@@ -1,0 +1,216 @@
+{
+ "threshold_f1": 0.4,
+ "tool": "scripts/teachings/locate.ts --max-window 4, scoped to the cited section",
+ "results": [
+  {
+   "id": 80,
+   "segments": "med_segs.json",
+   "start": "med7.73:1",
+   "end": "med7.73:1",
+   "recall": 0.769,
+   "precision": 0.4,
+   "f1": 0.526,
+   "windowSegments": 1
+  },
+  {
+   "id": 232,
+   "segments": "med_segs.json",
+   "start": "med4.4:1",
+   "end": "med4.4:1",
+   "recall": 0.7,
+   "precision": 0.206,
+   "f1": 0.318,
+   "windowSegments": 1
+  },
+  {
+   "id": 235,
+   "segments": "med_segs.json",
+   "start": "med5.27:1",
+   "end": "med5.27:2",
+   "recall": 0.875,
+   "precision": 0.292,
+   "f1": 0.438,
+   "windowSegments": 2
+  },
+  {
+   "id": 244,
+   "segments": "med_segs.json",
+   "start": "med2.1:1",
+   "end": "med2.1:1",
+   "recall": 0.909,
+   "precision": 0.909,
+   "f1": 0.909,
+   "windowSegments": 1
+  },
+  {
+   "id": 250,
+   "segments": "med_segs.json",
+   "start": "med2.1:2",
+   "end": "med2.1:4",
+   "recall": 0.778,
+   "precision": 0.119,
+   "f1": 0.206,
+   "windowSegments": 3
+  },
+  {
+   "id": 26,
+   "segments": "med_segs.json",
+   "start": "med6.39:1",
+   "end": "med6.39:1",
+   "recall": 0.3,
+   "precision": 0.188,
+   "f1": 0.231,
+   "windowSegments": 1
+  },
+  {
+   "id": 27,
+   "segments": "med_segs.json",
+   "start": "med2.11:5",
+   "end": "med2.11:5",
+   "recall": 0.2,
+   "precision": 0.182,
+   "f1": 0.19,
+   "windowSegments": 1
+  },
+  {
+   "id": 30,
+   "segments": "med_segs.json",
+   "start": "med2.5:1",
+   "end": "med2.5:1",
+   "recall": 0.111,
+   "precision": 0.045,
+   "f1": 0.065,
+   "windowSegments": 1
+  },
+  {
+   "id": 70,
+   "segments": "med_segs.json",
+   "start": "med2.1:1",
+   "end": "med2.1:1",
+   "recall": 0.556,
+   "precision": 0.455,
+   "f1": 0.5,
+   "windowSegments": 1
+  },
+  {
+   "id": 73,
+   "segments": "med_segs.json",
+   "start": "med9.30:1",
+   "end": "med9.30:2",
+   "recall": 0.5,
+   "precision": 0.048,
+   "f1": 0.087,
+   "windowSegments": 2
+  },
+  {
+   "id": 76,
+   "segments": "med_segs.json",
+   "start": "med5.20:3",
+   "end": "med5.20:3",
+   "recall": 0.25,
+   "precision": 0.067,
+   "f1": 0.105,
+   "windowSegments": 1
+  },
+  {
+   "id": 84,
+   "segments": "med_segs.json",
+   "start": "med7.9:1",
+   "end": "med7.9:1",
+   "recall": 0.625,
+   "precision": 0.357,
+   "f1": 0.455,
+   "windowSegments": 1
+  },
+  {
+   "id": 239,
+   "segments": "med_segs.json",
+   "start": "med9.1:2",
+   "end": "med9.1:2",
+   "recall": 0.3,
+   "precision": 0.115,
+   "f1": 0.167,
+   "windowSegments": 1
+  },
+  {
+   "id": 233,
+   "segments": "ench_long_segs.json",
+   "start": "ench19:1.1",
+   "end": "ench19:1.1",
+   "recall": 0.625,
+   "precision": 0.556,
+   "f1": 0.588,
+   "windowSegments": 1
+  },
+  {
+   "id": 236,
+   "segments": "ench_long_segs.json",
+   "start": "ench1:1.5",
+   "end": "ench1:1.5",
+   "recall": 0.857,
+   "precision": 0.107,
+   "f1": 0.19,
+   "windowSegments": 1
+  },
+  {
+   "id": 248,
+   "segments": "ench_long_segs.json",
+   "start": "ench49:1.1",
+   "end": "ench49:1.1",
+   "recall": 1,
+   "precision": 0.952,
+   "f1": 0.976,
+   "windowSegments": 1
+  },
+  {
+   "id": 74,
+   "segments": "ench_long_segs.json",
+   "start": "ench5:1.1",
+   "end": "ench5:1.1",
+   "recall": 0.6,
+   "precision": 0.143,
+   "f1": 0.231,
+   "windowSegments": 1
+  },
+  {
+   "id": 81,
+   "segments": "ench_long_segs.json",
+   "start": "ench46:1.6",
+   "end": "ench46:1.6",
+   "recall": 0.25,
+   "precision": 0.091,
+   "f1": 0.133,
+   "windowSegments": 1
+  },
+  {
+   "id": 243,
+   "segments": "ench_long_segs.json",
+   "start": "ench20:1.4",
+   "end": "ench20:1.4",
+   "recall": 0.125,
+   "precision": 0.111,
+   "f1": 0.118,
+   "windowSegments": 1
+  },
+  {
+   "id": 245,
+   "segments": "disc2_10_segs.json",
+   "start": "discII10:1.3",
+   "end": "discII10:1.3",
+   "recall": 0.25,
+   "precision": 0.333,
+   "f1": 0.286,
+   "windowSegments": 1
+  },
+  {
+   "id": 240,
+   "segments": "off_segs.json",
+   "start": "off2.5.1:6",
+   "end": "off2.5.1:6",
+   "recall": 1,
+   "precision": 0.191,
+   "f1": 0.321,
+   "windowSegments": 1
+  }
+ ]
+}
