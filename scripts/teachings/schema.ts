@@ -30,7 +30,14 @@ export const SOURCE_FIELDS = ['work', 'author', 'tradition', 'reference', 'editi
  */
 export const READER_KEYS = ['id', 'tradition', 'category', 'scripture', 'scriptureQuote', 'quoteSource', 'verification'] as const;
 export const QUOTE_SOURCE_KEYS = [...SOURCE_FIELDS, 'year', 'rightsBasis'] as const;
-export const VERIFICATION_KEYS = ['status', 'note'] as const;
+export const VERIFICATION_KEYS = ['status', 'note', 'selection'] as const;
+
+/**
+ * Marks a verified Reader whose passage is a new choice for its slot (Chief
+ * P274/P275), not a re-sourcing of the slot's old line, so reviewers can tell
+ * the two apart. The only allowed value is 'P274'.
+ */
+export const SELECTIONS = ['P274'] as const;
 
 /** Commentary fields that r2 §0.1 removes; a Reader must not carry them. */
 export const FORBIDDEN_FIELDS = ['title', 'body'] as const;
@@ -57,7 +64,7 @@ export interface Reader {
   /** The passage, verbatim. Absent on a flagged Reader. */
   scriptureQuote?: string;
   quoteSource?: QuoteSource;
-  verification: { status: (typeof STATUSES)[number]; note: string };
+  verification: { status: (typeof STATUSES)[number]; note: string; selection?: (typeof SELECTIONS)[number] };
 }
 
 export interface SchemaError {
@@ -97,6 +104,10 @@ export function validateReader(r: Record<string, unknown>): SchemaError[] {
     return errs;
   }
   if (typeof v.note !== 'string') err('verification.note', 'missing');
+  if ('selection' in v) {
+    if (!SELECTIONS.includes(v.selection as never)) err('verification.selection', 'must be P274');
+    if (v.status !== 'verified') err('verification.selection', 'only a verified Reader is a selection');
+  }
 
   if (v.status === 'flagged') {
     if ('scriptureQuote' in r) err('scriptureQuote', 'a flagged Reader carries no passage text');

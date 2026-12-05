@@ -93,4 +93,10 @@ describe('Reader schema', () => {
     expect(fields({ ...verified(), verification: { status: 'maybe', note: '' } })).toEqual(['verification.status']);
     expect(validateReaders([verified(), verified()]).map((e) => e.problem)).toEqual(['duplicate']);
   });
+
+  it('accepts the P274 selection marker only as P274 and only on a verified Reader', () => {
+    expect(fields({ ...verified(), verification: { status: 'verified', note: '', selection: 'P274' } })).toEqual([]);
+    expect(fields({ ...verified(), verification: { status: 'verified', note: '', selection: 'P999' } })).toEqual(['verification.selection']);
+    expect(fields({ ...flagged(), verification: { status: 'flagged', note: 'why', selection: 'P274' } })).toEqual(['verification.selection']);
+  });
 });

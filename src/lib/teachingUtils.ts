@@ -34,7 +34,7 @@ export interface Teaching {
   /** The passage, verbatim. Absent on a flagged Reader. */
   scriptureQuote?: string;
   quoteSource?: QuoteSource;
-  verification: { status: 'verified' | 'flagged'; note: string };
+  verification: { status: 'verified' | 'flagged'; note: string; selection?: 'P274' };
   category: string;
   tradition: TeachingTradition;
 }
