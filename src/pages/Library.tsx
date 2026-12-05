@@ -162,13 +162,17 @@ export default function Library() {
           />
         </div>
 
-        {/* Tradition tabs - horizontal, scrollable on mobile */}
+        {/* Tradition tabs - horizontal, scrollable on mobile. Centred with auto
+            margins, not justify-center: a centred row that overflows spills
+            past its left edge, where it can't be scrolled to, which hid "All"
+            on phones (P288). Auto margins centre it when it fits and collapse
+            to 0 when it doesn't. */}
         <Tabs value={tradition} onValueChange={setTradition} className="mb-6">
           <div className="relative">
             <TabsList
               role="tablist"
               aria-label="Tradition tabs"
-              className="w-full sm:w-auto h-auto p-0 bg-transparent border-0 shadow-none flex flex-nowrap overflow-x-auto overflow-y-hidden gap-0 border-b border-amber-200 dark:border-gray-700 pb-px -mb-px min-w-0 scroll-smooth"
+              className="w-full sm:w-auto h-auto p-0 bg-transparent border-0 shadow-none flex flex-nowrap justify-start [&>:first-child]:ml-auto [&>:last-child]:mr-auto overflow-x-auto overflow-y-hidden gap-0 border-b border-amber-200 dark:border-gray-700 pb-px -mb-px min-w-0 scroll-smooth"
             >
               <TabsTrigger
                 value="all"
