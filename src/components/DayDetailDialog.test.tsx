@@ -66,8 +66,8 @@ vi.mock('@/hooks/useDeleteGratitudeEntry', () => ({
 // Base-version check before a save: defaults to "unchanged" so the other
 // suites exercise the save path; the base-version suite overrides it.
 const checkEntryBase = vi.fn<
-  (pubkey: string, dateString: string, base: { id: string; created_at: number } | null) => Promise<'ok' | 'conflict'>
->(() => Promise.resolve('ok'));
+  (pubkey: string, dateString: string, base: { id: string; created_at: number } | null) => Promise<{ status: 'ok' | 'conflict'; newestAt: number | undefined }>
+>(() => Promise.resolve({ status: 'ok', newestAt: undefined }));
 vi.mock('@/hooks/useEntryBaseCheck', () => ({
   useEntryBaseCheck: () => checkEntryBase,
 }));
@@ -761,7 +761,7 @@ describe('DayDetailDialog — base-version check before save', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     publish.mockReset();
-    checkEntryBase.mockImplementation(() => Promise.resolve('ok'));
+    checkEntryBase.mockImplementation(() => Promise.resolve({ status: 'ok', newestAt: undefined }));
     mockNip44.mockReturnValue({ supported: false });
     mockUser.mockReturnValue({ user: { pubkey: 'pk-self', method: 'extension', signer: {} } });
     mockExistingEntry.mockReturnValue({ data: savedEntry });
@@ -804,7 +804,7 @@ describe('DayDetailDialog — base-version check before save', () => {
   });
 
   it('does not save when the day changed elsewhere; keeps the notes and says so', async () => {
-    checkEntryBase.mockImplementation(() => Promise.resolve('conflict'));
+    checkEntryBase.mockImplementation(() => Promise.resolve({ status: 'conflict', newestAt: undefined }));
     await editAndClick(/save entry/i);
     await waitFor(() =>
       expect(toast).toHaveBeenCalledWith(
@@ -877,7 +877,7 @@ describe('DayDetailDialog — base-version check before save', () => {
   );
 
   it('a conflict also blocks Share: no 36669 and no kind 1', async () => {
-    checkEntryBase.mockImplementation(() => Promise.resolve('conflict'));
+    checkEntryBase.mockImplementation(() => Promise.resolve({ status: 'conflict', newestAt: undefined }));
     await editAndClick(/share to nostr/i);
     await waitFor(() => expect(toast).toHaveBeenCalled());
     expect(publish).not.toHaveBeenCalled();

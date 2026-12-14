@@ -46,7 +46,7 @@ beforeEach(() => {
 describe('useEntryBaseCheck', () => {
   it('reads the day and its deletions through queryForWrite on read relays only', async () => {
     queryForWrite.mockResolvedValue([entry('base', 100)]);
-    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toBe('ok');
+    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toMatchObject({ status: 'ok' });
     const [client, relays, filters] = queryForWrite.mock.calls[0];
     expect(client).toBe(nostr);
     expect(relays).toEqual(['wss://a']);
@@ -59,28 +59,48 @@ describe('useEntryBaseCheck', () => {
 
   it('reports a conflict for a newer version saved elsewhere', async () => {
     queryForWrite.mockResolvedValue([entry('base', 100), entry('theirs', 200)]);
-    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toBe('conflict');
+    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toMatchObject({ status: 'conflict' });
   });
 
   it('reports a conflict when the base was deleted elsewhere (kind 5)', async () => {
     queryForWrite.mockResolvedValue([entry('base', 100), deletion(150)]);
-    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toBe('conflict');
+    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toMatchObject({ status: 'conflict' });
   });
 
   it('a new day stays "ok" when the only version there is deleted', async () => {
     queryForWrite.mockResolvedValue([entry('old', 100), deletion(150)]);
-    expect(await check()(ME, D, null)).toBe('ok');
+    expect(await check()(ME, D, null)).toMatchObject({ status: 'ok' });
   });
 
   it('honors local tombstones too', async () => {
     addEntryTombstone(ME, D, 150);
     queryForWrite.mockResolvedValue([entry('base', 100)]);
-    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toBe('conflict');
+    expect(await check()(ME, D, { id: 'base', created_at: 100 })).toMatchObject({ status: 'conflict' });
   });
 
   it('ignores versions signed by someone else', async () => {
     queryForWrite.mockResolvedValue([entry('forged', 999, 'b'.repeat(64))]);
-    expect(await check()(ME, D, null)).toBe('ok');
+    expect(await check()(ME, D, null)).toMatchObject({ status: 'ok' });
+  });
+
+  it('reports the newest date known for the day, whatever it belongs to', async () => {
+    const base = { id: 'base', created_at: 100 };
+    const newestAt = async (events: NostrEvent[], from: typeof base | null = base) => {
+      queryForWrite.mockResolvedValue(events);
+      return (await check()(ME, D, from)).newestAt;
+    };
+    expect(await newestAt([], null)).toBeUndefined();
+    // The relays that answered only hold an older copy: the base counts.
+    expect(await newestAt([entry('old', 50)])).toBe(100);
+    expect(await newestAt([entry('base', 100), entry('theirs', 200)])).toBe(200);
+    // A deleted version, and the deletion that covers it.
+    expect(await newestAt([entry('old', 100), deletion(150)], null)).toBe(150);
+    // A version this app can't read still outranks an older one on relays.
+    expect(await newestAt([{ ...entry('odd', 300), tags: [['d', D]] }])).toBe(300);
+    expect(await newestAt([entry('forged', 999, 'b'.repeat(64))])).toBe(100);
+    // This browser's own deletion record.
+    addEntryTombstone(ME, D, 400);
+    expect(await newestAt([entry('base', 100)])).toBe(400);
   });
 
   it('propagates an incomplete read so the caller does not save', async () => {
@@ -111,7 +131,7 @@ describe('useEntryBaseCheck — per-account relays', () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(queryForWrite).not.toHaveBeenCalled();
     release();
-    expect(await run).toBe('ok');
+    expect(await run).toMatchObject({ status: 'ok' });
     expect(relayList.waitForRelayList).toHaveBeenCalledWith(ME, expect.any(AbortSignal));
     expect(queryForWrite.mock.calls[0][1]).toEqual(['wss://own']);
   });

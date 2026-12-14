@@ -380,7 +380,7 @@ describe('an account switch while the signer works', () => {
   // switch.
   it.each([
     ['a publish', () => writers.publish({ kind: 36669, content: 'x', tags: [['d', '2026-11-24']] })],
-    ['a delete', () => writers.remove(C_ENTRY)],
+    ['a delete', () => writers.remove({ entry: C_ENTRY })],
   ])('%s signed as C is refused, not sent through B’s relays', async (_name, write) => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     relayEvents.set(DEFAULT_A, [relayList(C, C_RELAY, 100), relayList(B, B_RELAY, 100)]);

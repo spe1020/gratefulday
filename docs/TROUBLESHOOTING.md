@@ -168,7 +168,8 @@ relay out of the five defaults is fine.
 When a write is blocked, nothing is lost:
 
 - **Entries:** the editor stays open with your notes intact and shows
-  "Couldn't save right now". Save again once relays respond.
+  "Couldn't save right now". Save again once relays respond. Deleting an entry
+  runs the same check and shows "Couldn't delete right now".
 - **Settings** (privacy default, celebrated milestones, notification
   read-state): the change is kept on this device and is published with the
   next settings write that succeeds. A changed privacy default shows a
@@ -179,6 +180,12 @@ settings it could fetch, plus what is cached on the device.
 
 **If saves are blocked repeatedly:** check your connection, then review your
 relay list and remove or replace relays that no longer respond.
+
+**Clocks:** relays keep the version of a day with the newest date, so a save or
+delete is always dated after the version it replaces. If that version is dated
+more than 10 minutes ahead of this device's clock, relays may refuse anything
+newer, so the app stops and says a clock may be wrong (see
+`nextEntryCreatedAt` in `src/lib/entryVersion.ts`).
 
 ## Still Having Issues?
 

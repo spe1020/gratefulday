@@ -5,7 +5,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { NostrEvent } from '@nostrify/nostrify';
 
 const event = vi.fn(async () => {});
-vi.mock('@nostrify/react', () => ({ useNostr: () => ({ nostr: { event } }) }));
+// Every relay answers, with nothing newer.
+async function* req() {
+  yield ['EOSE', 'sub'] as const;
+}
+vi.mock('@nostrify/react', () => ({ useNostr: () => ({ nostr: { event, req } }) }));
 const ME = 'a'.repeat(64);
 const signEvent = vi.fn(async (t: object) => ({ ...t, id: 'del', pubkey: ME, sig: 'sig' }));
 vi.mock('@/hooks/useCurrentUser', () => ({ useCurrentUser: () => ({ user: { pubkey: ME, signer: { signEvent } } }) }));
@@ -15,7 +19,7 @@ import { useDeleteGratitudeEntry } from './useDeleteGratitudeEntry';
 import { RelayListContext, type RelayListContextType } from '@/contexts/RelayListContext';
 import { RelayAccountChangedError, RelayListUnresolvedError } from '@/lib/accountRelays';
 
-const ENTRY = { id: 'e1', pubkey: ME, kind: 36669, tags: [['d', '2026-11-24']] } as NostrEvent;
+const ENTRY = { id: 'e1', pubkey: ME, kind: 36669, created_at: 100, tags: [['d', '2026-11-24']] } as NostrEvent;
 
 describe('useDeleteGratitudeEntry — waits for the account relay list', () => {
   it('signs and sends no deletion while the list is unknown', async () => {
@@ -37,7 +41,7 @@ describe('useDeleteGratitudeEntry — waits for the account relay list', () => {
     );
     const { result } = renderHook(() => useDeleteGratitudeEntry(), { wrapper });
     await act(async () => {
-      await expect(result.current.mutateAsync(ENTRY)).rejects.toBeInstanceOf(RelayListUnresolvedError);
+      await expect(result.current.mutateAsync({ entry: ENTRY })).rejects.toBeInstanceOf(RelayListUnresolvedError);
     });
     expect(signEvent).not.toHaveBeenCalled();
     expect(event).not.toHaveBeenCalled();
@@ -57,7 +61,7 @@ describe('useDeleteGratitudeEntry — waits for the account relay list', () => {
       status: 'resolved',
       resolveRelayList: vi.fn(),
       isActive: (pubkey) => pubkey === active,
-      waitForRelayList: async () => ({ relays: [], updatedAt: 0 }),
+      waitForRelayList: async () => ({ relays: [{ url: 'wss://a', read: true, write: true }], updatedAt: 0 }),
     };
     const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
     const wrapper = ({ children }: { children: ReactNode }) => (
@@ -67,7 +71,7 @@ describe('useDeleteGratitudeEntry — waits for the account relay list', () => {
     );
     const { result } = renderHook(() => useDeleteGratitudeEntry(), { wrapper });
     await act(async () => {
-      await expect(result.current.mutateAsync(ENTRY)).rejects.toBeInstanceOf(RelayAccountChangedError);
+      await expect(result.current.mutateAsync({ entry: ENTRY })).rejects.toBeInstanceOf(RelayAccountChangedError);
     });
     expect(signEvent).toHaveBeenCalledTimes(1);
     expect(event).not.toHaveBeenCalled();

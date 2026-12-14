@@ -20,7 +20,7 @@ export class SignerTimeoutError extends Error {
  * can hang indefinitely; without a bound the save never settles and the user
  * gets no error at all.
  */
-async function signWithTimeout(
+export async function signWithTimeout(
   signer: NostrSigner,
   event: Parameters<NostrSigner["signEvent"]>[0]
 ): Promise<NostrEvent> {
