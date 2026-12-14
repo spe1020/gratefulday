@@ -32,7 +32,13 @@ import { useNostrPublish, SignerTimeoutError } from '@/hooks/useNostrPublish';
 import { useGratitudeEntry } from '@/hooks/useGratitudeEntries';
 import { useDeleteGratitudeEntry } from '@/hooks/useDeleteGratitudeEntry';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
-import { type EntryBase, toEntryBase } from '@/lib/entryVersion';
+import {
+  type EntryBase,
+  EntryChangedElsewhereError,
+  EntryDateTooFarAheadError,
+  nextEntryCreatedAt,
+  toEntryBase,
+} from '@/lib/entryVersion';
 import { useNip44Support, cacheNip44Support } from '@/hooks/useNip44Support';
 import { useAppSettings } from '@/hooks/useAppSettings';
 import { useDecryptedEntry } from '@/hooks/useDecryptedEntry';
@@ -48,6 +54,7 @@ import { dedupeEntriesByDTag } from '@/lib/streakUtils';
 import { joinNotes, normalizeNotes, splitNotes } from '@/lib/entryNotes';
 import { useToast } from '@/hooks/useToast';
 import { RelayAccountChangedError, RelayListUnresolvedError } from '@/lib/accountRelays';
+import { IncompleteRelayReadError } from '@/lib/relayQuery';
 import LoginDialog from './auth/LoginDialog';
 import { nip19 } from 'nostr-tools';
 
@@ -56,6 +63,8 @@ const ACCOUNT_CHANGED_NOT_SAVED =
   'Nothing was saved, because the signed-in account changed. Your notes are still here.';
 const RELAYS_DID_NOT_ANSWER =
   "Not enough of your relays answered to be sure this wouldn't replace newer writing. Check your connection and try again.";
+const DATE_TOO_FAR_AHEAD =
+  "The latest change to this day is dated more than 10 minutes ahead of this device's clock, so the clock on one of your devices may be wrong. Check the date and time on your devices. If they're all correct, try again later.";
 
 interface DayDetailDialogProps {
   day: DayInfo | null;
@@ -588,34 +597,58 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   };
 
   /**
-   * Base-version check: re-read this day from relays and make sure nobody
-   * saved or deleted it since this editor loaded it. Returns false (with a
-   * toast, editor untouched) when it changed elsewhere or when too few relays
-   * answered to know. Never publishes.
+   * Mark the cached day stale (without refetching into the open editor) so
+   * reopening it loads the latest version.
    */
-  const confirmBaseUnchanged = async (): Promise<boolean> => {
-    if (!user || !day) return false;
+  const markCachedDayStale = (pubkey: string) => {
+    queryClient.invalidateQueries({
+      queryKey: ['gratitude-entry', pubkey, day.dateString],
+      refetchType: 'none',
+    });
+    queryClient.invalidateQueries({
+      queryKey: ['gratitude-entries', pubkey],
+      refetchType: 'none',
+    });
+  };
+
+  /**
+   * Date the save after the newest version of the day. Returns null (with a
+   * toast, editor untouched) when that version is dated too far ahead. Call it
+   * after encryption, right before publishing.
+   */
+  const dateForSave = (newestAt: number | undefined): number | null => {
+    try {
+      return nextEntryCreatedAt(newestAt);
+    } catch {
+      toast({
+        title: "Couldn't save right now",
+        description: `Nothing was saved. Your notes are still here. ${DATE_TOO_FAR_AHEAD}`,
+      });
+      return null;
+    }
+  };
+
+  /**
+   * Base-version check: re-read this day from relays and make sure nobody
+   * saved or deleted it since this editor loaded it. Returns the day's newest
+   * known date, which the save must be dated after, or null (with a toast,
+   * editor untouched) when it changed elsewhere or when too few relays answered
+   * to know. Never publishes.
+   */
+  const confirmBaseUnchanged = async (): Promise<{ newestAt: number | undefined } | null> => {
+    if (!user || !day) return null;
     const kept = 'Nothing was saved. Your notes are still here.';
     setIsCheckingBase(true);
     try {
-      const result = await checkEntryBase(user.pubkey, day.dateString, baseRef.current);
-      if (result === 'ok') return true;
-      // Mark the cached day stale (without refetching into the open editor) so
-      // reopening it loads the latest version.
-      queryClient.invalidateQueries({
-        queryKey: ['gratitude-entry', user.pubkey, day.dateString],
-        refetchType: 'none',
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['gratitude-entries', user.pubkey],
-        refetchType: 'none',
-      });
+      const { status, newestAt } = await checkEntryBase(user.pubkey, day.dateString, baseRef.current);
+      if (status === 'ok') return { newestAt };
+      markCachedDayStale(user.pubkey);
       toast({
         title: 'This day changed on another device',
         description: `${kept} To see the latest version, copy anything you want to keep, then close and reopen this day.`,
         variant: 'destructive',
       });
-      return false;
+      return null;
     } catch (error) {
       toast({
         title: "Couldn't save right now",
@@ -624,7 +657,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
             ? ACCOUNT_CHANGED_NOT_SAVED
             : `${kept} ${RELAYS_DID_NOT_ANSWER}`,
       });
-      return false;
+      return null;
     } finally {
       setIsCheckingBase(false);
     }
@@ -653,7 +686,8 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     // entering Edit mode, or normalizing whitespace, isn't new reflection text.
     const hasNewWriting = normalizeNotes(joinedNotes) !== savedContentRef.current;
 
-    if (!(await confirmBaseUnchanged())) return;
+    const base = await confirmBaseUnchanged();
+    if (!base) return;
 
     let entryEvent;
     try {
@@ -668,13 +702,16 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       return;
     }
 
+    const createdAt = dateForSave(base.newestAt);
+    if (createdAt === null) return;
+
     updateAppSettings({ privacyDefault: isPrivate });
 
     // The plaintext we just committed (used to reflect published cards even for
     // a Private save, where the event content is ciphertext).
     const savedContent = joinedNotes;
 
-    createEvent(entryEvent, {
+    createEvent({ ...entryEvent, created_at: createdAt }, {
       onSuccess: (data) => {
         toast({
           title: isPrivate ? 'Private reflection saved 🔒' : 'Reflection saved! ✨',
@@ -719,7 +756,8 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const trimmedText = joinedNotes;
     const hasNewWriting = normalizeNotes(trimmedText) !== savedContentRef.current;
 
-    if (!(await confirmBaseUnchanged())) return;
+    const base = await confirmBaseUnchanged();
+    if (!base) return;
 
     // First, save as kind 36669 (encrypted when Private is selected — the
     // kind 1 note below still shares the plaintext by explicit user action).
@@ -736,10 +774,13 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       return;
     }
 
+    const createdAt = dateForSave(base.newestAt);
+    if (createdAt === null) return;
+
     updateAppSettings({ privacyDefault: isPrivate });
 
     createEvent(
-      entryEvent,
+      { ...entryEvent, created_at: createdAt },
       {
         onSuccess: (data) => {
           // The journal entry is committed — reflect published cards now (the
@@ -840,10 +881,49 @@ https://gratefulday.space`;
     handleShareToNostr();
   };
 
-  const handleDeleteEntry = () => {
-    if (!existingEntry) return;
+  /** Title and text for a delete that didn't happen; says nothing was deleted. */
+  const describeDeleteError = (
+    error: unknown
+  ): { title: string; description: string; variant?: 'destructive' } => {
+    const kept = 'Nothing was deleted.';
+    const title = "Couldn't delete right now";
+    if (error instanceof EntryChangedElsewhereError) {
+      return {
+        title: 'This day changed on another device',
+        description: `${kept} To see the latest version, copy anything you want to keep, then close and reopen this day.`,
+        variant: 'destructive',
+      };
+    }
+    if (error instanceof EntryDateTooFarAheadError) {
+      return { title, description: `${kept} ${DATE_TOO_FAR_AHEAD}` };
+    }
+    if (error instanceof RelayAccountChangedError) {
+      return { title, description: 'Nothing was deleted, because the signed-in account changed.' };
+    }
+    if (error instanceof IncompleteRelayReadError || error instanceof RelayListUnresolvedError) {
+      return {
+        title,
+        description: `${kept} Not enough of your relays answered to be sure this wouldn't delete newer writing. Check your connection and try again.`,
+      };
+    }
+    return {
+      title: 'Failed to request deletion',
+      description: (error instanceof Error && error.message) || 'Please try again.',
+      variant: 'destructive',
+    };
+  };
 
-    deleteEntry(existingEntry, {
+  const handleDeleteEntry = () => {
+    if (!existingEntry || !user) return;
+
+    // Delete the version on screen. After a save in this window that is the
+    // event just saved, which `existingEntry` doesn't follow. Until this day
+    // has been seeded (a private entry still decrypting), `baseRef` is empty or
+    // left over from the last day opened, so use the loaded entry.
+    const seeded = seededKeyRef.current?.startsWith(`${day.dateString}:`);
+    const base = (seeded && baseRef.current) || toEntryBase(existingEntry);
+
+    deleteEntry({ entry: existingEntry, base }, {
       onSuccess: () => {
         toast({
           title: 'Deletion requested',
@@ -853,11 +933,8 @@ https://gratefulday.space`;
         onOpenChange(false);
       },
       onError: (error) => {
-        toast({
-          title: 'Failed to request deletion',
-          description: error.message || 'Please try again.',
-          variant: 'destructive',
-        });
+        if (error instanceof EntryChangedElsewhereError) markCachedDayStale(user.pubkey);
+        toast(describeDeleteError(error));
       },
     });
   };
@@ -869,7 +946,7 @@ https://gratefulday.space`;
       <AlertDialogTrigger asChild>
         <Button
           variant="ghost"
-          disabled={isDeleting}
+          disabled={isDeleting || isCheckingBase || isEncrypting || isPending}
           className="text-destructive hover:text-destructive hover:bg-destructive/10"
         >
           {isDeleting ? (
@@ -1180,7 +1257,7 @@ https://gratefulday.space`;
                 </Button>
                 <Button
                   onClick={handleSave}
-                  disabled={isCheckingBase || isEncrypting || isPending || isPublishingNote || blockSaveShare || !hasContent}
+                  disabled={isDeleting || isCheckingBase || isEncrypting || isPending || isPublishingNote || blockSaveShare || !hasContent}
                   className="min-w-[100px] order-1 sm:order-2"
                 >
                   {isCheckingBase || isEncrypting || isPending ? (
@@ -1197,7 +1274,7 @@ https://gratefulday.space`;
                 </Button>
                 <Button
                   onClick={handleShareClick}
-                  disabled={isCheckingBase || isEncrypting || isPending || isPublishingNote || blockSaveShare || !hasContent}
+                  disabled={isDeleting || isCheckingBase || isEncrypting || isPending || isPublishingNote || blockSaveShare || !hasContent}
                   variant="default"
                   className="bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-600 order-3"
                 >

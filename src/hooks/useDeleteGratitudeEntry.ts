@@ -2,12 +2,33 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNostr } from '@nostrify/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { useAssertStillActive, useRelayListGate } from '@/hooks/useRelayListGate';
+import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
+import { useAssertStillActive } from '@/hooks/useRelayListGate';
 import { addEntryTombstone, entryAddress } from '@/lib/entryTombstones';
+import {
+  type EntryBase,
+  EntryChangedElsewhereError,
+  nextEntryCreatedAt,
+  toEntryBase,
+} from '@/lib/entryVersion';
 import { unlinkWisdomReflections } from '@/lib/wisdomStore';
+
+export interface DeleteEntryInput {
+  entry: NostrEvent;
+  /**
+   * The version on screen, when it isn't `entry`: after a save in the same
+   * window it is the event just saved. Defaults to `entry`.
+   */
+  base?: EntryBase | null;
+}
 
 /**
  * Request deletion of a gratitude entry via NIP-09 (kind 5).
+ *
+ * Like a save, it first re-reads the day. It sends nothing, and throws, when
+ * the day changed elsewhere (`EntryChangedElsewhereError`), too few relays
+ * answered (`IncompleteRelayReadError`), or the day's newest event is dated
+ * too far ahead (`EntryDateTooFarAheadError`).
  *
  * Deletion on Nostr is a request — most relays honor it, but it is
  * best-effort. On success the entry is evicted from both query caches and a
@@ -16,12 +37,12 @@ import { unlinkWisdomReflections } from '@/lib/wisdomStore';
 export function useDeleteGratitudeEntry() {
   const { nostr } = useNostr();
   const { user } = useCurrentUser();
-  const waitForRelayList = useRelayListGate();
+  const checkEntryBase = useEntryBaseCheck();
   const assertStillActive = useAssertStillActive();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (entry: NostrEvent) => {
+    mutationFn: async ({ entry, base }: DeleteEntryInput) => {
       if (!user) {
         throw new Error('User is not logged in');
       }
@@ -34,8 +55,14 @@ export function useDeleteGratitudeEntry() {
         throw new Error('Entry has no date tag');
       }
 
-      // As for every publish: only once this account's relay list is known.
-      await waitForRelayList(user.pubkey);
+      // Also waits, as every publish must, until this account's relay list is
+      // known.
+      const { status, newestAt } = await checkEntryBase(
+        user.pubkey,
+        dateString,
+        base ?? toEntryBase(entry)
+      );
+      if (status === 'conflict') throw new EntryChangedElsewhereError();
 
       const deletion = await user.signer.signEvent({
         kind: 5,
@@ -45,7 +72,7 @@ export function useDeleteGratitudeEntry() {
           ['e', entry.id],
           ['k', '36669'],
         ],
-        created_at: Math.floor(Date.now() / 1000),
+        created_at: nextEntryCreatedAt(newestAt),
       });
 
       // As for every publish: not if another account became active meanwhile.

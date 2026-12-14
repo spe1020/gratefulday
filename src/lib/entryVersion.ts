@@ -1,11 +1,13 @@
 /**
  * Base-version check for saving a day's entry.
  *
- * A save republishes the whole day as a new 36669 with `created_at = now`, and
- * relays keep only the newest event per day. So if another device or browser
- * saved (or deleted) this day after the editor loaded it, saving here would
- * silently replace that work. Before publishing, the editor re-reads the day
- * and compares it with the version it started from (its "base").
+ * A save republishes the whole day as a new 36669, and relays keep only the
+ * newest event per day. So if another device or browser saved (or deleted)
+ * this day after the editor loaded it, saving here would silently replace that
+ * work, and a delete would remove it. Before either, the editor re-reads the
+ * day and compares it with the version it started from (its "base").
+ *
+ * The same read decides the new event's date: see `nextEntryCreatedAt`.
  *
  * This narrows the window; it cannot close it. Two saves that both pass the
  * check before either reaches the relays still race, and the newer
@@ -18,6 +20,48 @@ import type { NostrEvent } from '@nostrify/nostrify';
 export interface EntryBase {
   id: string;
   created_at: number;
+}
+
+/** A delete was refused: the day no longer has the version being deleted. */
+export class EntryChangedElsewhereError extends Error {
+  constructor() {
+    super('This day changed on another device');
+    this.name = 'EntryChangedElsewhereError';
+  }
+}
+
+/** The day's newest event is dated too far past this device's clock. */
+export class EntryDateTooFarAheadError extends Error {
+  constructor() {
+    super("The latest change to this day is dated too far ahead of this device's clock");
+    this.name = 'EntryDateTooFarAheadError';
+  }
+}
+
+/**
+ * How far ahead of this device's clock the day's newest event may be dated.
+ * strfry relays reject events more than 900 s ahead by default; the rest is
+ * room for this device's own clock being fast (Audit, 2026-12-14).
+ */
+export const MAX_ENTRY_DATE_AHEAD_SECONDS = 600;
+
+/**
+ * `created_at` for a save or delete: now, but always at least a second after
+ * the newest event the check found for the day. Relays keep the newest date,
+ * so when another device's clock runs fast, an event dated "now" would be
+ * accepted and then have no effect.
+ *
+ * Throws `EntryDateTooFarAheadError` past the limit: relays would reject a
+ * date that far ahead, so the caller must not sign or send anything. Call it
+ * right before signing, so "now" is current.
+ */
+export function nextEntryCreatedAt(
+  newestAt: number | undefined,
+  nowSeconds = Math.floor(Date.now() / 1000)
+): number {
+  if (newestAt === undefined) return nowSeconds;
+  if (newestAt - nowSeconds > MAX_ENTRY_DATE_AHEAD_SECONDS) throw new EntryDateTooFarAheadError();
+  return Math.max(nowSeconds, newestAt + 1);
 }
 
 export function toEntryBase(event: NostrEvent | null | undefined): EntryBase | null {
