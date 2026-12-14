@@ -3,6 +3,7 @@ import { useNostr } from '@nostrify/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
+import { signWithTimeout } from '@/hooks/useNostrPublish';
 import { useAssertStillActive } from '@/hooks/useRelayListGate';
 import { addEntryTombstone, entryAddress } from '@/lib/entryTombstones';
 import {
@@ -28,7 +29,8 @@ export interface DeleteEntryInput {
  * Like a save, it first re-reads the day. It sends nothing, and throws, when
  * the day changed elsewhere (`EntryChangedElsewhereError`), too few relays
  * answered (`IncompleteRelayReadError`), or the day's newest event is dated
- * too far ahead (`EntryDateTooFarAheadError`).
+ * too far ahead (`EntryDateTooFarAheadError`), or the signer doesn't answer
+ * (`SignerTimeoutError`).
  *
  * Deletion on Nostr is a request — most relays honor it, but it is
  * best-effort. On success the entry is evicted from both query caches and a
@@ -64,7 +66,7 @@ export function useDeleteGratitudeEntry() {
       );
       if (status === 'conflict') throw new EntryChangedElsewhereError();
 
-      const deletion = await user.signer.signEvent({
+      const deletion = await signWithTimeout(user.signer, {
         kind: 5,
         content: 'Deleted gratitude entry',
         tags: [

@@ -255,6 +255,10 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   const { mutate: publishNote, isPending: isPublishingNote } = useNostrPublish();
   const { mutate: deleteEntry, isPending: isDeleting } = useDeleteGratitudeEntry();
   const checkEntryBase = useEntryBaseCheck();
+  // The day whose window is open right now. A delete can finish after the
+  // person has moved to another day, and must not close that one.
+  const openDayRef = useRef<string | undefined>(undefined);
+  openDayRef.current = open ? day?.dateString : undefined;
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -897,6 +901,9 @@ https://gratefulday.space`;
     if (error instanceof EntryDateTooFarAheadError) {
       return { title, description: `${kept} ${DATE_TOO_FAR_AHEAD}` };
     }
+    if (error instanceof SignerTimeoutError) {
+      return { title, description: `Your signer did not respond. ${kept} Check your signer app and try again.` };
+    }
     if (error instanceof RelayAccountChangedError) {
       return { title, description: 'Nothing was deleted, because the signed-in account changed.' };
     }
@@ -930,7 +937,7 @@ https://gratefulday.space`;
           description:
             'Your relays were asked to remove this entry. Removal is best-effort and copies may persist.',
         });
-        onOpenChange(false);
+        if (openDayRef.current === day.dateString) onOpenChange(false);
       },
       onError: (error) => {
         if (error instanceof EntryChangedElsewhereError) markCachedDayStale(user.pubkey);

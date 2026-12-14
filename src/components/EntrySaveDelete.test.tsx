@@ -285,6 +285,84 @@ describe('the 600 second limit', () => {
   });
 });
 
+const OTHER: DayInfo = { ...DAY, dayOfYear: 163, dateString: '2026-06-12', date: new Date('2026-06-12T00:00:00Z') };
+
+describe('a slow signer', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  /** Hold the next signature until the returned function is called. */
+  function holdSignature() {
+    let release!: () => void;
+    const held = new Promise<void>((r) => (release = r));
+    signEvent.mockImplementationOnce(async (t: object) => {
+      await held;
+      return { ...t, id: `signed-${++nextId}`, pubkey: ME, sig: 'sig' };
+    });
+    return () => act(async () => release());
+  }
+
+  it('a delete it answers too late stops after 20 seconds, sends nothing and frees Save', async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await edit('unsaved words');
+    const answer = holdSignature();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    fireEvent.click(screen.getByRole('button', { name: /delete entry/i }));
+    fireEvent.click(screen.getByRole('button', { name: /request deletion/i }));
+    await act(() => vi.advanceTimersByTimeAsync(5_000));
+    expect(signEvent).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: /save entry/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /share to nostr/i })).toBeDisabled();
+    await act(() => vi.advanceTimersByTimeAsync(20_000));
+    expect(toast).toHaveBeenCalledWith({
+      title: "Couldn't delete right now",
+      description: 'Your signer did not respond. Nothing was deleted. Check your signer app and try again.',
+    });
+    expect(screen.getByRole('button', { name: /save entry/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /share to nostr/i })).toBeEnabled();
+    expect(screen.getByTestId('editor')).toHaveValue('unsaved words');
+
+    await answer();
+    await act(() => vi.advanceTimersByTimeAsync(5_000));
+    expect(sent).toEqual([]);
+    expect(current()?.id).toBe('base');
+    expect(toast).toHaveBeenCalledTimes(1);
+  });
+
+  it('a delete that finishes late leaves another day open, with its draft', async () => {
+    stored = [entry('base', NOW - 1000)];
+    client.setQueryData(['gratitude-entry', ME, OTHER.dateString], null);
+    open();
+    const release = holdSignature();
+    await pressDelete();
+    await waitFor(() => expect(signEvent).toHaveBeenCalled());
+    act(() => setOpen(false));
+    act(() => {
+      setDay(OTHER);
+      setOpen(true);
+    });
+    await write('a draft for another day');
+    await release();
+    await toasted(/deletion requested/i);
+    expect(screen.getByTestId('editor')).toHaveValue('a draft for another day');
+  });
+
+  it('Delete is disabled while a save is running', async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await edit('morning walk, and coffee');
+    const release = holdSignature();
+    await press(/save entry/i);
+    await waitFor(() => expect(signEvent).toHaveBeenCalled());
+    expect(screen.getByRole('button', { name: /delete entry/i })).toBeDisabled();
+    await release();
+    await toasted(/reflection saved/i);
+    expect(screen.getByRole('button', { name: /delete entry/i })).toBeEnabled();
+  });
+});
+
 describe('the check before a delete', () => {
   it('a newer version from the iPhone stops the delete', async () => {
     stored = [entry('base', NOW - 1000)];
@@ -296,6 +374,14 @@ describe('the check before a delete', () => {
     expect(description).toMatch(/^Nothing was deleted\./);
     expectNothingSent();
     expect(current()?.content).toBe('written on the iPhone');
+    // As the message says: closing and reopening the day shows the latest.
+    act(() => setOpen(false));
+    act(() => setDay(OTHER));
+    act(() => {
+      setDay(DAY);
+      setOpen(true);
+    });
+    expect(await screen.findByText('written on the iPhone')).toBeVisible();
   });
 
   it('too few relays answering stops the delete', async () => {
