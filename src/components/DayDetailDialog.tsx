@@ -50,6 +50,7 @@ import {
   isEncryptedEntry,
 } from '@/lib/privacyUtils';
 import type { NostrEvent, NostrSigner } from '@nostrify/nostrify';
+import { readPendingPrivacy } from '@/lib/appSettings';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
 import { getEntryTombstones, isEntryTombstoned } from '@/lib/entryTombstones';
 import { joinNotes, normalizeNotes, splitNotes } from '@/lib/entryNotes';
@@ -251,7 +252,10 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // seeding N cards on open never steals focus.
   const pendingFocusIdRef = useRef<number | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
-  const [isPrivate, setIsPrivate] = useState(false);
+  // Whole-day visibility. `chosen` is true only after the person taps the
+  // control; a starting value is never treated (or stored) as their choice.
+  const [visibility, setVisibility] = useState({ isPrivate: true, chosen: false });
+  const { isPrivate } = visibility;
   const [isEncrypting, setIsEncrypting] = useState(false);
   const [isCheckingBase, setIsCheckingBase] = useState(false);
   const [showNip44Hint, setShowNip44Hint] = useState(false);
@@ -271,11 +275,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   }, [open, ownerPubkey, day]);
   const { supported: nip44Supported } = useNip44Support();
   const { settings: appSettings, updateSettings: updateAppSettings } = useAppSettings();
-  // Snapshot of the synced privacy default, read non-reactively when the dialog
-  // opens (mirrors the previous stored-value read) so a relay reconcile arriving
-  // mid-edit can't flip the user's in-progress toggle.
-  const privacyDefaultRef = useRef(appSettings.privacyDefault);
-  privacyDefaultRef.current = appSettings.privacyDefault;
+  const { privacyDefault } = appSettings;
   const { mutate: createEvent, isPending } = useNostrPublish();
   const { mutate: publishNote, isPending: isPublishingNote } = useNostrPublish();
   const { mutate: deleteEntry, isPending: isDeleting } = useDeleteGratitudeEntry();
@@ -412,36 +412,60 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     }
   });
 
-  // Toggle is shown when the signer supports NIP-44 — or optimistically for
-  // bunkers ('unknown'), where support is only discoverable by attempting.
-  const canEncrypt = nip44Supported === true || nip44Supported === 'unknown';
-
-  // Seed the privacy toggle: an existing entry dictates its own state;
-  // otherwise the last-used choice, defaulting Private only when support is
-  // confirmed (bunker-'unknown' defaults Public until proven). When the
-  // signer can't encrypt at all, force Public even for an entry that is
-  // currently encrypted — the toggle is hidden in that state, and seeding
-  // Private would trap the user in fail-closed saves with no way out.
+  // The starting visibility is decided once per open day and account, as soon
+  // as it's known whether the day has an entry: an entry keeps its own
+  // visibility, a new one starts on the person's stored choice, and on Private
+  // when no choice is known (none made, or settings not fetched or unlocked
+  // yet). Until then the control is hidden and saving is blocked.
+  //
+  // After that, only a tap may turn Private into Public: not settings that load
+  // late, not a save that proves the signer can encrypt, not a signer that
+  // turns out unable to. The other direction is allowed, because it can't
+  // expose anything: a private version of the day, or a stored Private choice,
+  // may still arrive after opening.
+  const visibilityRef = useRef<{ session: string; entryIds: Set<string> } | null>(null);
+  const visibilitySession = open && ownerPubkey && day ? `${ownerPubkey}:${day.dateString}` : null;
+  const entrySettled = !entryQueryPending && !entryQueryFailed && !entryQuery.isFetching;
   useEffect(() => {
-    if (!open) return;
-
-    if (!user || !canEncrypt) {
-      setIsPrivate(false);
-    } else if (existingEntry) {
-      setIsPrivate(isEncryptedEntry(existingEntry));
-    } else {
-      setIsPrivate(privacyDefaultRef.current ?? (nip44Supported === true));
+    if (!visibilitySession) {
+      visibilityRef.current = null;
+      return;
     }
-  }, [open, day, existingEntry, user, canEncrypt, nip44Supported]);
 
-  // One-time hint when the signer can't encrypt at all.
+    if (visibilityRef.current?.session !== visibilitySession) {
+      if (!entrySettled) return;
+      visibilityRef.current = {
+        session: visibilitySession,
+        entryIds: new Set(existingEntry ? [existingEntry.id] : []),
+      };
+      setVisibility({
+        isPrivate: existingEntry ? isEncryptedEntry(existingEntry) : privacyDefault ?? true,
+        chosen: false,
+      });
+      return;
+    }
+
+    const { entryIds } = visibilityRef.current;
+    if (existingEntry && !entryIds.has(existingEntry.id)) {
+      // A version this window hasn't seen. A tap was about the earlier one.
+      entryIds.add(existingEntry.id);
+      if (isEncryptedEntry(existingEntry)) setVisibility({ isPrivate: true, chosen: false });
+      return;
+    }
+    if (entryIds.size === 0 && privacyDefault === true) {
+      setVisibility((prev) => (prev.chosen ? prev : { isPrivate: true, chosen: false }));
+    }
+  }, [visibilitySession, entrySettled, existingEntry, privacyDefault]);
+
+  // One-time hint when the signer can't encrypt at all. It says entries are
+  // saved publicly, so it waits until this one is set to Public.
   useEffect(() => {
-    if (open && user && nip44Supported === false && !day?.isPast) {
+    if (open && user && nip44Supported === false && !isPrivate && !day?.isPast) {
       setShowNip44Hint(takeNip44HintSlot(user.pubkey));
     } else {
       setShowNip44Hint(false);
     }
-  }, [open, user, nip44Supported, day]);
+  }, [open, user, nip44Supported, isPrivate, day]);
 
   if (!day) return null;
 
@@ -518,6 +542,10 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     );
     setNotes(published.length > 0 ? published : [makeNote('', 'draft')]);
     seededKeyRef.current = `${day.dateString}:${newEventId}`;
+    // Our own save isn't news when it comes back from relays.
+    if (visibilityRef.current && visibilityRef.current.session === visibilitySession) {
+      visibilityRef.current.entryIds.add(newEventId);
+    }
   };
 
   // Optimistically insert the just-saved event into the entries-LIST cache so
@@ -707,6 +735,19 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     }
   };
 
+  /**
+   * Store the visibility the person tapped as their default for new entries. A
+   * starting value they never touched isn't stored: it could replace a choice
+   * we haven't been able to read. An earlier Private still waiting to reach
+   * relays is sent again with this save. A waiting Public isn't: older versions
+   * could leave one behind without a tap, and it would replace a stored Private.
+   */
+  const rememberVisibilityChoice = () => {
+    if (!user) return;
+    if (visibility.chosen) updateAppSettings({ privacyDefault: isPrivate });
+    else if (readPendingPrivacy(user.pubkey)) updateAppSettings({ privacyDefault: true });
+  };
+
   const handleSave = async () => {
     if (!user) {
       setShowLoginDialog(true);
@@ -749,7 +790,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const createdAt = dateForSave(base.newestAt);
     if (createdAt === null) return;
 
-    updateAppSettings({ privacyDefault: isPrivate });
+    rememberVisibilityChoice();
 
     // The plaintext we just committed (used to reflect published cards even for
     // a Private save, where the event content is ciphertext).
@@ -821,7 +862,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const createdAt = dateForSave(base.newestAt);
     if (createdAt === null) return;
 
-    updateAppSettings({ privacyDefault: isPrivate });
+    rememberVisibilityChoice();
 
     createEvent(
       { ...entryEvent, created_at: createdAt },
@@ -1232,7 +1273,10 @@ https://gratefulday.space`;
                 with the save action, never beside an individual note. */}
             {!isPastDay && !blockSaveShare && (
               <div className="space-y-2">
-                {user && canEncrypt && (
+                {/* Shown even when the signer can't encrypt: a Private save
+                    then stops and says to switch to Public, so the person
+                    needs the control to do it. */}
+                {user && (
                   <div className="rounded-lg border border-border/60 bg-muted/30 p-3 flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
                       <p className="text-sm font-medium text-foreground">
@@ -1247,7 +1291,7 @@ https://gratefulday.space`;
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => setIsPrivate((p) => !p)}
+                      onClick={() => setVisibility({ isPrivate: !isPrivate, chosen: true })}
                       aria-pressed={isPrivate}
                       aria-label={isPrivate ? 'Visibility: Private' : 'Visibility: Public'}
                       className="gap-1.5 h-8 shrink-0"
