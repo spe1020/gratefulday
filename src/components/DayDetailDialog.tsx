@@ -458,7 +458,11 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       const restored = draft.notes.map((note) => ({ ...makeNote(note.text, note.status), sent: note.sent }));
       setNotes(restored.map(({ id, text, status }) => ({ id, text, status })));
       setVisibility({ isPrivate: draft.isPrivate, chosen: draft.chosen });
-      visibilityRef.current = { session: `${ownerPubkey}:${dateString}`, entryIds: new Set() };
+      // The version this was written from isn't news: it must not undo a tap.
+      visibilityRef.current = {
+        session: `${ownerPubkey}:${dateString}`,
+        entryIds: new Set(draft.base ? [draft.base.id] : []),
+      };
       baseRef.current = draft.base;
       savedContentRef.current = draft.baseContent;
       baseIsPrivateRef.current = draft.baseIsPrivate;

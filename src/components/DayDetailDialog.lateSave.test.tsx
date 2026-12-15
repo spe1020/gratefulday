@@ -587,6 +587,57 @@ describe('once nothing in the window is unsaved any more, reopening shows the da
   });
 });
 
+describe('a Private day switched to Public, reopened while that save is running', () => {
+  const PRIVATE_DAY = { ...entry('base', NOW - 1000, 'CT:old'), tags: [...entry('x', 0).tags, ['encrypted', 'nip44']] };
+  /** Private already, or saved as Private in this same window first. */
+  const openPrivate = async (how: string) => {
+    if (how === 'loaded') {
+      stored = [PRIVATE_DAY];
+      open();
+      await screen.findByText('old');
+      return;
+    }
+    open();
+    await write('old');
+    await press(/save entry/i);
+    await screen.findByText('old');
+    await waitFor(() => expect(saved()).toHaveLength(1));
+  };
+
+  it.each([
+    ['loaded', 'succeed'],
+    ['loaded', 'fail'],
+    ['saved in this window', 'succeed'],
+    ['saved in this window', 'fail'],
+  ] as const)('says Public throughout: %s, then %s', async (how, end) => {
+    await openPrivate(how);
+    await choose('Public');
+    const signer = await startSave();
+    close();
+    reopen();
+    await act(async () => {});
+    expectVisibility('Public');
+    await signer[end]();
+    expectVisibility('Public');
+    if (end === 'succeed') expect(current()!.content).toBe('old');
+    close();
+    reopen();
+    await act(async () => {});
+    expectVisibility('Public');
+  });
+
+  it('but a private version from another device still turns it Private', async () => {
+    await openPrivate('loaded');
+    await choose('Public');
+    const signer = await startSave();
+    close();
+    await signer.fail();
+    await savedElsewhere({ ...PRIVATE_DAY, id: 'phone', created_at: NOW - 10, content: 'CT:from the phone' });
+    reopen();
+    await waitFor(() => expectVisibility('Private'));
+  });
+});
+
 describe('a save that succeeds after its window closed', () => {
   it('counts for its day, from any page', async () => {
     const view = open();
