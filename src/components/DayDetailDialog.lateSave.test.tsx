@@ -586,3 +586,111 @@ it('the waiting text never reaches browser storage', async () => {
   expect(JSON.stringify(setItem.mock.calls)).not.toMatch(/my secret|another/);
   expect(JSON.stringify({ ...localStorage, ...sessionStorage })).not.toMatch(/my secret|another/);
 });
+
+describe('a save started before midnight, with the page left and reopened after it', () => {
+  const PAST: DayInfo = { ...DAY, isToday: false, isPast: true };
+  const openAfterMidnight = () => {
+    open();
+    act(() => setDay(PAST));
+  };
+  const expectReadOnly = () => {
+    expect(editors()).toEqual([]);
+    expect(screen.queryByRole('button', { name: /save entry/i })).not.toBeInTheDocument();
+  };
+  /** Save, then leave for another page (Library). */
+  const saveAndLeave = async () => {
+    const view = open();
+    await write('my secret');
+    const signer = await startSave();
+    close();
+    view.unmount();
+    return signer;
+  };
+
+  it('a failed save can be finished, then the day is read-only', async () => {
+    const signer = await saveAndLeave();
+    await signer.fail();
+    openAfterMidnight();
+    expect(editors()).toEqual(['my secret']);
+    expectVisibility('Private');
+    await press(/save entry/i);
+    await waitFor(() => expect(saved()).toEqual(['CT:my secret']));
+    expect(await screen.findByText('my secret')).toBeVisible();
+    expectReadOnly();
+    close();
+    reopen();
+    expect(await screen.findByText('my secret')).toBeVisible();
+    expectReadOnly();
+  });
+
+  it('a running save shows its text, then the day is read-only', async () => {
+    const signer = await saveAndLeave();
+    openAfterMidnight();
+    expect(editors()).toEqual(['my secret']);
+    expectVisibility('Private');
+    expect(screen.getByRole('status')).toHaveTextContent(STILL_SAVING);
+    await signer.succeed();
+    expect(await screen.findByText('my secret')).toBeVisible();
+    expectReadOnly();
+  });
+
+  it('a running save that fails leaves the text there to save again', async () => {
+    const signer = await saveAndLeave();
+    openAfterMidnight();
+    await signer.fail();
+    expect(editors()).toEqual(['my secret']);
+    expectVisibility('Private');
+    expect(screen.getByRole('button', { name: /save entry/i })).toBeEnabled();
+  });
+
+  it('what was typed after the save started can still be saved', async () => {
+    const signer = await saveAndLeave();
+    openAfterMidnight();
+    await addNote('two');
+    await signer.succeed();
+    expect(editors()).toEqual(['two']);
+    await press(/save entry/i);
+    await waitFor(() => expect(saved().at(-1)).toBe('CT:my secret\n\ntwo'));
+    await waitFor(expectReadOnly);
+  });
+
+  it('a change on another device is still refused', async () => {
+    const signer = await saveAndLeave();
+    await signer.fail();
+    stored.push(entry('phone', NOW + 5, 'from the phone'));
+    openAfterMidnight();
+    await press(/save entry/i);
+    await toasted(/changed on another device/i);
+    expect(sent).toEqual([]);
+    expect(editors()).toEqual(['my secret']);
+  });
+
+  it('clearing the text makes the day read-only', async () => {
+    const signer = await saveAndLeave();
+    await signer.fail();
+    openAfterMidnight();
+    fireEvent.change(screen.getByTestId('editor'), { target: { value: '' } });
+    close();
+    reopen();
+    expectReadOnly();
+  });
+
+  it('so does an account change', async () => {
+    const signer = await saveAndLeave();
+    await signer.fail();
+    act(() => forgetOtherAccounts('b'.repeat(64)));
+    openAfterMidnight();
+    expectReadOnly();
+  });
+
+  it('a past day with nothing waiting is read-only, also after a draft that was never saved', async () => {
+    const view = open();
+    await write('never saved');
+    close();
+    view.unmount();
+    openAfterMidnight();
+    await act(async () => {});
+    expectReadOnly();
+    expect(screen.getByText(/no reflection was recorded/i)).toBeVisible();
+  });
+});

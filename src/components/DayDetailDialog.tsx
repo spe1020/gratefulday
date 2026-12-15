@@ -334,6 +334,10 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // From pressing Save until it has succeeded or failed, whichever window (or
   // page) it was started from.
   const isSaving = useSyncExternalStore(subscribeDaySaves, () => !!ownerPubkey && isSavingDay(ownerPubkey));
+  const hasUnsaved = useSyncExternalStore(
+    subscribeDaySaves,
+    () => !!ownerPubkey && !!day && !!getUnsavedDay(ownerPubkey, day.dateString)
+  );
   const { mutate: publishNote, isPending: isPublishingNote } = useNostrPublish();
   const { mutate: deleteEntry, isPending: isDeleting } = useDeleteGratitudeEntry();
   const checkEntryBase = useEntryBaseCheck();
@@ -412,6 +416,8 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   const showSaved = (savedEvent: NostrEvent, savedContent: string) => {
     if (!day) return;
     const saved: SavedDay = { dateString: day.dateString, event: savedEvent, content: savedContent };
+    // A past day turns read-only now, and then shows the loaded copy.
+    if (day.isPast) cacheSavedDay(queryClient, saved);
     savedInWindowRef.current = { ...saved, readsBefore: countReads(queryClient, saved) };
     // What we just published is now the version the next save builds on.
     baseRef.current = toEntryBase(savedEvent);
@@ -437,14 +443,13 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // visibility chosen for it. Declared before the two effects that set up the
   // window from the loaded day, which then leave it alone: a newer version of
   // the day never replaces this text, and the check before a save finds it.
-  const canRestore = !day?.isPast;
   useEffect(() => {
     restoredRef.current = false;
     savingNotesRef.current = null;
     const dateString = day?.dateString;
     if (!open || !ownerPubkey || !dateString) return;
 
-    const unsaved = canRestore ? getUnsavedDay(ownerPubkey, dateString) : null;
+    const unsaved = getUnsavedDay(ownerPubkey, dateString);
     if (unsaved) {
       const { draft, running } = unsaved;
       const restored = draft.notes.map((note) => ({ ...makeNote(note.text, note.status), inSave: note.inSave }));
@@ -467,9 +472,9 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     });
     return () => {
       unregister();
-      if (canRestore) keepUnsavedDay(ownerPubkey, dateString, windowRef.current.getDraft());
+      keepUnsavedDay(ownerPubkey, dateString, windowRef.current.getDraft());
     };
-  }, [open, ownerPubkey, day?.dateString, canRestore]);
+  }, [open, ownerPubkey, day?.dateString]);
 
   // When the window closes or moves to another day or account, the day it
   // saved becomes the loaded copy, so reopening shows it. Not sooner: the query
@@ -613,7 +618,9 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   const quote = getDailyWisdom(day.date);
   const wisdom = getWisdomForDate(day.date);
   const affirmation = getAffirmationForDay(day.dayOfYear, year);
-  const isPastDay = day.isPast;
+  // Past days are read-only, except to finish a save started before midnight:
+  // until that writing is saved or cleared, its day stays editable.
+  const isPastDay = day.isPast && !hasUnsaved;
 
   // Editing an existing entry: the editor mustn't accept a save until the entry
   // has been decrypted and seeded. While decrypting we show a loading state;
