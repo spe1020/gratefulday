@@ -1,6 +1,6 @@
 import { AutocompleteTextarea, type AutocompleteTextareaHandle } from './AutocompleteTextarea';
 import { useState, useEffect, useRef } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import {
   Dialog,
   DialogContent,
@@ -51,6 +51,7 @@ import {
 } from '@/lib/privacyUtils';
 import type { NostrEvent, NostrSigner } from '@nostrify/nostrify';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
+import { getEntryTombstones, isEntryTombstoned } from '@/lib/entryTombstones';
 import { joinNotes, normalizeNotes, splitNotes } from '@/lib/entryNotes';
 import { useToast } from '@/hooks/useToast';
 import { RelayAccountChangedError, RelayListUnresolvedError } from '@/lib/accountRelays';
@@ -202,6 +203,30 @@ function extractMentionedPubkeys(text: string): string[] {
   return Array.from(pubkeys);
 }
 
+/** A save the person made, with its readable text. */
+interface SavedDay {
+  dateString: string;
+  event: NostrEvent;
+  content: string;
+}
+
+/**
+ * Make a save the loaded copy of its day, unless a newer copy is already loaded
+ * or the day was deleted since. A day marked stale stays stale, so reopening it
+ * after "This day changed on another device" still reads the relays.
+ */
+function cacheSavedDay(queryClient: QueryClient, { dateString, event, content }: SavedDay): void {
+  if (isEntryTombstoned(event, getEntryTombstones())) return;
+  const queryKey = ['gratitude-entry', event.pubkey, dateString];
+  const loaded = queryClient.getQueryData<NostrEvent | null>(queryKey);
+  if (loaded && loaded.created_at >= event.created_at) return;
+  // We already know what it says: don't ask the signer to decrypt it.
+  if (isEncryptedEntry(event)) queryClient.setQueryData(['decrypted-entry', event.id], content);
+  const wasStale = queryClient.getQueryState(queryKey)?.isInvalidated;
+  queryClient.setQueryData(queryKey, event);
+  if (wasStale) queryClient.invalidateQueries({ queryKey, refetchType: 'none' });
+}
+
 export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }: DayDetailDialogProps) {
   const { interactions, storageUnavailable } = useWisdomHistory();
   const wisdomContexts = interactions.filter((item) => item.date === day?.dateString && item.active);
@@ -284,6 +309,8 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // failure leaves the editor empty AND save/share disabled, so a blank box can
   // never silently overwrite content the user can't currently read.
   const seededKeyRef = useRef<string | null>(null);
+  // The last save made in this window, until the window closes.
+  const savedInWindowRef = useRef<SavedDay | null>(null);
   const savedContentRef = useRef('');
   // The relay version this editor session started from (or last saved). A
   // save first checks the day still has exactly this version on relays.
@@ -304,6 +331,16 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     baseRef.current = null;
     seededKeyRef.current = null;
   }, [ownerPubkey]);
+  // When the window closes or moves to another day or account, the day it
+  // saved becomes the loaded copy, so reopening shows it. Not sooner: the query
+  // feeds the open editor.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      if (savedInWindowRef.current) cacheSavedDay(queryClient, savedInWindowRef.current);
+      savedInWindowRef.current = null;
+    };
+  }, [open, day?.dateString, ownerPubkey, queryClient]);
   useEffect(() => {
     if (!open) {
       seededKeyRef.current = null;
@@ -466,6 +503,9 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // event id (a later refetch with that id then won't re-seed).
   const markEntryPublished = (savedEvent: NostrEvent, savedContent: string, hasNewWriting: boolean) => {
     const newEventId = savedEvent.id;
+    const saved: SavedDay = { dateString: day.dateString, event: savedEvent, content: savedContent };
+    if (openDayRef.current === day.dateString) savedInWindowRef.current = saved;
+    else cacheSavedDay(queryClient, saved); // the window closed before the save finished
     // What we just published is now the version the next save builds on.
     baseRef.current = toEntryBase(savedEvent);
     if (user) {
@@ -484,8 +524,8 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // useStreaks, the calendar dot, the heatmap, and milestone detection refresh
   // instantly — without an invalidate/refetch (which could return the pre-save
   // event mid-propagation and reseed stale content). Only the list cache is
-  // touched, never ['gratitude-entry', …]: that single-entry query feeds the
-  // editor, and for a Private save its ciphertext would trigger a re-decrypt.
+  // touched here: the single-entry query ['gratitude-entry', …] feeds the open
+  // editor, so it gets the save when the window closes (see `cacheSavedDay`).
   // dedupeEntriesByDTag enforces the same latest-created_at-wins invariant the
   // hooks use, so a stale same-day duplicate can never win.
   // NOTE: this list cache is a presence/metadata source and MAY hold ciphertext
@@ -932,6 +972,7 @@ https://gratefulday.space`;
 
     deleteEntry({ entry: existingEntry, base }, {
       onSuccess: () => {
+        if (savedInWindowRef.current?.dateString === day.dateString) savedInWindowRef.current = null;
         toast({
           title: 'Deletion requested',
           description:

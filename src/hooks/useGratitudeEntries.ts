@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNostr } from '@nostrify/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
@@ -62,13 +62,19 @@ export function useGratitudeEntries(pubkey: string | undefined) {
 }
 
 /**
- * Hook to fetch a specific gratitude entry for a user and date
+ * Hook to fetch a specific gratitude entry for a user and date.
+ *
+ * A copy already loaded (or just saved here) is only replaced by one at least
+ * as new, or removed by a deletion: relays that haven't caught up may answer
+ * with an older version, or none.
  */
 export function useGratitudeEntry(pubkey: string | undefined, dateString: string) {
   const { nostr } = useNostr();
+  const queryClient = useQueryClient();
+  const queryKey = ['gratitude-entry', pubkey, dateString];
 
   return useQuery({
-    queryKey: ['gratitude-entry', pubkey, dateString],
+    queryKey,
     queryFn: async (c) => {
       if (!pubkey || !dateString) return null;
 
@@ -93,7 +99,9 @@ export function useGratitudeEntry(pubkey: string | undefined, dateString: string
         getEntryTombstones(),
         tombstonesFromDeletions(events, pubkey)
       );
-      const candidates = events.filter(
+      // Last, so a relay's copy wins a tie, as in the check before a save.
+      const loaded = queryClient.getQueryData<NostrEvent | null>(queryKey);
+      const candidates = (loaded ? [...events, loaded] : events).filter(
         (e) =>
           isAuthoredBy(e, pubkey) &&
           validateGratitudeEntry(e) &&

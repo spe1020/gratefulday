@@ -32,7 +32,11 @@ const invalidateQueries = vi.fn();
 
 vi.mock('@tanstack/react-query', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-query')>();
-  return { ...actual, useQueryClient: () => ({ setQueryData, invalidateQueries }) };
+  // One object for every render, like the real client.
+  let client: object | undefined;
+  const useQueryClient = () =>
+    (client ??= { setQueryData, invalidateQueries, getQueryData: () => undefined, getQueryState: () => undefined });
+  return { ...actual, useQueryClient };
 });
 
 vi.mock('@/hooks/useDecryptedEntry', () => ({
@@ -552,7 +556,8 @@ describe('DayDetailDialog — decrypt-failure data-loss guard', () => {
     expect(result).toHaveLength(1);
     expect(result[0].tags.find(([n]) => n === 'd')?.[1]).toBe('2026-06-13');
 
-    // No single-entry cache write (would re-decrypt a Private save) and no refetch.
+    // No single-entry cache write while the window is open (it feeds the editor)
+    // and no refetch.
     expect(
       setQueryData.mock.calls.some(([key]) => key?.[0] === 'gratitude-entry')
     ).toBe(false);

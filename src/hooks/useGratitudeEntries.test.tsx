@@ -144,3 +144,37 @@ describe('journal entries from another author', () => {
     expect(result.current.data).toBeNull();
   });
 });
+
+describe('useGratitudeEntry — a copy already loaded', () => {
+  const D = '2026-06-13';
+  const reload = async (loaded: NostrEvent, relays: NostrEvent[]) => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    client.setQueryData(['gratitude-entry', ME, D], loaded);
+    query.mockResolvedValue(relays);
+    const { result } = renderHook(() => useGratitudeEntry(ME, D), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    });
+    await waitFor(() => expect(query).toHaveBeenCalled());
+    await waitFor(() => expect(result.current.isFetching).toBe(false));
+    return result.current.data;
+  };
+
+  it('is kept when relays answer with an older version, or nothing', async () => {
+    const loaded = entry(D, 200);
+    expect(await reload(loaded, [entry(D, 100)])).toEqual(loaded);
+    expect(await reload(loaded, [])).toEqual(loaded);
+  });
+
+  it('is replaced by a newer version, or another one from the same second', async () => {
+    const newer = entry(D, 300);
+    expect(await reload(entry(D, 200), [newer])).toEqual(newer);
+    const sameSecond = { ...entry(D, 200), id: 'phone' };
+    expect(await reload(entry(D, 200), [sameSecond])).toEqual(sameSecond);
+  });
+
+  it('is removed by a deletion', async () => {
+    expect(await reload(entry(D, 200), [deletion(D, 250)])).toBeNull();
+  });
+});
