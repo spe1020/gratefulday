@@ -931,6 +931,32 @@ describe('a save started before midnight, with the page left and reopened after 
     expectReadOnly();
   });
 
+  it.each(['fails', 'succeeds', 'fails after the moment is removed'])(
+    'so does removing the only unsaved moment of a saved day: the save %s',
+    async (how) => {
+      stored = [entry('base', NOW - 1000)];
+      const view = open();
+      await addNote('second');
+      const signer = await startSave();
+      close();
+      view.unmount();
+      openAfterMidnight();
+      if (how === 'succeeds') {
+        await addNote('third');
+        await signer.succeed();
+      } else if (how === 'fails') {
+        await signer.fail();
+      }
+      removeNote(-1);
+      close();
+      if (how === 'fails after the moment is removed') await signer.fail();
+      reopen();
+      await act(async () => {});
+      expect(onScreen()).toEqual(how === 'succeeds' ? ['morning walk', 'second'] : ['morning walk']);
+      expectReadOnly();
+    }
+  );
+
   it('so does an account change', async () => {
     const signer = await saveAndLeave();
     await signer.fail();
