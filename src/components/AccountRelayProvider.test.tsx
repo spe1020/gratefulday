@@ -236,7 +236,7 @@ describe('relay list per account', () => {
   it.each([['B', B], ['signed out', undefined]])('drops unsaved writing when C changes to %s', (_, next) => {
     logins = [{ pubkey: C }];
     const { rerender } = render(<Tree />);
-    const draft = { notes: [{ text: 'secret', status: 'draft' as const, inSave: true }], isPrivate: true, chosen: true, base: null, baseContent: '' };
+    const draft = { notes: [{ text: 'secret', status: 'draft' as const }], isPrivate: true, chosen: true, base: null, baseContent: '', baseIsPrivate: false };
     startDaySave(C, '2026-06-13', draft);
     expect(getUnsavedDay(C, '2026-06-13')).not.toBeNull();
     signIn(next, rerender);

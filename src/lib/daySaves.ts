@@ -13,14 +13,15 @@
  */
 
 import type { NostrEvent } from '@nostrify/nostrify';
-import { normalizeNotes, splitNotes } from '@/lib/entryNotes';
+import { joinNotes, normalizeNotes, splitNotes } from '@/lib/entryNotes';
 import { type EntryBase, toEntryBase } from '@/lib/entryVersion';
+import { isEncryptedEntry } from '@/lib/privacyUtils';
 
 export interface DraftNote {
   text: string;
   status: 'published' | 'draft';
-  /** It still reads as it did when the running save started. */
-  inSave: boolean;
+  /** Its position among the notes the running save sends; unset if it isn't one of them. */
+  sent?: number;
 }
 
 /** What a day's window holds, enough to show it again exactly as it was. */
@@ -33,6 +34,8 @@ export interface DayDraft {
   base: EntryBase | null;
   /** The text of that version. */
   baseContent: string;
+  /** Whether that version is private. False when there is no version. */
+  baseIsPrivate: boolean;
 }
 
 /** The open window of a day. */
@@ -44,8 +47,8 @@ export interface DayWindow {
    */
   isRestored: () => boolean;
   getDraft: () => DayDraft;
-  /** The running save of this day succeeded. */
-  onSaved: (event: NostrEvent, content: string) => void;
+  /** The running save of this day succeeded. `sent`: see `settleNotes`. */
+  onSaved: (event: NostrEvent, content: string, sent: string[]) => void;
 }
 
 /** Where the writing is after a save failed. */
@@ -78,7 +81,18 @@ const listeners = new Set<() => void>();
 
 const keyOf = (pubkey: string, dateString: string) => `${pubkey}:${dateString}`;
 const notify = () => listeners.forEach((listener) => listener());
-const hasText = (notes: DraftNote[]) => notes.some((note) => note.text.trim().length > 0);
+const textOf = (notes: DraftNote[]) => normalizeNotes(joinNotes(notes.map((note) => note.text)));
+
+/**
+ * Whether a save would change anything. Visibility counts as well as text: a
+ * failed save that only made the day Private has no new text, and without it
+ * the day would reopen as Public. Only a tap counts, because the window also
+ * turns Private by itself when a private version arrives.
+ */
+function hasUnsavedChanges(draft: DayDraft): boolean {
+  if (textOf(draft.notes) !== draft.baseContent) return true;
+  return draft.chosen && draft.isPrivate !== draft.baseIsPrivate;
+}
 
 export function subscribeDaySaves(listener: () => void): () => void {
   listeners.add(listener);
@@ -96,10 +110,11 @@ export function isSavingDay(pubkey: string): boolean {
 export function startDaySave(pubkey: string, dateString: string, draft: DayDraft): RunningSave | null {
   if (isSavingDay(pubkey)) return null;
   const key = keyOf(pubkey, dateString);
+  const sent = draft.notes.map((note) => note.text);
   const day: UnsavedDay = {
     pubkey,
     running: true,
-    draft: { ...draft, notes: draft.notes.map((note) => ({ ...note, inSave: true })) },
+    draft: { ...draft, notes: draft.notes.map((note, i) => ({ ...note, sent: i })) },
   };
   days.set(key, day);
   notify();
@@ -111,25 +126,28 @@ export function startDaySave(pubkey: string, dateString: string, draft: DayDraft
       const draftNow = day.draft && (dayWindow?.getDraft() ?? day.draft);
       day.running = false;
       const stays = !dayWindow || dayWindow.isRestored();
-      if (stays && draftNow && hasText(draftNow.notes.filter((note) => !note.inSave))) {
+      const notes = draftNow ? settleNotes(draftNow.notes, sent) : [];
+      const baseContent = normalizeNotes(content);
+      if (stays && draftNow && textOf(notes) !== baseContent) {
         // Something was written after the save started. It's still unsaved.
         day.draft = {
           ...draftNow,
-          notes: settleNotes(draftNow.notes),
+          notes,
           base: toEntryBase(event),
-          baseContent: normalizeNotes(content),
+          baseContent,
+          baseIsPrivate: isEncryptedEntry(event),
         };
       } else {
         days.delete(key);
       }
-      if (draftNow) dayWindow?.onSaved(event, content);
+      if (draftNow) dayWindow?.onSaved(event, content, sent);
       notify();
       return !!dayWindow;
     },
     fail: () => {
       day.running = false;
       const dayWindow = windows.get(key);
-      const comesBack = day.draft !== null && (!dayWindow || dayWindow.isRestored());
+      const comesBack = day.draft !== null && (dayWindow ? dayWindow.isRestored() : hasUnsavedChanges(day.draft));
       if (!comesBack) days.delete(key);
       notify();
       return { isOpen: !!dayWindow, comesBack };
@@ -138,16 +156,23 @@ export function startDaySave(pubkey: string, dateString: string, draft: DayDraft
 }
 
 /**
- * A day's notes after its save succeeded: those that were saved as they read now
- * become published notes (one per note, empty boxes dropped), and the rest stay
- * drafts.
+ * A day's notes after its save succeeded, given the texts it sent. Those that
+ * still read as they were sent become published notes (one per note, empty
+ * boxes dropped), and what was written since stays a draft.
+ *
+ * A note that was removed or emptied while the save ran comes back as a
+ * published note: it did go out, so the day can't look saved without it.
  */
-export function settleNotes<T extends DraftNote>(notes: T[]): (T | DraftNote)[] {
-  return notes.flatMap<T | DraftNote>((note) =>
-    note.inSave
-      ? splitNotes(note.text).map((text) => ({ text, status: 'published' as const, inSave: false }))
-      : [note]
-  );
+export function settleNotes<T extends DraftNote>(notes: T[], sent: string[]): (T | DraftNote)[] {
+  const sentNotes = sent.flatMap<T | DraftNote>((text, i) => {
+    const published = splitNotes(text).map((part) => ({ text: part, status: 'published' as const }));
+    const note = notes.find((candidate) => candidate.sent === i);
+    if (!note || note.text === text) return published;
+    const draft = { ...note, sent: undefined };
+    // Keep an emptied box: the person may be about to type in it.
+    return note.text.trim() ? [draft] : [...published, draft];
+  });
+  return [...sentNotes, ...notes.filter((note) => note.sent === undefined)];
 }
 
 /** The writing of this day that is being saved or is still unsaved, if any. */
@@ -161,14 +186,14 @@ export function getUnsavedDay(
 
 /**
  * The window of a day is closing: if the day has unsaved writing here, keep it
- * as the window shows it now. Clearing all the text drops it, unless it is
- * still being saved.
+ * as the window shows it now. Once nothing in it is unsaved, or all the text is
+ * cleared, drop it, unless it is still being saved.
  */
 export function keepUnsavedDay(pubkey: string, dateString: string, draft: DayDraft): void {
   const key = keyOf(pubkey, dateString);
   const day = days.get(key);
   if (!day?.draft) return;
-  if (hasText(draft.notes)) day.draft = draft;
+  if (textOf(draft.notes) && (day.running || hasUnsavedChanges(draft))) day.draft = draft;
   else if (!day.running) days.delete(key);
   notify();
 }

@@ -376,6 +376,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // The relay version this editor session started from (or last saved). A
   // save first checks the day still has exactly this version on relays.
   const baseRef = useRef<EntryBase | null>(null);
+  const baseIsPrivateRef = useRef(false);
   // A draft belongs to the account it was typed under (Audit L3, Chief P89).
   // When an account changes to anything else (another account, or signed
   // out, from where the next sign-in would carry it over), the unsaved draft
@@ -395,25 +396,26 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   const visibilityRef = useRef<{ session: string; entryIds: Set<string> } | null>(null);
   const visibilitySession = open && ownerPubkey && day ? `${ownerPubkey}:${day.dateString}` : null;
 
-  // The notes as they were when the running save of this day started, by id.
-  const savingNotesRef = useRef<Map<number, string> | null>(null);
+  // Which notes the running save of this day sends: note id to position.
+  const savingNotesRef = useRef<Map<number, number> | null>(null);
   // This window opened on unsaved writing (see `daySaves`), not on the loaded
   // copy of the day.
   const restoredRef = useRef(false);
   const getDraft = (): DayDraft => ({
-    notes: notes.map(({ id, text, status }) => ({ text, status, inSave: savingNotesRef.current?.get(id) === text })),
+    notes: notes.map(({ id, text, status }) => ({ text, status, sent: savingNotesRef.current?.get(id) })),
     isPrivate: visibility.isPrivate,
     chosen: visibility.chosen,
     base: baseRef.current,
     baseContent: savedContentRef.current,
+    baseIsPrivate: baseIsPrivateRef.current,
   });
 
   /**
-   * This day was saved while its window is open. Every note that still reads as
-   * it was saved becomes a published card; anything written since stays a draft.
+   * This day was saved while its window is open. What was saved becomes
+   * published cards; anything written since stays a draft (see `settleNotes`).
    * The visibility on screen isn't touched.
    */
-  const showSaved = (savedEvent: NostrEvent, savedContent: string) => {
+  const showSaved = (savedEvent: NostrEvent, savedContent: string, sent: string[]) => {
     if (!day) return;
     const saved: SavedDay = { dateString: day.dateString, event: savedEvent, content: savedContent };
     // A past day turns read-only now, and then shows the loaded copy.
@@ -421,16 +423,17 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     savedInWindowRef.current = { ...saved, readsBefore: countReads(queryClient, saved) };
     // What we just published is now the version the next save builds on.
     baseRef.current = toEntryBase(savedEvent);
+    baseIsPrivateRef.current = isEncryptedEntry(savedEvent);
     savedContentRef.current = normalizeNotes(savedContent);
     // A later refetch with this id then won't re-seed.
     seededKeyRef.current = `${day.dateString}:${savedEvent.id}`;
     // Our own save isn't news when it comes back from relays.
     if (visibilityRef.current?.session === visibilitySession) visibilityRef.current?.entryIds.add(savedEvent.id);
 
-    const inSave = savingNotesRef.current;
+    const positions = savingNotesRef.current;
     savingNotesRef.current = null;
     setNotes((prev) => {
-      const next = settleNotes(prev.map((note) => ({ ...note, inSave: inSave?.get(note.id) === note.text })));
+      const next = settleNotes(prev.map((note) => ({ ...note, sent: positions?.get(note.id) })), sent);
       const kept = next.map((note) => ('id' in note ? { id: note.id, text: note.text, status: note.status } : makeNote(note.text, note.status)));
       return kept.length > 0 ? kept : [makeNote('', 'draft')];
     });
@@ -452,15 +455,16 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const unsaved = getUnsavedDay(ownerPubkey, dateString);
     if (unsaved) {
       const { draft, running } = unsaved;
-      const restored = draft.notes.map((note) => ({ ...makeNote(note.text, note.status), inSave: note.inSave }));
+      const restored = draft.notes.map((note) => ({ ...makeNote(note.text, note.status), sent: note.sent }));
       setNotes(restored.map(({ id, text, status }) => ({ id, text, status })));
       setVisibility({ isPrivate: draft.isPrivate, chosen: draft.chosen });
       visibilityRef.current = { session: `${ownerPubkey}:${dateString}`, entryIds: new Set() };
       baseRef.current = draft.base;
       savedContentRef.current = draft.baseContent;
+      baseIsPrivateRef.current = draft.baseIsPrivate;
       seededKeyRef.current = `${dateString}:restored`;
       if (running) {
-        savingNotesRef.current = new Map(restored.filter((note) => note.inSave).map((note) => [note.id, note.text]));
+        savingNotesRef.current = new Map(restored.flatMap((note) => (note.sent === undefined ? [] : [[note.id, note.sent]])));
       }
       restoredRef.current = true;
     }
@@ -468,7 +472,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const unregister = registerDayWindow(ownerPubkey, dateString, {
       isRestored: () => restoredRef.current,
       getDraft: () => windowRef.current.getDraft(),
-      onSaved: (event, content) => windowRef.current.onSaved(event, content),
+      onSaved: (event, content, sent) => windowRef.current.onSaved(event, content, sent),
     });
     return () => {
       unregister();
@@ -521,6 +525,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       // re-firing; the locked UI + disabled save/share guard the rest.
       setNotes([makeNote('', 'draft')]);
       baseRef.current = toEntryBase(existingEntry);
+      baseIsPrivateRef.current = isEncryptedEntry(existingEntry);
       seededKeyRef.current = key;
       return;
     }
@@ -540,6 +545,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     setNotes(initialNotes);
     savedContentRef.current = joinNotes(seeded);
     baseRef.current = toEntryBase(existingEntry);
+    baseIsPrivateRef.current = isEncryptedEntry(existingEntry);
     seededKeyRef.current = key;
     // Keyed on existingEntry?.id, not the object: a background refetch that
     // returns an identity-changed-but-same entry must not re-fire seeding.
@@ -827,7 +833,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       const canReopen = day.date.getFullYear() === new Date().getFullYear();
       toast({
         title: lateTitle,
-        description: [cause, where, canReopen && next].filter(Boolean).join(' '),
+        description: [cause, comesBack && where, comesBack && canReopen && next].filter(Boolean).join(' '),
         variant: 'destructive',
       });
     } else if (kind === 'conflict') {
@@ -891,7 +897,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
 
     const save = startDaySave(pubkey, dateString, draft);
     if (!save) return null; // the last one is still running
-    savingNotesRef.current = new Map(notes.map((note) => [note.id, note.text]));
+    savingNotesRef.current = new Map(notes.map((note, i) => [note.id, i]));
 
     let event: NostrEvent;
     try {

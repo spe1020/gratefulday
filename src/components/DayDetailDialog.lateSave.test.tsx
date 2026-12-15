@@ -168,6 +168,18 @@ const addNote = async (text: string) => {
   fireEvent.click(await screen.findByRole('button', { name: /add another/i }));
   fireEvent.change(screen.getAllByTestId('editor').at(-1)!, { target: { value: text } });
 };
+const removeNote = (index: number) =>
+  fireEvent.click(screen.getAllByRole('button', { name: /remove this moment/i }).at(index)!);
+/** The day's writing on screen, in order: saved cards, then boxes as [text]. */
+const onScreen = () =>
+  [...document.querySelectorAll<HTMLElement>('p.whitespace-pre-wrap, [data-testid=editor]')].map((e) =>
+    e instanceof HTMLTextAreaElement ? `[${e.value}]` : e.textContent
+  );
+/** Another device saves the day, and this page hears about it. */
+const savedElsewhere = async (event: NostrEvent) => {
+  stored.push(event);
+  await act(() => client.invalidateQueries({ queryKey: ['gratitude-entry', ME, D] }));
+};
 /** Press Save with the signature held back. Returns how to answer it. */
 async function startSave(button = /save entry/i) {
   let settle!: (error?: Error) => void;
@@ -328,6 +340,250 @@ describe('reopening a day while its save is still running', () => {
     await choose('Public');
     await signer.succeed();
     expectVisibility('Public');
+  });
+});
+
+describe('text taken out of the window while its save is running', () => {
+  /** A Public day with three moments, being saved. */
+  const saveThree = async () => {
+    open();
+    await write('one');
+    await choose('Public');
+    await addNote('two');
+    await addNote('three');
+    return startSave();
+  };
+
+  it.each(['stays open', 'is reopened'])('a removed moment comes back as saved, in its place: the window %s', async (how) => {
+    const signer = await saveThree();
+    if (how === 'is reopened') {
+      close();
+      reopen();
+    }
+    removeNote(1);
+    expect(editors()).toEqual(['one', 'three']);
+    await signer.succeed();
+    expect(saved()).toEqual(['one\n\ntwo\n\nthree']);
+    expect(onScreen()).toEqual(['one', 'two', 'three']);
+  });
+
+  it('so does one removed before the window closed and the day was reopened', async () => {
+    const signer = await saveThree();
+    close();
+    reopen();
+    removeNote(0);
+    close();
+    reopen();
+    expect(editors()).toEqual(['two', 'three']);
+    await signer.succeed();
+    expect(onScreen()).toEqual(['one', 'two', 'three']);
+  });
+
+  it('and one of two that read the same', async () => {
+    open();
+    await write('same');
+    await addNote('same');
+    const signer = await startSave();
+    removeNote(0);
+    await signer.succeed();
+    expect(onScreen()).toEqual(['same', 'same']);
+  });
+
+  it('an emptied one comes back too, and the box stays to write in', async () => {
+    const signer = await saveThree();
+    fireEvent.change(screen.getAllByTestId('editor')[1], { target: { value: '' } });
+    await signer.succeed();
+    expect(onScreen()).toEqual(['one', 'two', '[]', 'three']);
+  });
+
+  it('a reworded one stays a draft, next to a removed one', async () => {
+    const signer = await saveThree();
+    fireEvent.change(screen.getAllByTestId('editor')[0], { target: { value: 'one, reworded' } });
+    removeNote(1);
+    await addNote('four');
+    await signer.succeed();
+    expect(onScreen()).toEqual(['[one, reworded]', 'two', 'three', '[four]']);
+  });
+
+  it('when the window closes first, reopening shows everything that was saved', async () => {
+    const signer = await saveThree();
+    removeNote(1);
+    await addNote('four');
+    close();
+    await signer.succeed();
+    reopen();
+    await act(async () => {});
+    expect(onScreen()).toEqual(['one', 'two', 'three', '[four]']);
+  });
+
+  it('after a failed save it stays gone: nothing was sent', async () => {
+    const signer = await saveThree();
+    removeNote(1);
+    await signer.fail();
+    expect(onScreen()).toEqual(['[one]', '[three]']);
+  });
+});
+
+describe('once nothing in the window is unsaved any more, reopening shows the day as it is on relays', () => {
+  /** 'morning walk' is saved; adding 'second' failed, and the day is open again. */
+  const failSecond = async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await addNote('second');
+    const signer = await startSave();
+    close();
+    await signer.fail();
+    reopen();
+    expect(onScreen()).toEqual(['morning walk', '[second]']);
+  };
+
+  it('after the moment that failed to save is removed', async () => {
+    await failSecond();
+    removeNote(0);
+    close();
+    await savedElsewhere(entry('phone', NOW - 10, 'from the phone'));
+    reopen();
+    expect(await screen.findByText('from the phone')).toBeVisible();
+    expect(onScreen()).toEqual(['from the phone']);
+  });
+
+  it('after the moment written during a save that succeeded is removed', async () => {
+    open();
+    await write('one');
+    const signer = await startSave();
+    close();
+    reopen();
+    await addNote('two');
+    await signer.succeed();
+    removeNote(0);
+    close();
+    await savedElsewhere(entry('phone', NOW + 60, 'from the phone'));
+    reopen();
+    expect(await screen.findByText('from the phone')).toBeVisible();
+    expect(onScreen()).toEqual(['from the phone']);
+  });
+
+  it('after it is removed while the save runs, which then fails', async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await addNote('second');
+    const signer = await startSave();
+    close();
+    reopen();
+    removeNote(0);
+    close();
+    await signer.fail();
+    // There is nothing to go back for.
+    expect(lastToast()).toMatchObject({ title: LATE_TITLE, description: 'Your signer did not respond.' });
+    await savedElsewhere(entry('phone', NOW - 10, 'from the phone'));
+    reopen();
+    expect(await screen.findByText('from the phone')).toBeVisible();
+    expect(onScreen()).toEqual(['from the phone']);
+  });
+
+  it('after all the text that failed to save is cleared', async () => {
+    await failSecond();
+    fireEvent.click(screen.getByRole('button', { name: /edit this moment/i }));
+    removeNote(0);
+    fireEvent.change(screen.getByTestId('editor'), { target: { value: '' } });
+    close();
+    reopen();
+    await act(async () => {});
+    expect(onScreen()).toEqual(['morning walk']);
+  });
+
+  describe('also when the person tapped Private on a day that is already private', () => {
+    const tapPrivate = async () => {
+      await choose('Public');
+      await choose('Private');
+    };
+
+    it('and the save failed', async () => {
+      stored = [{ ...entry('base', NOW - 1000, 'CT:old'), tags: [...entry('x', 0).tags, ['encrypted', 'nip44']] }];
+      open();
+      await screen.findByText('old');
+      await addNote('second');
+      const signer = await startSave();
+      close();
+      await signer.fail();
+      reopen();
+      await act(async () => {});
+      await tapPrivate();
+      removeNote(0);
+      close();
+      await savedElsewhere(entry('phone', NOW - 10, 'from the phone'));
+      reopen();
+      expect(await screen.findByText('from the phone')).toBeVisible();
+    });
+
+    it.each(['open', 'closed'])('and the save succeeded with the window %s', async (how) => {
+      open();
+      await write('one');
+      const signer = await startSave();
+      close();
+      reopen();
+      await addNote('two');
+      if (how === 'closed') close();
+      await signer.succeed();
+      if (how === 'closed') reopen();
+      await act(async () => {});
+      await tapPrivate();
+      removeNote(0);
+      close();
+      await savedElsewhere(entry('phone', NOW + 60, 'from the phone'));
+      reopen();
+      expect(await screen.findByText('from the phone')).toBeVisible();
+    });
+  });
+
+  it('but a removed saved moment is unsaved too', async () => {
+    stored = [entry('base', NOW - 1000, 'one\n\ntwo')];
+    open();
+    fireEvent.click((await screen.findAllByRole('button', { name: /edit this moment/i }))[1]);
+    removeNote(0);
+    const signer = await startSave();
+    close();
+    await signer.fail();
+    for (let i = 0; i < 2; i++) {
+      reopen();
+      await act(async () => {});
+      expect(onScreen()).toEqual(['one']);
+      close();
+    }
+  });
+
+  it('and so is a switch to Private, however often the day is reopened', async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await screen.findByText('morning walk');
+    await choose('Private');
+    const signer = await startSave();
+    close();
+    await signer.fail();
+    expect(lastToast().description).toMatch(/reopen that day and save again/i);
+    for (let i = 0; i < 2; i++) {
+      reopen();
+      await act(async () => {});
+      expectVisibility('Private');
+      close();
+    }
+    reopen();
+    await press(/save entry/i);
+    await waitFor(() => expect(saved()).toEqual(['CT:morning walk']));
+  });
+
+  it('a window that turned Private by itself, for a private version from another device, shows that version', async () => {
+    await failSecond();
+    await savedElsewhere({
+      ...entry('phone', NOW - 10, 'CT:from the phone'),
+      tags: [...entry('x', 0).tags, ['encrypted', 'nip44']],
+    });
+    await waitFor(() => expectVisibility('Private'));
+    removeNote(0);
+    close();
+    reopen();
+    expect(await screen.findByText('from the phone')).toBeVisible();
+    expectVisibility('Private');
   });
 });
 
@@ -565,7 +821,7 @@ describe('the account changes before the save finishes', () => {
 });
 
 it('an account has one running save at a time, whatever the day', () => {
-  const draft = { notes: [], isPrivate: true, chosen: false, base: null, baseContent: '' };
+  const draft = { notes: [], isPrivate: true, chosen: false, base: null, baseContent: '', baseIsPrivate: false };
   const first = startDaySave(ME, D, draft)!;
   expect(startDaySave(ME, D, draft)).toBeNull();
   expect(startDaySave(ME, NEXT.dateString, draft)).toBeNull();
