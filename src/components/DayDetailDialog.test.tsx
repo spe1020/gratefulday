@@ -53,9 +53,12 @@ vi.mock('@/hooks/useNostrPublish', () => ({
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
 const updateAppSettings = vi.fn();
+// These suites are about saving, not visibility (that's
+// DayDetailDialog.visibility.test.tsx): the person has chosen Public before.
+let privacyDefault: boolean | undefined = false;
 vi.mock('@/hooks/useAppSettings', () => ({
   useAppSettings: () => ({
-    settings: { celebratedMilestones: [] },
+    settings: { privacyDefault, celebratedMilestones: [] },
     updateSettings: updateAppSettings,
     isLoading: false,
   }),
@@ -130,6 +133,7 @@ describe('DayDetailDialog — wisdom context', () => {
     localStorage.clear();
     vi.clearAllMocks();
     publish.mockReset();
+    privacyDefault = false;
     mockUser.mockReturnValue({ user: { pubkey: 'pk-self', method: 'extension', signer: {} } });
     mockNip44.mockReturnValue({ supported: false });
     mockExistingEntry.mockReturnValue({ data: null });
@@ -308,6 +312,7 @@ describe('DayDetailDialog — wisdom context', () => {
     const encrypt = vi.fn().mockResolvedValue('CIPHERTEXT');
     mockUser.mockReturnValue({ user: { pubkey: 'pk-self', method: 'extension', signer: { nip44: { encrypt } } } });
     mockNip44.mockReturnValue({ supported: true });
+    privacyDefault = true;
     render(<DayDetailDialog day={wisdomDay} open onOpenChange={() => {}} />);
     fireEvent.change(screen.getByTestId('editor'), { target: { value: 'My private response' } });
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
@@ -325,8 +330,9 @@ describe('DayDetailDialog — wisdom context', () => {
 
 describe('DayDetailDialog — decrypt-failure data-loss guard', () => {
   beforeEach(() => {
+    privacyDefault = false;
     vi.clearAllMocks();
-    // Defaults: logged-in, signer without NIP-44 (toggle hidden, Public).
+    // Defaults: logged-in, signer without NIP-44; Public chosen before.
     mockUser.mockReturnValue({
       user: { pubkey: 'pk-self', method: 'extension', signer: {} },
     });

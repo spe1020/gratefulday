@@ -64,7 +64,8 @@ const nip44 = { supported: false };
 vi.mock('@/hooks/useNip44Support', () => ({ useNip44Support: () => nip44, cacheNip44Support: vi.fn() }));
 const updateSettings = vi.fn();
 vi.mock('@/hooks/useAppSettings', () => ({
-  useAppSettings: () => ({ settings: { celebratedMilestones: [] }, updateSettings, isLoading: false }),
+  // Public chosen before: these tests are about dates, not visibility.
+  useAppSettings: () => ({ settings: { privacyDefault: false, celebratedMilestones: [] }, updateSettings, isLoading: false }),
 }));
 const toast = vi.fn();
 vi.mock('@/hooks/useToast', () => ({ useToast: () => ({ toast }) }));
