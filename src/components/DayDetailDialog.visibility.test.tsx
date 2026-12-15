@@ -332,6 +332,17 @@ describe('a saved day keeps its own visibility', () => {
     expectVisibility('Private');
   });
 
+  it('reopening the same day forgets a Public tap that was never saved', async () => {
+    const view = await openDay();
+    fireEvent.click(control());
+    expectVisibility('Public');
+    view.rerender(<DayDetailDialog day={TODAY} open={false} onOpenChange={() => {}} />);
+    await flush();
+    view.rerender(dialog());
+    await flush();
+    expectVisibility('Private');
+  });
+
   it('so does each account', async () => {
     const view = await openDay();
     fireEvent.click(control());
@@ -381,13 +392,40 @@ describe('what is stored as the default', () => {
     expect(publishedDefaults()).toEqual([]);
   });
 
-  it('an earlier choice that never reached relays is sent with the next save', async () => {
+  it('an earlier Private that never reached relays is sent with the next save', async () => {
     storeLocal(PRIVACY_KEY, true);
     storeLocal(PENDING_KEY, true);
     queryForDisplay.mockResolvedValue([settingsEvent({ privacyDefault: false })]);
     queryForWrite.mockResolvedValue([settingsEvent({ privacyDefault: false })]);
     await openDay();
     write('my secret');
+    await save('n1');
+    expect(publishedDefaults()).toEqual([true]);
+  });
+
+  // Older versions could leave a waiting Public behind without a tap.
+  it.each([
+    ['a private day', 'CT:my secret'],
+    ['a public day', 'public note'],
+  ])('a waiting Public is not sent by saving %s untouched', async (_, content) => {
+    storeLocal(PRIVACY_KEY, false);
+    storeLocal(PENDING_KEY, false);
+    entryQuery.mockReturnValue({ data: entryEvent('n0', content) });
+    queryForDisplay.mockResolvedValue([settingsEvent({ privacyDefault: true })]);
+    queryForWrite.mockResolvedValue([settingsEvent({ privacyDefault: true })]);
+    await openDay();
+    expect((await save('n1')).content).toBe(content);
+    expect(publishedDefaults()).toEqual([]);
+  });
+
+  it('a tapped Private replaces a waiting Public', async () => {
+    storeLocal(PRIVACY_KEY, false);
+    storeLocal(PENDING_KEY, false);
+    queryForDisplay.mockResolvedValue([settingsEvent({ privacyDefault: false })]);
+    queryForWrite.mockResolvedValue([settingsEvent({ privacyDefault: false })]);
+    await openDay();
+    write('my secret');
+    fireEvent.click(control());
     await save('n1');
     expect(publishedDefaults()).toEqual([true]);
   });

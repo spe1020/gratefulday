@@ -698,13 +698,14 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   /**
    * Store the visibility the person tapped as their default for new entries. A
    * starting value they never touched isn't stored: it could replace a choice
-   * we haven't been able to read. An earlier choice still waiting to reach
-   * relays is sent again with this save.
+   * we haven't been able to read. An earlier Private still waiting to reach
+   * relays is sent again with this save. A waiting Public isn't: older versions
+   * could leave one behind without a tap, and it would replace a stored Private.
    */
   const rememberVisibilityChoice = () => {
     if (!user) return;
-    const choice = visibility.chosen ? isPrivate : readPendingPrivacy(user.pubkey);
-    if (choice !== undefined) updateAppSettings({ privacyDefault: choice });
+    if (visibility.chosen) updateAppSettings({ privacyDefault: isPrivate });
+    else if (readPendingPrivacy(user.pubkey)) updateAppSettings({ privacyDefault: true });
   };
 
   const handleSave = async () => {
