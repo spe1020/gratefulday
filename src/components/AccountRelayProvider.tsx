@@ -13,6 +13,7 @@ import {
   readAccountRelays,
   writeAccountRelays,
 } from '@/lib/accountRelays';
+import { forgetOtherAccounts } from '@/lib/daySaves';
 
 interface AccountRelayProviderProps {
   children: ReactNode;
@@ -52,6 +53,11 @@ export function AccountRelayProvider({ children, defaultRelays }: AccountRelayPr
   // Current values for callbacks that outlive a render.
   const current = useRef({ activePubkey, relayMetadata, status });
   current.current = { activePubkey, relayMetadata, status };
+
+  // Writing that is still being saved, or failed to save, belongs to the
+  // account it was written under. This provider is always mounted, so the text
+  // goes even when the day editor isn't on the page.
+  useEffect(() => forgetOtherAccounts(activePubkey), [activePubkey]);
 
   // Keep in step with other tabs.
   useEffect(() => {

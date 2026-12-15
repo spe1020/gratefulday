@@ -89,6 +89,7 @@ import { useAppContext } from '@/hooks/useAppContext';
 import { useGratitudeEntries } from '@/hooks/useGratitudeEntries';
 import { useNostrPublish } from '@/hooks/useNostrPublish';
 import { useDeleteGratitudeEntry } from '@/hooks/useDeleteGratitudeEntry';
+import { getUnsavedDay, resetDaySaves, startDaySave } from '@/lib/daySaves';
 import { RelayListContext, type RelayListContextType } from '@/contexts/RelayListContext';
 import type { AppConfig, AppContextType } from '@/contexts/AppContext';
 import {
@@ -230,6 +231,19 @@ describe('relay list per account', () => {
     const first = reads.find((r) => r.authors.includes(B))!;
     expect(first.relays).not.toContain(C_RELAY);
     expect(first.relays.sort()).toEqual(allDefaults);
+  });
+
+  it.each([['B', B], ['signed out', undefined]])('drops unsaved writing when C changes to %s', (_, next) => {
+    logins = [{ pubkey: C }];
+    const { rerender } = render(<Tree />);
+    const draft = { notes: [{ text: 'secret', status: 'draft' as const, inSave: true }], isPrivate: true, chosen: true, base: null, baseContent: '' };
+    startDaySave(C, '2026-06-13', draft);
+    expect(getUnsavedDay(C, '2026-06-13')).not.toBeNull();
+    signIn(next, rerender);
+    expect(getUnsavedDay(C, '2026-06-13')).toBeNull();
+    signIn(C, rerender);
+    expect(getUnsavedDay(C, '2026-06-13')).toBeNull();
+    resetDaySaves();
   });
 
   it("switching straight from C to B drops C's list at once", async () => {

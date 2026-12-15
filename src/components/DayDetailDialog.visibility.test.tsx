@@ -32,7 +32,15 @@ const relayListGate = async () => ({ relays });
 vi.mock('@/hooks/useRelayListGate', () => ({ useRelayListGate: () => relayListGate }));
 vi.mock('@/hooks/useCurrentUser', () => ({ useCurrentUser: () => ({ user }) }));
 vi.mock('@/hooks/useNostrPublish', () => ({
-  useNostrPublish: () => ({ mutate: saveEntry, mutateAsync: publishSettings, isPending: false }),
+  // Settings and days are both published through mutateAsync.
+  useNostrPublish: () => ({
+    mutate: saveEntry,
+    mutateAsync: (event: EntryEvent) =>
+      event.kind === 36669
+        ? new Promise<NostrEvent>((onSuccess) => saveEntry(event, { onSuccess }))
+        : publishSettings(event),
+    isPending: false,
+  }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
 vi.mock('@/lib/relayQuery', async (importOriginal) => ({
@@ -63,6 +71,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDaySaves } from '@/lib/daySaves';
 import { resetSettingsSync } from '@/lib/settingsSync';
 
 const TODAY: DayInfo = {
@@ -136,7 +145,7 @@ const save = async (id: string) => {
   fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
   await waitFor(() => expect(saveEntry).toHaveBeenCalledTimes(before + 1));
   const [event, callbacks] = saveEntry.mock.calls[before];
-  act(() => callbacks.onSuccess({ ...event, id, pubkey: 'pk', sig: '' }));
+  await act(async () => callbacks.onSuccess({ ...event, id, pubkey: 'pk', sig: '' }));
   await flush();
   return event;
 };
@@ -156,6 +165,7 @@ beforeEach(() => {
   localStorage.clear();
   vi.resetAllMocks();
   resetSettingsSync();
+  resetDaySaves();
   client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   user = { pubkey: 'pk', method: 'bunker', signer: makeSigner() };
   entryQuery.mockReturnValue({ data: null });

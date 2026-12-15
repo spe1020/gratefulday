@@ -79,6 +79,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDaySaves } from '@/lib/daySaves';
 
 const DAY: DayInfo = {
   dayOfYear: 164,
@@ -150,6 +151,7 @@ function expectNothingSent() {
 
 beforeEach(() => {
   localStorage.clear();
+  resetDaySaves();
   vi.clearAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -567,6 +569,34 @@ describe('reopening a day after saving it, without a reload', () => {
     close();
     reopen();
     expect(await screen.findByText('written on the iPhone')).toBeVisible();
+  });
+
+  it('a day deleted on another device while its window was open stays gone', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    stored.push(deletion(NOW + 5));
+    // As after a reconnect: the open window reads the day again.
+    await act(() => client.refetchQueries({ queryKey: ['gratitude-entry', ME, D] }));
+    close();
+    reopenLater();
+    expect(screen.queryByText('one')).not.toBeInTheDocument();
+    await act(async () => {});
+    expect(screen.queryByText('one')).not.toBeInTheDocument();
+    expect(client.getQueryData(['gratitude-entry', ME, D])).toBeNull();
+  });
+
+  it('a save that relays had not shown yet is read again, not lost', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    const ours = stored;
+    stored = [];
+    await act(() => client.refetchQueries({ queryKey: ['gratitude-entry', ME, D] }));
+    close();
+    stored = ours;
+    reopenLater();
+    expect(await screen.findByText('one')).toBeVisible();
   });
 
   it('a day saved and then deleted in the same window stays deleted', async () => {
