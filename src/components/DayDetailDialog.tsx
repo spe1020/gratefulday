@@ -1,6 +1,6 @@
 import { AutocompleteTextarea, type AutocompleteTextareaHandle } from './AutocompleteTextarea';
-import { useState, useEffect, useRef } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import {
   Dialog,
   DialogContent,
@@ -50,21 +50,36 @@ import {
   isEncryptedEntry,
 } from '@/lib/privacyUtils';
 import type { NostrEvent, NostrSigner } from '@nostrify/nostrify';
+import { readPendingPrivacy } from '@/lib/appSettings';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
+import { getEntryTombstones, isEntryTombstoned } from '@/lib/entryTombstones';
 import { joinNotes, normalizeNotes, splitNotes } from '@/lib/entryNotes';
 import { useToast } from '@/hooks/useToast';
 import { RelayAccountChangedError, RelayListUnresolvedError } from '@/lib/accountRelays';
 import { IncompleteRelayReadError } from '@/lib/relayQuery';
+import {
+  type DayDraft,
+  type SaveEnd,
+  dropUnsavedDay,
+  getUnsavedDay,
+  isSavingDay,
+  keepUnsavedDay,
+  registerDayWindow,
+  settleNotes,
+  startDaySave,
+  subscribeDaySaves,
+} from '@/lib/daySaves';
 import LoginDialog from './auth/LoginDialog';
 import { nip19 } from 'nostr-tools';
 
-/** Prep (#44): a save that waited while the signed-in account changed. */
-const ACCOUNT_CHANGED_NOT_SAVED =
-  'Nothing was saved, because the signed-in account changed. Your notes are still here.';
 const RELAYS_DID_NOT_ANSWER =
-  "Not enough of your relays answered to be sure this wouldn't replace newer writing. Check your connection and try again.";
+  "Not enough of your relays answered to be sure this wouldn't replace newer writing.";
+const CHECK_CONNECTION = 'Check your connection and try again.';
 const DATE_TOO_FAR_AHEAD =
-  "The latest change to this day is dated more than 10 minutes ahead of this device's clock, so the clock on one of your devices may be wrong. Check the date and time on your devices. If they're all correct, try again later.";
+  "The latest change to this day is dated more than 10 minutes ahead of this device's clock, so the clock on one of your devices may be wrong.";
+const CHECK_CLOCKS =
+  "Check the date and time on your devices. If they're all correct, try again later.";
+const NOTHING_SAVED = 'Nothing was saved. Your notes are still here.';
 
 interface DayDetailDialogProps {
   day: DayInfo | null;
@@ -202,6 +217,70 @@ function extractMentionedPubkeys(text: string): string[] {
   return Array.from(pubkeys);
 }
 
+/** Why a save stopped, for the message about it. */
+interface SaveFailure {
+  kind?: 'conflict' | 'account';
+  title: string;
+  variant?: 'destructive';
+  /** What went wrong, as full sentences. */
+  reason?: string;
+  /** What to do about it, for someone looking at the day. */
+  advice?: string;
+  /** Put `NOTHING_SAVED` before the reason, not after it. */
+  reasonLast?: boolean;
+}
+
+/** Stops a save; carries the message to show. Never sent or logged. */
+class SaveStopped extends Error {
+  constructor(readonly failure: SaveFailure) {
+    super(failure.title);
+    this.name = 'SaveStopped';
+  }
+}
+
+const ACCOUNT_CHANGED: SaveFailure = { kind: 'account', title: 'Failed to save' };
+
+/** A save the person made, with its readable text. */
+interface SavedDay {
+  dateString: string;
+  event: NostrEvent;
+  content: string;
+  /** How often the day had been read when the save finished, if it stayed open since. */
+  readsBefore?: number;
+}
+
+const loadedDayKey = ({ event, dateString }: SavedDay) => ['gratitude-entry', event.pubkey, dateString];
+
+/** How often this page has read the saved day from relays. */
+function countReads(queryClient: QueryClient, saved: SavedDay): number {
+  return queryClient.getQueryState(loadedDayKey(saved))?.dataUpdateCount ?? 0;
+}
+
+/**
+ * Make a save the loaded copy of its day, unless a newer copy is already loaded
+ * or the day was deleted since. A day marked stale stays stale, so reopening it
+ * after "This day changed on another device" still reads the relays.
+ *
+ * If the day was read again after the save and came back empty, it was probably
+ * deleted on another device: don't bring the text back, read the relays again.
+ */
+function cacheSavedDay(queryClient: QueryClient, saved: SavedDay): void {
+  const { event, content, readsBefore } = saved;
+  if (isEntryTombstoned(event, getEntryTombstones())) return;
+  const queryKey = loadedDayKey(saved);
+  const loaded = queryClient.getQueryData<NostrEvent | null>(queryKey);
+  if (loaded && loaded.created_at >= event.created_at) return;
+  if (!loaded && readsBefore !== undefined && countReads(queryClient, saved) !== readsBefore) {
+    queryClient.invalidateQueries({ queryKey, refetchType: 'none' });
+    return;
+  }
+  // We already know what it says: don't ask the signer to decrypt it.
+  if (isEncryptedEntry(event)) queryClient.setQueryData(['decrypted-entry', event.id], content);
+  const wasStale = queryClient.getQueryState(queryKey)?.isInvalidated;
+  queryClient.setQueryData(queryKey, event);
+  if (wasStale) queryClient.invalidateQueries({ queryKey, refetchType: 'none' });
+}
+
 export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }: DayDetailDialogProps) {
   const { interactions, storageUnavailable } = useWisdomHistory();
   const wisdomContexts = interactions.filter((item) => item.date === day?.dateString && item.active);
@@ -226,9 +305,11 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // seeding N cards on open never steals focus.
   const pendingFocusIdRef = useRef<number | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
-  const [isPrivate, setIsPrivate] = useState(false);
+  // Whole-day visibility. `chosen` is true only after the person taps the
+  // control; a starting value is never treated (or stored) as their choice.
+  const [visibility, setVisibility] = useState({ isPrivate: true, chosen: false });
+  const { isPrivate } = visibility;
   const [isEncrypting, setIsEncrypting] = useState(false);
-  const [isCheckingBase, setIsCheckingBase] = useState(false);
   const [showNip44Hint, setShowNip44Hint] = useState(false);
   const [showShareGuard, setShowShareGuard] = useState(false);
   const { user } = useCurrentUser();
@@ -246,12 +327,17 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   }, [open, ownerPubkey, day]);
   const { supported: nip44Supported } = useNip44Support();
   const { settings: appSettings, updateSettings: updateAppSettings } = useAppSettings();
-  // Snapshot of the synced privacy default, read non-reactively when the dialog
-  // opens (mirrors the previous stored-value read) so a relay reconcile arriving
-  // mid-edit can't flip the user's in-progress toggle.
-  const privacyDefaultRef = useRef(appSettings.privacyDefault);
-  privacyDefaultRef.current = appSettings.privacyDefault;
-  const { mutate: createEvent, isPending } = useNostrPublish();
+  const { privacyDefault } = appSettings;
+  // mutateAsync: the save goes on after this window closes or unmounts, where
+  // per-call mutate callbacks would be dropped.
+  const { mutateAsync: createEvent } = useNostrPublish();
+  // From pressing Save until it has succeeded or failed, whichever window (or
+  // page) it was started from.
+  const isSaving = useSyncExternalStore(subscribeDaySaves, () => !!ownerPubkey && isSavingDay(ownerPubkey));
+  const hasUnsaved = useSyncExternalStore(
+    subscribeDaySaves,
+    () => !!ownerPubkey && !!day && !!getUnsavedDay(ownerPubkey, day.dateString)
+  );
   const { mutate: publishNote, isPending: isPublishingNote } = useNostrPublish();
   const { mutate: deleteEntry, isPending: isDeleting } = useDeleteGratitudeEntry();
   const checkEntryBase = useEntryBaseCheck();
@@ -284,10 +370,13 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // failure leaves the editor empty AND save/share disabled, so a blank box can
   // never silently overwrite content the user can't currently read.
   const seededKeyRef = useRef<string | null>(null);
+  // The last save made in this window, until the window closes.
+  const savedInWindowRef = useRef<SavedDay | null>(null);
   const savedContentRef = useRef('');
   // The relay version this editor session started from (or last saved). A
   // save first checks the day still has exactly this version on relays.
   const baseRef = useRef<EntryBase | null>(null);
+  const baseIsPrivateRef = useRef(false);
   // A draft belongs to the account it was typed under (Audit L3, Chief P89).
   // When an account changes to anything else (another account, or signed
   // out, from where the next sign-in would carry it over), the unsaved draft
@@ -304,11 +393,114 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     baseRef.current = null;
     seededKeyRef.current = null;
   }, [ownerPubkey]);
+  const visibilityRef = useRef<{ session: string; entryIds: Set<string> } | null>(null);
+  const visibilitySession = open && ownerPubkey && day ? `${ownerPubkey}:${day.dateString}` : null;
+
+  // Which notes the running save of this day sends: note id to position.
+  const savingNotesRef = useRef<Map<number, number> | null>(null);
+  // This window opened on unsaved writing (see `daySaves`), not on the loaded
+  // copy of the day.
+  const restoredRef = useRef(false);
+  const getDraft = (): DayDraft => ({
+    notes: notes.map(({ id, text, status }) => ({ text, status, sent: savingNotesRef.current?.get(id) })),
+    isPrivate: visibility.isPrivate,
+    chosen: visibility.chosen,
+    base: baseRef.current,
+    baseContent: savedContentRef.current,
+    baseIsPrivate: baseIsPrivateRef.current,
+  });
+
+  /**
+   * This day was saved while its window is open. What was saved becomes
+   * published cards; anything written since stays a draft (see `settleNotes`).
+   * The visibility on screen isn't touched.
+   */
+  const showSaved = (savedEvent: NostrEvent, savedContent: string, sent: string[]) => {
+    if (!day) return;
+    const saved: SavedDay = { dateString: day.dateString, event: savedEvent, content: savedContent };
+    // A past day turns read-only now, and then shows the loaded copy.
+    if (day.isPast) cacheSavedDay(queryClient, saved);
+    savedInWindowRef.current = { ...saved, readsBefore: countReads(queryClient, saved) };
+    // What we just published is now the version the next save builds on.
+    baseRef.current = toEntryBase(savedEvent);
+    baseIsPrivateRef.current = isEncryptedEntry(savedEvent);
+    savedContentRef.current = normalizeNotes(savedContent);
+    // A later refetch with this id then won't re-seed.
+    seededKeyRef.current = `${day.dateString}:${savedEvent.id}`;
+    // Our own save isn't news when it comes back from relays.
+    if (visibilityRef.current?.session === visibilitySession) visibilityRef.current?.entryIds.add(savedEvent.id);
+
+    const positions = savingNotesRef.current;
+    savingNotesRef.current = null;
+    setNotes((prev) => {
+      const next = settleNotes(prev.map((note) => ({ ...note, sent: positions?.get(note.id) })), sent);
+      const kept = next.map((note) => ('id' in note ? { id: note.id, text: note.text, status: note.status } : makeNote(note.text, note.status)));
+      return kept.length > 0 ? kept : [makeNote('', 'draft')];
+    });
+  };
+  // What this window would do now, for a save that finishes later.
+  const windowRef = useRef({ getDraft, onSaved: showSaved });
+  windowRef.current = { getDraft, onSaved: showSaved };
+
+  // Open on writing that is being saved or is still unsaved, with the
+  // visibility chosen for it. Declared before the two effects that set up the
+  // window from the loaded day, which then leave it alone: a newer version of
+  // the day never replaces this text, and the check before a save finds it.
+  useEffect(() => {
+    restoredRef.current = false;
+    savingNotesRef.current = null;
+    const dateString = day?.dateString;
+    if (!open || !ownerPubkey || !dateString) return;
+
+    const unsaved = getUnsavedDay(ownerPubkey, dateString);
+    if (unsaved) {
+      const { draft, running } = unsaved;
+      const restored = draft.notes.map((note) => ({ ...makeNote(note.text, note.status), sent: note.sent }));
+      setNotes(restored.map(({ id, text, status }) => ({ id, text, status })));
+      setVisibility({ isPrivate: draft.isPrivate, chosen: draft.chosen });
+      // The version this was written from isn't news: it must not undo a tap.
+      visibilityRef.current = {
+        session: `${ownerPubkey}:${dateString}`,
+        entryIds: new Set(draft.base ? [draft.base.id] : []),
+      };
+      baseRef.current = draft.base;
+      savedContentRef.current = draft.baseContent;
+      baseIsPrivateRef.current = draft.baseIsPrivate;
+      seededKeyRef.current = `${dateString}:restored`;
+      if (running) {
+        savingNotesRef.current = new Map(restored.flatMap((note) => (note.sent === undefined ? [] : [[note.id, note.sent]])));
+      }
+      restoredRef.current = true;
+    }
+
+    const unregister = registerDayWindow(ownerPubkey, dateString, {
+      isRestored: () => restoredRef.current,
+      getDraft: () => windowRef.current.getDraft(),
+      onSaved: (event, content, sent) => windowRef.current.onSaved(event, content, sent),
+    });
+    return () => {
+      unregister();
+      keepUnsavedDay(ownerPubkey, dateString, windowRef.current.getDraft());
+    };
+  }, [open, ownerPubkey, day?.dateString]);
+
+  // When the window closes or moves to another day or account, the day it
+  // saved becomes the loaded copy, so reopening shows it. Not sooner: the query
+  // feeds the open editor.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      if (savedInWindowRef.current) cacheSavedDay(queryClient, savedInWindowRef.current);
+      savedInWindowRef.current = null;
+    };
+  }, [open, day?.dateString, ownerPubkey, queryClient]);
   useEffect(() => {
     if (!open) {
       seededKeyRef.current = null;
       return;
     }
+    // This window holds unsaved writing; the loaded copy must not replace it.
+    if (restoredRef.current || (ownerPubkey && day && getUnsavedDay(ownerPubkey, day.dateString))) return;
 
     // Keep any guest draft intact while sign-in discovers the saved day. Do
     // not seed a placeholder for an unknown signed-in day, or later treat it
@@ -337,6 +529,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       // re-firing; the locked UI + disabled save/share guard the rest.
       setNotes([makeNote('', 'draft')]);
       baseRef.current = toEntryBase(existingEntry);
+      baseIsPrivateRef.current = isEncryptedEntry(existingEntry);
       seededKeyRef.current = key;
       return;
     }
@@ -356,6 +549,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     setNotes(initialNotes);
     savedContentRef.current = joinNotes(seeded);
     baseRef.current = toEntryBase(existingEntry);
+    baseIsPrivateRef.current = isEncryptedEntry(existingEntry);
     seededKeyRef.current = key;
     // Keyed on existingEntry?.id, not the object: a background refetch that
     // returns an identity-changed-but-same entry must not re-fire seeding.
@@ -375,36 +569,58 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     }
   });
 
-  // Toggle is shown when the signer supports NIP-44 — or optimistically for
-  // bunkers ('unknown'), where support is only discoverable by attempting.
-  const canEncrypt = nip44Supported === true || nip44Supported === 'unknown';
-
-  // Seed the privacy toggle: an existing entry dictates its own state;
-  // otherwise the last-used choice, defaulting Private only when support is
-  // confirmed (bunker-'unknown' defaults Public until proven). When the
-  // signer can't encrypt at all, force Public even for an entry that is
-  // currently encrypted — the toggle is hidden in that state, and seeding
-  // Private would trap the user in fail-closed saves with no way out.
+  // The starting visibility is decided once per open day and account, as soon
+  // as it's known whether the day has an entry: an entry keeps its own
+  // visibility, a new one starts on the person's stored choice, and on Private
+  // when no choice is known (none made, or settings not fetched or unlocked
+  // yet). Until then the control is hidden and saving is blocked.
+  //
+  // After that, only a tap may turn Private into Public: not settings that load
+  // late, not a save that proves the signer can encrypt, not a signer that
+  // turns out unable to. The other direction is allowed, because it can't
+  // expose anything: a private version of the day, or a stored Private choice,
+  // may still arrive after opening.
+  const entrySettled = !entryQueryPending && !entryQueryFailed && !entryQuery.isFetching;
   useEffect(() => {
-    if (!open) return;
-
-    if (!user || !canEncrypt) {
-      setIsPrivate(false);
-    } else if (existingEntry) {
-      setIsPrivate(isEncryptedEntry(existingEntry));
-    } else {
-      setIsPrivate(privacyDefaultRef.current ?? (nip44Supported === true));
+    if (!visibilitySession) {
+      visibilityRef.current = null;
+      return;
     }
-  }, [open, day, existingEntry, user, canEncrypt, nip44Supported]);
 
-  // One-time hint when the signer can't encrypt at all.
+    if (visibilityRef.current?.session !== visibilitySession) {
+      if (!entrySettled) return;
+      visibilityRef.current = {
+        session: visibilitySession,
+        entryIds: new Set(existingEntry ? [existingEntry.id] : []),
+      };
+      setVisibility({
+        isPrivate: existingEntry ? isEncryptedEntry(existingEntry) : privacyDefault ?? true,
+        chosen: false,
+      });
+      return;
+    }
+
+    const { entryIds } = visibilityRef.current;
+    if (existingEntry && !entryIds.has(existingEntry.id)) {
+      // A version this window hasn't seen. A tap was about the earlier one.
+      entryIds.add(existingEntry.id);
+      if (isEncryptedEntry(existingEntry)) setVisibility({ isPrivate: true, chosen: false });
+      return;
+    }
+    if (entryIds.size === 0 && privacyDefault === true) {
+      setVisibility((prev) => (prev.chosen ? prev : { isPrivate: true, chosen: false }));
+    }
+  }, [visibilitySession, entrySettled, existingEntry, privacyDefault]);
+
+  // One-time hint when the signer can't encrypt at all. It says entries are
+  // saved publicly, so it waits until this one is set to Public.
   useEffect(() => {
-    if (open && user && nip44Supported === false && !day?.isPast) {
+    if (open && user && nip44Supported === false && !isPrivate && !day?.isPast) {
       setShowNip44Hint(takeNip44HintSlot(user.pubkey));
     } else {
       setShowNip44Hint(false);
     }
-  }, [open, user, nip44Supported, day]);
+  }, [open, user, nip44Supported, isPrivate, day]);
 
   if (!day) return null;
 
@@ -412,7 +628,9 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   const quote = getDailyWisdom(day.date);
   const wisdom = getWisdomForDate(day.date);
   const affirmation = getAffirmationForDay(day.dayOfYear, year);
-  const isPastDay = day.isPast;
+  // Past days are read-only, except to finish a save started before midnight:
+  // until that writing is saved or cleared, its day stays editable.
+  const isPastDay = day.isPast && !hasUnsaved;
 
   // Editing an existing entry: the editor mustn't accept a save until the entry
   // has been decrypted and seeded. While decrypting we show a loading state;
@@ -460,41 +678,20 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     );
   };
 
-  // After a successful publish the editor matches what's on relays: show every
-  // saved note as a published card. Publishing doesn't invalidate the entry
-  // query, so we flip optimistically and advance the seed latch to the new
-  // event id (a later refetch with that id then won't re-seed).
-  const markEntryPublished = (savedEvent: NostrEvent, savedContent: string, hasNewWriting: boolean) => {
-    const newEventId = savedEvent.id;
-    // What we just published is now the version the next save builds on.
-    baseRef.current = toEntryBase(savedEvent);
-    if (user) {
-      linkWisdomReflection(user.pubkey, day.dateString, newEventId,
-        wisdomContexts.map((item) => item.wisdom.id), hasNewWriting);
-    }
-    savedContentRef.current = normalizeNotes(savedContent);
-    const published = splitNotes(savedContent).map((text) =>
-      makeNote(text, 'published')
-    );
-    setNotes(published.length > 0 ? published : [makeNote('', 'draft')]);
-    seededKeyRef.current = `${day.dateString}:${newEventId}`;
-  };
-
   // Optimistically insert the just-saved event into the entries-LIST cache so
   // useStreaks, the calendar dot, the heatmap, and milestone detection refresh
   // instantly — without an invalidate/refetch (which could return the pre-save
   // event mid-propagation and reseed stale content). Only the list cache is
-  // touched, never ['gratitude-entry', …]: that single-entry query feeds the
-  // editor, and for a Private save its ciphertext would trigger a re-decrypt.
+  // touched here: the single-entry query ['gratitude-entry', …] feeds the open
+  // editor, so it gets the save when the window closes (see `cacheSavedDay`).
   // dedupeEntriesByDTag enforces the same latest-created_at-wins invariant the
   // hooks use, so a stale same-day duplicate can never win.
   // NOTE: this list cache is a presence/metadata source and MAY hold ciphertext
   // (Private entries) — consumers must read content via useDecryptedEntry,
   // never event.content directly.
   const cacheSavedEntry = (event: NostrEvent) => {
-    if (!user) return;
     queryClient.setQueryData<NostrEvent[]>(
-      ['gratitude-entries', user.pubkey],
+      ['gratitude-entries', event.pubkey],
       (prev) => dedupeEntriesByDTag([...(prev ?? []), event])
     );
   };
@@ -557,17 +754,24 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     }
   };
 
-  const describeEncryptError = (error: unknown): string => {
-    // Always reassure: a fail-closed save keeps the editor open with every note
-    // intact, so the user can retry or switch to Public without retyping.
-    const reassure = 'Nothing was saved. Your notes are still here.';
+  // Encryption failed, so nothing is sent: the person chose Private.
+  const describeEncryptError = (error: unknown): SaveFailure => {
+    const failure = { title: 'Could not encrypt your entry', variant: 'destructive' } as const;
     if (error instanceof Nip44UnsupportedError) {
-      return `Your signer doesn't support NIP-44 encryption. ${reassure} Switch to Public to save with this signer.`;
+      return {
+        ...failure,
+        reason: "Your signer doesn't support NIP-44 encryption.",
+        advice: 'Switch to Public to save with this signer.',
+      };
     }
     if (error instanceof EncryptTimeoutError) {
-      return `Your signer did not respond in time. ${reassure} Try again or switch to Public.`;
+      return {
+        ...failure,
+        reason: 'Your signer did not respond in time.',
+        advice: 'Try again or switch to Public.',
+      };
     }
-    return `Encryption failed: ${error instanceof Error ? error.message : 'unknown error'}. ${reassure}`;
+    return { ...failure, reason: `Encryption failed: ${error instanceof Error ? error.message : 'unknown error'}.` };
   };
 
   /**
@@ -575,15 +779,15 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
    * save undiagnosable: the app knows why it failed and the user has no way to
    * find out.
    */
-  const describeSaveError = (error: unknown): string => {
-    const kept = 'Nothing was saved. Your notes are still here.';
-
+  const describePublishError = (error: unknown): SaveFailure => {
+    const failure = { title: 'Failed to save', variant: 'destructive' } as const;
+    if (error instanceof RelayAccountChangedError) return ACCOUNT_CHANGED;
     if (error instanceof SignerTimeoutError) {
-      return `Your signer did not respond. ${kept} Check your signer app and try again.`;
+      return { ...failure, reason: 'Your signer did not respond.', advice: 'Check your signer app and try again.' };
     }
-
-    if (error instanceof RelayAccountChangedError) return ACCOUNT_CHANGED_NOT_SAVED;
-    if (error instanceof RelayListUnresolvedError) return `${kept} ${RELAYS_DID_NOT_ANSWER}`;
+    if (error instanceof RelayListUnresolvedError) {
+      return { ...failure, reason: RELAYS_DID_NOT_ANSWER, advice: CHECK_CONNECTION, reasonLast: true };
+    }
 
     // Publishing uses Promise.any across relays, so this only happens when
     // EVERY relay rejected.
@@ -591,13 +795,62 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       const reason = error.errors
         .map((e) => (e instanceof Error ? e.message : String(e)))
         .find((m) => m && m.length > 0);
-      return `No relay accepted the entry${reason ? ` (${reason})` : ''}. ${kept} Check your relays and try again.`;
+      return {
+        ...failure,
+        reason: `No relay accepted the entry${reason ? ` (${reason})` : ''}.`,
+        advice: 'Check your relays and try again.',
+      };
     }
 
     const message = error instanceof Error ? error.message : String(error ?? '');
     // Signer rejections surface here — "user rejected", an ungranted event
     // kind — which is exactly what needs to reach the user.
-    return message ? `${message}. ${kept}` : `${kept} Please try again.`;
+    return message ? { ...failure, reason: `${message}.` } : { ...failure, advice: 'Please try again.' };
+  };
+
+  /** Say why a save stopped, and where the writing is now (copy: Prep). */
+  const reportSaveFailure = (
+    { kind, title, variant, reason, advice, reasonLast }: SaveFailure,
+    { isOpen, comesBack }: SaveEnd
+  ) => {
+    const lateTitle = `Your writing for ${formatDisplayDate(day.date)} wasn't saved`;
+    if (kind === 'account') {
+      toast({
+        title: lateTitle,
+        description: 'The signed-in account changed before the save finished, so your writing is no longer on this page.',
+        variant: 'destructive',
+      });
+    } else if (!isOpen) {
+      const [cause, where, next] =
+        kind === 'conflict'
+          ? [
+              'This day changed on another device.',
+              'Your writing is only on this page for now.',
+              'Reopen that day and copy anything you want to keep, then reload the page to see the latest version.',
+            ]
+          : [
+              reason,
+              "It's only on this page for now.",
+              'Reopen that day and save again before you reload or close this page.',
+            ];
+      // The calendar only lists this year, so after New Year the day is gone.
+      const canReopen = day.date.getFullYear() === new Date().getFullYear();
+      toast({
+        title: lateTitle,
+        description: [cause, comesBack && where, comesBack && canReopen && next].filter(Boolean).join(' '),
+        variant: 'destructive',
+      });
+    } else if (kind === 'conflict') {
+      const then = comesBack ? 'reload the page' : 'close and reopen this day';
+      toast({
+        title,
+        description: `${NOTHING_SAVED} To see the latest version, copy anything you want to keep, then ${then}.`,
+        variant,
+      });
+    } else {
+      const parts = reasonLast ? [NOTHING_SAVED, reason, advice] : [reason, NOTHING_SAVED, advice];
+      toast({ title, description: parts.filter(Boolean).join(' '), variant });
+    }
   };
 
   /**
@@ -616,55 +869,108 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   };
 
   /**
-   * Date the save after the newest version of the day. Returns null (with a
-   * toast, editor untouched) when that version is dated too far ahead. Call it
-   * after encryption, right before publishing.
+   * Store the visibility the person tapped as their default for new entries. A
+   * starting value they never touched isn't stored: it could replace a choice
+   * we haven't been able to read. An earlier Private still waiting to reach
+   * relays is sent again with this save. A waiting Public isn't: older versions
+   * could leave one behind without a tap, and it would replace a stored Private.
    */
-  const dateForSave = (newestAt: number | undefined): number | null => {
-    try {
-      return nextEntryCreatedAt(newestAt);
-    } catch {
-      toast({
-        title: "Couldn't save right now",
-        description: `Nothing was saved. Your notes are still here. ${DATE_TOO_FAR_AHEAD}`,
-      });
-      return null;
-    }
+  const rememberVisibilityChoice = () => {
+    if (!user) return;
+    if (visibility.chosen) updateAppSettings({ privacyDefault: isPrivate });
+    else if (readPendingPrivacy(user.pubkey)) updateAppSettings({ privacyDefault: true });
   };
 
   /**
-   * Base-version check: re-read this day from relays and make sure nobody
-   * saved or deleted it since this editor loaded it. Returns the day's newest
-   * known date, which the save must be dated after, or null (with a toast,
-   * editor untouched) when it changed elsewhere or when too few relays answered
-   * to know. Never publishes.
+   * Save the whole day as it is in the window now. Returns the saved event, or
+   * null after saying why nothing was saved.
+   *
+   * The window can close, or move to another day, while this runs. So from
+   * here on it works only with what it captured at the start, and reaches the
+   * window only through `daySaves`, which knows whether this day is open.
    */
-  const confirmBaseUnchanged = async (): Promise<{ newestAt: number | undefined } | null> => {
-    if (!user || !day) return null;
-    const kept = 'Nothing was saved. Your notes are still here.';
-    setIsCheckingBase(true);
+  const saveDay = async (): Promise<NostrEvent | null> => {
+    if (!user) return null;
+    const { pubkey } = user;
+    const { dateString } = day;
+    const draft = getDraft();
+    const content = joinedNotes;
+    // Merely entering Edit mode, or normalizing whitespace, isn't new writing.
+    const hasNewWriting = normalizeNotes(content) !== draft.baseContent;
+    const contextIds = wisdomContexts.map((item) => item.wisdom.id);
+
+    const save = startDaySave(pubkey, dateString, draft);
+    if (!save) return null; // the last one is still running
+    savingNotesRef.current = new Map(notes.map((note, i) => [note.id, i]));
+
+    let event: NostrEvent;
     try {
-      const { status, newestAt } = await checkEntryBase(user.pubkey, day.dateString, baseRef.current);
-      if (status === 'ok') return { newestAt };
-      markCachedDayStale(user.pubkey);
-      toast({
-        title: 'This day changed on another device',
-        description: `${kept} To see the latest version, copy anything you want to keep, then close and reopen this day.`,
-        variant: 'destructive',
-      });
-      return null;
-    } catch (error) {
-      toast({
-        title: "Couldn't save right now",
-        description:
+      // Re-read the day and make sure nobody saved or deleted it since this
+      // writing started. Too few relays answering means we don't know.
+      const { status, newestAt } = await checkEntryBase(pubkey, dateString, draft.base).catch((error) => {
+        throw new SaveStopped(
           error instanceof RelayAccountChangedError
-            ? ACCOUNT_CHANGED_NOT_SAVED
-            : `${kept} ${RELAYS_DID_NOT_ANSWER}`,
+            ? ACCOUNT_CHANGED
+            : { title: "Couldn't save right now", reason: RELAYS_DID_NOT_ANSWER, advice: CHECK_CONNECTION, reasonLast: true }
+        );
       });
+      if (status !== 'ok') {
+        markCachedDayStale(pubkey);
+        throw new SaveStopped({
+          kind: 'conflict',
+          title: 'This day changed on another device',
+          variant: 'destructive',
+        });
+      }
+
+      const entryEvent = await buildEntryEvent().catch((error) => {
+        throw new SaveStopped(describeEncryptError(error));
+      });
+
+      // Date it after the newest version of the day, measured now that
+      // encryption is done and it is about to be signed.
+      let createdAt: number;
+      try {
+        createdAt = nextEntryCreatedAt(newestAt);
+      } catch {
+        throw new SaveStopped({
+          title: "Couldn't save right now",
+          reason: DATE_TOO_FAR_AHEAD,
+          advice: CHECK_CLOCKS,
+          reasonLast: true,
+        });
+      }
+
+      if (save.isForgotten()) throw new SaveStopped(ACCOUNT_CHANGED);
+      rememberVisibilityChoice();
+
+      event = await createEvent({ ...entryEvent, created_at: createdAt }).catch((error) => {
+        throw new SaveStopped(describePublishError(error));
+      });
+    } catch (error) {
+      const failure = save.isForgotten()
+        ? ACCOUNT_CHANGED
+        : error instanceof SaveStopped
+          ? error.failure
+          : describePublishError(error);
+      const end = save.fail();
+      if (failure.kind === 'account') dropUnsavedDay(pubkey, dateString);
+      reportSaveFailure(failure, end);
       return null;
-    } finally {
-      setIsCheckingBase(false);
     }
+
+    linkWisdomReflection(pubkey, dateString, event.id, contextIds, hasNewWriting);
+    const forgotten = save.isForgotten();
+    const isOpen = save.succeed(event, content);
+    // Instant streak/calendar/heatmap/milestone refresh (no refetch).
+    cacheSavedEntry(event);
+    if (forgotten) {
+      // The account changed: don't put its text back in memory.
+      markCachedDayStale(pubkey);
+      return null;
+    }
+    if (!isOpen) cacheSavedDay(queryClient, { dateString, event, content });
+    return event;
   };
 
   const handleSave = async () => {
@@ -686,55 +992,12 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
       return;
     }
 
-    // Capture actual content changes before async encryption/publishing. Merely
-    // entering Edit mode, or normalizing whitespace, isn't new reflection text.
-    const hasNewWriting = normalizeNotes(joinedNotes) !== savedContentRef.current;
-
-    const base = await confirmBaseUnchanged();
-    if (!base) return;
-
-    let entryEvent;
-    try {
-      entryEvent = await buildEntryEvent();
-    } catch (error) {
-      // Fail closed: the user chose Private; plaintext must never go out.
-      toast({
-        title: 'Could not encrypt your entry',
-        description: describeEncryptError(error),
-        variant: 'destructive',
-      });
-      return;
-    }
-
-    const createdAt = dateForSave(base.newestAt);
-    if (createdAt === null) return;
-
-    updateAppSettings({ privacyDefault: isPrivate });
-
-    // The plaintext we just committed (used to reflect published cards even for
-    // a Private save, where the event content is ciphertext).
-    const savedContent = joinedNotes;
-
-    createEvent({ ...entryEvent, created_at: createdAt }, {
-      onSuccess: (data) => {
-        toast({
-          title: isPrivate ? 'Private reflection saved 🔒' : 'Reflection saved! ✨',
-          description: isPrivate
-            ? 'Encrypted so only you can read it.'
-            : 'Your reflection has been saved.',
-        });
-        // Whole entry is now committed — every note becomes a published card.
-        markEntryPublished(data, savedContent, hasNewWriting);
-        // Instant streak/calendar/heatmap/milestone refresh (no refetch).
-        cacheSavedEntry(data);
-      },
-      onError: (error) => {
-        toast({
-          title: 'Failed to save',
-          description: describeSaveError(error),
-          variant: 'destructive',
-        });
-      },
+    if (!(await saveDay())) return;
+    toast({
+      title: isPrivate ? 'Private reflection saved 🔒' : 'Reflection saved! ✨',
+      description: isPrivate
+        ? 'Encrypted so only you can read it.'
+        : 'Your reflection has been saved.',
     });
   };
 
@@ -758,53 +1021,24 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     // Share posts all of the day's notes (blank-line separated) — NoteContent
     // renders them as paragraphs in the feed and other clients.
     const trimmedText = joinedNotes;
-    const hasNewWriting = normalizeNotes(trimmedText) !== savedContentRef.current;
-
-    const base = await confirmBaseUnchanged();
-    if (!base) return;
 
     // First, save as kind 36669 (encrypted when Private is selected — the
     // kind 1 note below still shares the plaintext by explicit user action).
-    let entryEvent;
-    try {
-      entryEvent = await buildEntryEvent();
-    } catch (error) {
-      // Fail closed: no journal save, no public note.
-      toast({
-        title: 'Could not encrypt your entry',
-        description: describeEncryptError(error),
-        variant: 'destructive',
-      });
-      return;
-    }
+    // No journal save, no public note.
+    if (!(await saveDay())) return;
 
-    const createdAt = dateForSave(base.newestAt);
-    if (createdAt === null) return;
+    // After saving kind 36669, post as kind 1 note
+    // Rotate through day emojis based on day number
+    const dayEmojis = ["☀️", "🌿", "🌅", "🌞", "🌻", "⭐️"];
+    const dayEmoji = dayEmojis[(day.dayOfYear - 1) % dayEmojis.length];
 
-    updateAppSettings({ privacyDefault: isPrivate });
+    // Each note gets its own 🙏 prefix (not just the first).
+    const notesBlock = splitNotes(trimmedText)
+      .map((note) => `🙏 ${note}`)
+      .join('\n\n');
 
-    createEvent(
-      { ...entryEvent, created_at: createdAt },
-      {
-        onSuccess: (data) => {
-          // The journal entry is committed — reflect published cards now (the
-          // separate kind 1 share below doesn't affect the entry's state).
-          markEntryPublished(data, trimmedText, hasNewWriting);
-          // Instant streak/calendar/heatmap/milestone refresh (no refetch).
-          cacheSavedEntry(data);
-
-          // After saving kind 36669, post as kind 1 note
-          // Rotate through day emojis based on day number
-          const dayEmojis = ["☀️", "🌿", "🌅", "🌞", "🌻", "⭐️"];
-          const dayEmoji = dayEmojis[(day.dayOfYear - 1) % dayEmojis.length];
-
-          // Each note gets its own 🙏 prefix (not just the first).
-          const notesBlock = splitNotes(trimmedText)
-            .map((note) => `🙏 ${note}`)
-            .join('\n\n');
-
-          // Format the content for the kind 1 note
-          const noteContent = `Day ${day.dayOfYear} ${dayEmoji}
+    // Format the content for the kind 1 note
+    const noteContent = `Day ${day.dayOfYear} ${dayEmoji}
 
 ✨ ${wisdom?.provenance?.wording === 'adaptation' ? quote.text : `"${quote.text}"`}
 — ${wisdom?.provenance?.wording === 'adaptation' ? 'After ' : ''}${quote.author}
@@ -815,44 +1049,34 @@ ${notesBlock}
 
 https://gratefulday.space`;
 
-          // Extract mentioned pubkeys and add p tags for proper mention parsing
-          const mentionedPubkeys = extractMentionedPubkeys(trimmedText);
-          const tags: string[][] = [
-            ['t', 'gratefulday'],
-            ['t', 'gratefuldayspace'],
-            ['d', day.dateString],
-            ['day', String(day.dayOfYear)],
-            // Add p tags for each mentioned user (required by NIP-27)
-            ...mentionedPubkeys.map(pubkey => ['p', pubkey] as [string, string]),
-          ];
+    // Extract mentioned pubkeys and add p tags for proper mention parsing
+    const mentionedPubkeys = extractMentionedPubkeys(trimmedText);
+    const tags: string[][] = [
+      ['t', 'gratefulday'],
+      ['t', 'gratefuldayspace'],
+      ['d', day.dateString],
+      ['day', String(day.dayOfYear)],
+      // Add p tags for each mentioned user (required by NIP-27)
+      ...mentionedPubkeys.map(pubkey => ['p', pubkey] as [string, string]),
+    ];
 
-          publishNote(
-            {
-              kind: 1,
-              content: noteContent,
-              tags,
-            },
-            {
-              onSuccess: () => {
-                toast({
-                  title: 'Shared to Nostr! 🌟',
-                  description: 'Your reflection has been saved and posted to gratefulday.space.',
-                });
-              },
-              onError: (error) => {
-                toast({
-                  title: 'Saved but failed to share',
-                  description: error.message || 'Your reflection was saved but could not be posted.',
-                  variant: 'destructive',
-                });
-              },
-            }
-          );
+    publishNote(
+      {
+        kind: 1,
+        content: noteContent,
+        tags,
+      },
+      {
+        onSuccess: () => {
+          toast({
+            title: 'Shared to Nostr! 🌟',
+            description: 'Your reflection has been saved and posted to gratefulday.space.',
+          });
         },
         onError: (error) => {
           toast({
-            title: 'Failed to save',
-            description: describeSaveError(error),
+            title: 'Saved but failed to share',
+            description: error.message || 'Your reflection was saved but could not be posted.',
             variant: 'destructive',
           });
         },
@@ -932,6 +1156,8 @@ https://gratefulday.space`;
 
     deleteEntry({ entry: existingEntry, base }, {
       onSuccess: () => {
+        if (savedInWindowRef.current?.dateString === day.dateString) savedInWindowRef.current = null;
+        dropUnsavedDay(user.pubkey, day.dateString);
         toast({
           title: 'Deletion requested',
           description:
@@ -953,7 +1179,7 @@ https://gratefulday.space`;
       <AlertDialogTrigger asChild>
         <Button
           variant="ghost"
-          disabled={isDeleting || isCheckingBase || isEncrypting || isPending}
+          disabled={isDeleting || isSaving}
           className="text-destructive hover:text-destructive hover:bg-destructive/10"
         >
           {isDeleting ? (
@@ -1182,6 +1408,11 @@ https://gratefulday.space`;
                       {filledNoteCount > 1 && `${filledNoteCount} moments · `}
                       {joinedNotes.length} characters
                     </p>
+                    {isSaving && restoredRef.current && (
+                      <p role="status" className="text-sm text-muted-foreground">
+                        Still saving what you wrote earlier. If you add anything now, save again when this finishes.
+                      </p>
+                    )}
                   </>
                 )}
               </div>
@@ -1191,7 +1422,10 @@ https://gratefulday.space`;
                 with the save action, never beside an individual note. */}
             {!isPastDay && !blockSaveShare && (
               <div className="space-y-2">
-                {user && canEncrypt && (
+                {/* Shown even when the signer can't encrypt: a Private save
+                    then stops and says to switch to Public, so the person
+                    needs the control to do it. */}
+                {user && (
                   <div className="rounded-lg border border-border/60 bg-muted/30 p-3 flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
                       <p className="text-sm font-medium text-foreground">
@@ -1206,7 +1440,7 @@ https://gratefulday.space`;
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => setIsPrivate((p) => !p)}
+                      onClick={() => setVisibility({ isPrivate: !isPrivate, chosen: true })}
                       aria-pressed={isPrivate}
                       aria-label={isPrivate ? 'Visibility: Private' : 'Visibility: Public'}
                       className="gap-1.5 h-8 shrink-0"
@@ -1264,10 +1498,10 @@ https://gratefulday.space`;
                 </Button>
                 <Button
                   onClick={handleSave}
-                  disabled={isDeleting || isCheckingBase || isEncrypting || isPending || isPublishingNote || blockSaveShare || !hasContent}
+                  disabled={isDeleting || isSaving || isPublishingNote || blockSaveShare || !hasContent}
                   className="min-w-[100px] order-1 sm:order-2"
                 >
-                  {isCheckingBase || isEncrypting || isPending ? (
+                  {isSaving ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                       {isEncrypting ? 'Encrypting…' : 'Saving entry…'}
@@ -1281,14 +1515,14 @@ https://gratefulday.space`;
                 </Button>
                 <Button
                   onClick={handleShareClick}
-                  disabled={isDeleting || isCheckingBase || isEncrypting || isPending || isPublishingNote || blockSaveShare || !hasContent}
+                  disabled={isDeleting || isSaving || isPublishingNote || blockSaveShare || !hasContent}
                   variant="default"
                   className="bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-600 order-3"
                 >
-                  {isCheckingBase || isEncrypting || isPending || isPublishingNote ? (
+                  {isSaving || isPublishingNote ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      {isEncrypting ? 'Encrypting…' : isCheckingBase || isPending ? 'Saving...' : 'Sharing...'}
+                      {isEncrypting ? 'Encrypting…' : isSaving ? 'Saving...' : 'Sharing...'}
                     </>
                   ) : (
                     <>

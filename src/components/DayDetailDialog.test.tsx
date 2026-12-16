@@ -32,7 +32,11 @@ const invalidateQueries = vi.fn();
 
 vi.mock('@tanstack/react-query', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-query')>();
-  return { ...actual, useQueryClient: () => ({ setQueryData, invalidateQueries }) };
+  // One object for every render, like the real client.
+  let client: object | undefined;
+  const useQueryClient = () =>
+    (client ??= { setQueryData, invalidateQueries, getQueryData: () => undefined, getQueryState: () => undefined });
+  return { ...actual, useQueryClient };
 });
 
 vi.mock('@/hooks/useDecryptedEntry', () => ({
@@ -49,13 +53,22 @@ vi.mock('@/hooks/useNip44Support', () => ({
   cacheNip44Support: vi.fn(),
 }));
 vi.mock('@/hooks/useNostrPublish', () => ({
-  useNostrPublish: () => ({ mutate: publish, isPending: false }),
+  // A day is saved through mutateAsync; the spy gets its outcome as callbacks.
+  useNostrPublish: () => ({
+    mutate: publish,
+    mutateAsync: (event: unknown) =>
+      new Promise((onSuccess, onError) => publish(event, { onSuccess, onError })),
+    isPending: false,
+  }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
 const updateAppSettings = vi.fn();
+// These suites are about saving, not visibility (that's
+// DayDetailDialog.visibility.test.tsx): the person has chosen Public before.
+let privacyDefault: boolean | undefined = false;
 vi.mock('@/hooks/useAppSettings', () => ({
   useAppSettings: () => ({
-    settings: { celebratedMilestones: [] },
+    settings: { privacyDefault, celebratedMilestones: [] },
     updateSettings: updateAppSettings,
     isLoading: false,
   }),
@@ -97,6 +110,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDaySaves } from '@/lib/daySaves';
 
 const TODAY: DayInfo = {
   dayOfYear: 164,
@@ -123,6 +137,8 @@ const encryptedEntry: NostrEvent = {
   ],
 };
 
+beforeEach(() => resetDaySaves());
+
 describe('DayDetailDialog — wisdom context', () => {
   const wisdom = DAILY_WISDOM[0];
   const wisdomDay = { ...TODAY, dayOfYear: 255, date: new Date(2026, 8, 12), dateString: '2026-09-12' };
@@ -130,6 +146,7 @@ describe('DayDetailDialog — wisdom context', () => {
     localStorage.clear();
     vi.clearAllMocks();
     publish.mockReset();
+    privacyDefault = false;
     mockUser.mockReturnValue({ user: { pubkey: 'pk-self', method: 'extension', signer: {} } });
     mockNip44.mockReturnValue({ supported: false });
     mockExistingEntry.mockReturnValue({ data: null });
@@ -148,12 +165,12 @@ describe('DayDetailDialog — wisdom context', () => {
     expect(event.content).toBe('I took time to listen.');
     expect(event.tags.some(([name]: string[]) => name === 'wisdom')).toBe(false);
     expect(getWisdomHistory('pk-self')[0].reflection).toBeUndefined();
-    act(() => callbacks.onError(new Error('offline')));
+    await act(async () => callbacks.onError(new Error('offline')));
     expect(getWisdomHistory('pk-self')[0].reflection).toBeUndefined();
     expect(screen.getByTestId('editor')).toHaveValue('I took time to listen.');
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(2));
-    act(() => publish.mock.calls[1][1].onSuccess({ ...event, id: 'saved', pubkey: 'pk-self', created_at: 100 }));
+    await act(async () => publish.mock.calls[1][1].onSuccess({ ...event, id: 'saved', pubkey: 'pk-self', created_at: 100 }));
     expect(getWisdomHistory('pk-self')[0].reflection?.eventId).toBe('saved');
     expect(localStorage.getItem('gratefulday:wisdom:v1:pk-self')).not.toContain('I took time to listen.');
   });
@@ -227,7 +244,7 @@ describe('DayDetailDialog — wisdom context', () => {
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
     const [event, callbacks] = publish.mock.calls[0];
     expect(event.content).toBe('Saved before this visit\n\nMy new writing');
-    act(() => callbacks.onSuccess({ ...event, id: 'new-save', pubkey: 'pk-self', created_at: 1_800_000_000 }));
+    await act(async () => callbacks.onSuccess({ ...event, id: 'new-save', pubkey: 'pk-self', created_at: 1_800_000_000 }));
     expect(screen.getByText('Saved before this visit')).toBeVisible();
     expect(screen.getByText('My new writing')).toBeVisible();
     expect(getWisdomHistory('pk-self')[0].reflection?.eventId).toBe('new-save');
@@ -243,7 +260,7 @@ describe('DayDetailDialog — wisdom context', () => {
     fireEvent.click(screen.getByRole('button', { name: new RegExp(action, 'i') }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
     const [event, callbacks] = publish.mock.calls[0];
-    act(() => callbacks.onSuccess({ ...event, id: 'unchanged-save', pubkey: 'pk-self', created_at: 1_800_000_000 }));
+    await act(async () => callbacks.onSuccess({ ...event, id: 'unchanged-save', pubkey: 'pk-self', created_at: 1_800_000_000 }));
     expect(getWisdomHistory('pk-self')[0].reflection).toBeUndefined();
 
     publish.mockClear();
@@ -252,7 +269,7 @@ describe('DayDetailDialog — wisdom context', () => {
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
     const [changedEvent, changedCallbacks] = publish.mock.calls[0];
-    act(() => changedCallbacks.onSuccess({ ...changedEvent, id: 'changed-save', pubkey: 'pk-self', created_at: 1_800_000_001 }));
+    await act(async () => changedCallbacks.onSuccess({ ...changedEvent, id: 'changed-save', pubkey: 'pk-self', created_at: 1_800_000_001 }));
     expect(getWisdomHistory('pk-self')[0].reflection?.eventId).toBe('changed-save');
   });
 
@@ -263,12 +280,12 @@ describe('DayDetailDialog — wisdom context', () => {
     fireEvent.change(screen.getByTestId('editor'), { target: { value: 'Already written today' } });
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
-    act(() => publish.mock.calls[0][1].onSuccess({ ...publish.mock.calls[0][0], id: 'first-save', pubkey: 'local-save-account', created_at: 1_800_000_000 }));
+    await act(async () => publish.mock.calls[0][1].onSuccess({ ...publish.mock.calls[0][0], id: 'first-save', pubkey: 'local-save-account', created_at: 1_800_000_000 }));
     act(() => recordWisdomInteraction('local-save-account', wisdom, wisdomDay.dateString, 'added'));
     fireEvent.click(screen.getByRole('button', { name: /edit this moment/i }));
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(2));
-    act(() => publish.mock.calls[1][1].onSuccess({ ...publish.mock.calls[1][0], id: 'second-save', pubkey: 'local-save-account', created_at: 1_800_000_001 }));
+    await act(async () => publish.mock.calls[1][1].onSuccess({ ...publish.mock.calls[1][0], id: 'second-save', pubkey: 'local-save-account', created_at: 1_800_000_001 }));
     expect(getWisdomHistory('local-save-account')[0].reflection).toBeUndefined();
   });
 
@@ -308,6 +325,7 @@ describe('DayDetailDialog — wisdom context', () => {
     const encrypt = vi.fn().mockResolvedValue('CIPHERTEXT');
     mockUser.mockReturnValue({ user: { pubkey: 'pk-self', method: 'extension', signer: { nip44: { encrypt } } } });
     mockNip44.mockReturnValue({ supported: true });
+    privacyDefault = true;
     render(<DayDetailDialog day={wisdomDay} open onOpenChange={() => {}} />);
     fireEvent.change(screen.getByTestId('editor'), { target: { value: 'My private response' } });
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
@@ -317,7 +335,7 @@ describe('DayDetailDialog — wisdom context', () => {
     expect(event.content).toBe('CIPHERTEXT');
     expect(event.tags).toContainEqual(['encrypted', 'nip44']);
     expect(JSON.stringify(event.tags)).not.toMatch(/patience|gracian|My private response/);
-    act(() => callbacks.onSuccess({ ...event, id: 'private-saved', pubkey: 'pk-self', created_at: 100 }));
+    await act(async () => callbacks.onSuccess({ ...event, id: 'private-saved', pubkey: 'pk-self', created_at: 100 }));
     expect(getWisdomHistory('pk-self')[0].reflection?.eventId).toBe('private-saved');
     expect(localStorage.getItem('gratefulday:wisdom:v1:pk-self')).not.toContain('My private response');
   });
@@ -325,8 +343,9 @@ describe('DayDetailDialog — wisdom context', () => {
 
 describe('DayDetailDialog — decrypt-failure data-loss guard', () => {
   beforeEach(() => {
+    privacyDefault = false;
     vi.clearAllMocks();
-    // Defaults: logged-in, signer without NIP-44 (toggle hidden, Public).
+    // Defaults: logged-in, signer without NIP-44; Public chosen before.
     mockUser.mockReturnValue({
       user: { pubkey: 'pk-self', method: 'extension', signer: {} },
     });
@@ -552,7 +571,8 @@ describe('DayDetailDialog — decrypt-failure data-loss guard', () => {
     expect(result).toHaveLength(1);
     expect(result[0].tags.find(([n]) => n === 'd')?.[1]).toBe('2026-06-13');
 
-    // No single-entry cache write (would re-decrypt a Private save) and no refetch.
+    // No single-entry cache write while the window is open (it feeds the editor)
+    // and no refetch.
     expect(
       setQueryData.mock.calls.some(([key]) => key?.[0] === 'gratitude-entry')
     ).toBe(false);
@@ -846,7 +866,7 @@ describe('DayDetailDialog — base-version check before save', () => {
     await waitFor(() =>
       expect(toast).toHaveBeenCalledWith(
         expect.objectContaining({
-          description: 'Nothing was saved, because the signed-in account changed. Your notes are still here.',
+          description: 'The signed-in account changed before the save finished, so your writing is no longer on this page.',
         })
       )
     );
@@ -866,8 +886,8 @@ describe('DayDetailDialog — base-version check before save', () => {
       await waitFor(() =>
         expect(toast).toHaveBeenCalledWith(
           expect.objectContaining({
-            title: 'Failed to save',
-            description: 'Nothing was saved, because the signed-in account changed. Your notes are still here.',
+            title: expect.stringMatching(/^Your writing for .+ wasn't saved$/),
+            description: 'The signed-in account changed before the save finished, so your writing is no longer on this page.',
           })
         )
       );

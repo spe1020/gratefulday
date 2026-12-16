@@ -64,7 +64,8 @@ const nip44 = { supported: false };
 vi.mock('@/hooks/useNip44Support', () => ({ useNip44Support: () => nip44, cacheNip44Support: vi.fn() }));
 const updateSettings = vi.fn();
 vi.mock('@/hooks/useAppSettings', () => ({
-  useAppSettings: () => ({ settings: { celebratedMilestones: [] }, updateSettings, isLoading: false }),
+  // Public chosen before: these tests are about dates, not visibility.
+  useAppSettings: () => ({ settings: { privacyDefault: false, celebratedMilestones: [] }, updateSettings, isLoading: false }),
 }));
 const toast = vi.fn();
 vi.mock('@/hooks/useToast', () => ({ useToast: () => ({ toast }) }));
@@ -78,6 +79,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDaySaves } from '@/lib/daySaves';
 
 const DAY: DayInfo = {
   dayOfYear: 164,
@@ -149,6 +151,7 @@ function expectNothingSent() {
 
 beforeEach(() => {
   localStorage.clear();
+  resetDaySaves();
   vi.clearAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -441,5 +444,171 @@ describe('the check before a delete', () => {
     await pressDelete();
     await toasted(/changed on another device/i);
     expectNothingSent();
+  });
+});
+
+describe('reopening a day after saving it, without a reload', () => {
+  const close = () => act(() => setOpen(false));
+  const reopen = () => act(() => setOpen(true));
+  /** As the calendar does: the day is cleared after closing, then set again. */
+  const reopenLater = () => {
+    act(() => setDay(OTHER));
+    act(() => {
+      setDay(DAY);
+      setOpen(true);
+    });
+  };
+  const addNote = async (text: string) => {
+    fireEvent.click(await screen.findByRole('button', { name: /add another/i }));
+    await write(text);
+  };
+  const saveAndWait = async (total: number) => {
+    await press(/save entry/i);
+    await waitFor(() => expect(sent).toHaveLength(total));
+    await waitFor(() => expect(screen.queryByTestId('editor')).not.toBeInTheDocument());
+  };
+
+  it.each([['right away', reopen], ['after the window has gone', reopenLater]])(
+    'a new day is there %s, and can be saved again',
+    async (_, openAgain) => {
+      open();
+      await write('one');
+      await saveAndWait(1);
+      close();
+      openAgain();
+      expect(await screen.findByText('one')).toBeVisible();
+      await addNote('two');
+      await saveAndWait(2);
+      expect(current()?.content).toBe('one\n\ntwo');
+      close();
+      openAgain();
+      expect(await screen.findByText('two')).toBeVisible();
+    }
+  );
+
+  it('so is what was added to a saved day', async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await addNote('and coffee');
+    await saveAndWait(1);
+    close();
+    reopen();
+    expect(await screen.findByText('and coffee')).toBeVisible();
+    expect(screen.getByText('morning walk')).toBeVisible();
+  });
+
+  it('a private day is there without asking the signer to decrypt the new version', async () => {
+    nip44.supported = true;
+    const base = entry('base', NOW - 1000, 'OLD');
+    stored = [{ ...base, tags: [...base.tags, ['encrypted', 'nip44']] }];
+    open();
+    await addNote('just for me');
+    await saveAndWait(1);
+    expect(sent[0].content).toBe('CIPHERTEXT');
+    close();
+    reopen();
+    expect(await screen.findByText('just for me')).toBeVisible();
+    expect(decrypt).toHaveBeenCalledTimes(1); // the old version, when the day first opened
+  });
+
+  it('a save that finishes after the window closed is there too', async () => {
+    open();
+    await write('one');
+    let release!: () => void;
+    const held = new Promise<void>((r) => (release = r));
+    signEvent.mockImplementationOnce(async (t: object) => {
+      await held;
+      return { ...t, id: `signed-${++nextId}`, pubkey: ME, sig: 'sig' };
+    });
+    await press(/save entry/i);
+    await waitFor(() => expect(signEvent).toHaveBeenCalled());
+    close();
+    await act(async () => release());
+    await toasted(/reflection saved/i);
+    reopenLater();
+    expect(await screen.findByText('one')).toBeVisible();
+  });
+
+  it('a change made on another device is still refused, then shown', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    close();
+    reopen();
+    await screen.findByText('one');
+    stored.push(entry('phone', NOW + 5, 'written on the iPhone'));
+    await addNote('two');
+    await press(/save entry/i);
+    await toasted(/changed on another device/i);
+    expect(sent).toHaveLength(1);
+    close();
+    reopenLater();
+    expect(await screen.findByText('written on the iPhone')).toBeVisible();
+  });
+
+  it('the same when the other device wrote before this window closed', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    stored.push(entry('phone', NOW + 5, 'written on the iPhone'));
+    await addNote('two');
+    await press(/save entry/i);
+    await toasted(/changed on another device/i);
+    expect(sent).toHaveLength(1);
+    close();
+    reopenLater();
+    expect(await screen.findByText('written on the iPhone')).toBeVisible();
+  });
+
+  it('a newer copy that loaded while the window was open is kept', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    stored.push(entry('phone', NOW + 5, 'written on the iPhone'));
+    await act(() => client.refetchQueries({ queryKey: ['gratitude-entry', ME, D] }));
+    close();
+    reopen();
+    expect(await screen.findByText('written on the iPhone')).toBeVisible();
+  });
+
+  it('a day deleted on another device while its window was open stays gone', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    stored.push(deletion(NOW + 5));
+    // As after a reconnect: the open window reads the day again.
+    await act(() => client.refetchQueries({ queryKey: ['gratitude-entry', ME, D] }));
+    close();
+    reopenLater();
+    expect(screen.queryByText('one')).not.toBeInTheDocument();
+    await act(async () => {});
+    expect(screen.queryByText('one')).not.toBeInTheDocument();
+    expect(client.getQueryData(['gratitude-entry', ME, D])).toBeNull();
+  });
+
+  it('a save that relays had not shown yet is read again, not lost', async () => {
+    open();
+    await write('one');
+    await saveAndWait(1);
+    const ours = stored;
+    stored = [];
+    await act(() => client.refetchQueries({ queryKey: ['gratitude-entry', ME, D] }));
+    close();
+    stored = ours;
+    reopenLater();
+    expect(await screen.findByText('one')).toBeVisible();
+  });
+
+  it('a day saved and then deleted in the same window stays deleted', async () => {
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await addNote('and coffee');
+    await saveAndWait(1);
+    await pressDelete();
+    await toasted(/deletion requested/i);
+    reopen();
+    await act(async () => {});
+    expect(screen.queryByText('and coffee')).not.toBeInTheDocument();
+    expect(client.getQueryData(['gratitude-entry', ME, D])).toBeNull();
   });
 });
