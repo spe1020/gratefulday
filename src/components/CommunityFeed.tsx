@@ -44,9 +44,10 @@ export function CommunityFeed() {
   const isError = (journal.isError || tagged.isError) && events.length === 0;
   const isRefetching = journal.isRefetching || tagged.isRefetching;
 
-  const canWidenJournal = journalLimit < JOURNAL_MAX;
+  // After a failed load, the same button tries that load again.
+  const canWidenJournal = journalLimit < JOURNAL_MAX || journal.isError;
   const hasMore = canWidenJournal || tagged.hasNextPage;
-  const isLoadingMore = tagged.isFetchingNextPage;
+  const isLoadingMore = tagged.isFetchingNextPage || journal.isLoadingMore;
 
   const refresh = () => {
     journal.refetch();
@@ -54,7 +55,8 @@ export function CommunityFeed() {
   };
 
   const loadEarlier = () => {
-    if (canWidenJournal) setJournalLimit((n) => Math.min(n + JOURNAL_PAGE, JOURNAL_MAX));
+    if (journal.isError) journal.refetch();
+    else if (canWidenJournal) setJournalLimit((n) => Math.min(n + JOURNAL_PAGE, JOURNAL_MAX));
     if (tagged.hasNextPage) tagged.fetchNextPage();
   };
 
@@ -123,6 +125,11 @@ export function CommunityFeed() {
                 onMute={mutePubkey}
               />
             )
+          )}
+          {journal.isError && (
+            <p className="text-center text-sm text-muted-foreground" role="status">
+              There was a problem reaching the relays.
+            </p>
           )}
           <div className="flex justify-center pt-2">
             {hasMore ? (

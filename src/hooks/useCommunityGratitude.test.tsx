@@ -1,19 +1,31 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { ReactNode } from 'react';
-import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NPool, type NostrEvent, type NostrFilter } from '@nostrify/nostrify';
 
 // Real NPool and hook over simulated relays, so a relay that never answers
 // behaves here as it does live.
-type Relay = { events: NostrEvent[]; ignoresFilters?: boolean };
+type Relay = {
+  events: NostrEvent[];
+  ignoresFilters?: boolean;
+  /** Doesn't answer the first read of the list, only the check after it. */
+  missesList?: boolean;
+  /** Refuses any check request that asks about this author. */
+  refusesAuthor?: string;
+};
 let relays: Record<string, Relay> = {};
 let asked: NostrFilter[] = [];
+/** Every request sent, per relay. */
+let requests: NostrFilter[][] = [];
 
 const matches = (e: NostrEvent, f: NostrFilter) =>
   (!f.kinds || f.kinds.includes(e.kind)) &&
   (!f.authors || f.authors.includes(e.pubkey)) &&
-  (!f['#a'] || e.tags.some(([n, v]) => n === 'a' && f['#a']!.includes(v)));
+  (!f['#a'] || e.tags.some(([n, v]) => n === 'a' && f['#a']!.includes(v))) &&
+  (!f['#d'] || e.tags.some(([n, v]) => n === 'd' && f['#d']!.includes(v))) &&
+  (!f.since || e.created_at >= f.since) &&
+  (!f.until || e.created_at <= f.until);
 
 function makePool() {
   return new NPool({
@@ -21,9 +33,13 @@ function makePool() {
       ({
         async *req(filters: NostrFilter[], opts?: { signal?: AbortSignal }) {
           asked.push(...filters);
+          requests.push(filters);
           const relay = relays[url];
           const lookup = filters[0].kinds?.[0] === 5;
-          if (lookup && deletionsRefused.has(url)) {
+          const refuses =
+            deletionsRefused.has(url) ||
+            (!!relay.refusesAuthor && !!filters[0].authors?.includes(relay.refusesAuthor));
+          if ((lookup && refuses) || (!lookup && relay.missesList)) {
             yield ['CLOSED', 's', 'error: refused'];
             return;
           }
@@ -59,11 +75,32 @@ vi.mock('@/hooks/useAppContext', () => ({
     },
   }),
 }));
+// The feed's other source always has a note, so it never looks empty.
+vi.mock('@/hooks/useTaggedGratitude', () => ({
+  useTaggedGratitude: () => ({
+    data: {
+      pages: [
+        [{ id: 'note', pubkey: 'c'.repeat(64), kind: 1, created_at: 5, content: 'tagged note', sig: '', tags: [] }],
+      ],
+    },
+    isLoading: false,
+    isError: false,
+    isRefetching: false,
+    isFetchingNextPage: false,
+    hasNextPage: false,
+    refetch: () => {},
+  }),
+}));
+vi.mock('@/components/TaggedNoteCard', () => ({
+  TaggedNoteCard: ({ event }: { event: NostrEvent }) => <p>{event.content}</p>,
+}));
 vi.mock('@/components/GratitudeNoteCard', () => ({
   GratitudeNoteCard: ({ event }: { event: NostrEvent }) => <p>{event.content}</p>,
 }));
 
 import { useCommunityGratitude } from './useGratitudeEntries';
+import { addEntryTombstone } from '@/lib/entryTombstones';
+import { CommunityFeed } from '@/components/CommunityFeed';
 import { CommunityCalendar } from '@/components/CommunityCalendar';
 import { GratitudeGalaxy } from '@/components/GratitudeGalaxy';
 
@@ -73,7 +110,7 @@ const DAY = '2026-06-13';
 
 function entry(pubkey: string, created_at: number, d = DAY): NostrEvent {
   return {
-    id: `${pubkey[0]}-${d}-${created_at}`,
+    id: `${pubkey.slice(-4)}-${d}-${created_at}`,
     pubkey,
     kind: 36669,
     created_at,
@@ -99,14 +136,18 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={client}>{children}</QueryClientProvider>
 );
 
+const isIdle = (q: ReturnType<typeof useCommunityGratitude>) =>
+  !q.isLoading && !q.isRefetching && !q.isLoadingMore;
+
 async function load(limit = 20) {
   const { result } = renderHook(() => useCommunityGratitude(limit), { wrapper });
-  await waitFor(() => expect(result.current.isFetching).toBe(false), { timeout: 20_000 });
+  await waitFor(() => expect(isIdle(result.current)).toBe(true), { timeout: 20_000 });
   return result;
 }
 
 beforeEach(() => {
   asked = [];
+  requests = [];
   deletionsDown = new Set();
   deletionsRefused = new Set();
   localStorage.clear();
@@ -195,8 +236,144 @@ describe('useCommunityGratitude: the deletion check does not finish', () => {
     ['calendar', CommunityCalendar, /No public reflections/],
     ['galaxy', GratitudeGalaxy, /No public reflections/],
   ])('the %s says it could not load, not that nobody wrote', async (_name, View, empty) => {
+    // Saved now, so it is inside the time range both views ask for.
+    relays['wss://a'].events = [entry(ANN, Math.floor(Date.now() / 1000))];
     render(<View />, { wrapper });
     await screen.findByText("Couldn't load the community feed", undefined, { timeout: 5_000 });
     expect(screen.queryByText(empty)).not.toBeInTheDocument();
+  });
+});
+
+const asPrivate = (e: NostrEvent): NostrEvent => ({
+  ...e,
+  id: `private-${e.id}`,
+  content: 'ciphertext',
+  tags: [...e.tags, ['encrypted', 'nip44']],
+});
+
+describe('useCommunityGratitude: a public entry later made private', () => {
+  it('hides the old public copy when the relay with the private version missed the first read', async () => {
+    relays['wss://a'].events = [entry(ANN, 100), entry(BOB, 100)];
+    relays['wss://b'] = { events: [asPrivate(entry(ANN, 200))], missesList: true };
+    expect((await load()).current.data!.map((e) => e.pubkey)).toEqual([BOB]);
+  }, 10_000);
+
+  it('hides it when both versions were saved in the same second and the private one wins', async () => {
+    relays['wss://a'].events = [entry(ANN, 100)];
+    relays['wss://b'] = {
+      events: [{ ...asPrivate(entry(ANN, 100)), id: '0' }],
+      missesList: true,
+    };
+    expect((await load()).current.data).toEqual([]);
+  }, 10_000);
+
+  it('shows a day made public again after being private', async () => {
+    relays['wss://a'].events = [entry(ANN, 300)];
+    relays['wss://b'] = { events: [asPrivate(entry(ANN, 200))], missesList: true };
+    expect((await load()).current.data!.map((e) => e.created_at)).toEqual([300]);
+  }, 10_000);
+
+  it('shows the newer text when the newest version is public', async () => {
+    relays['wss://a'].events = [entry(ANN, 100)];
+    relays['wss://b'] = { events: [entry(ANN, 200)], missesList: true };
+    expect((await load()).current.data!.map((e) => e.created_at)).toEqual([200]);
+  }, 10_000);
+
+  it('ignores a private version signed by someone else, even from a relay that ignores filters', async () => {
+    relays['wss://a'].events = [entry(ANN, 100)];
+    relays['wss://b'] = { events: [asPrivate(entry(BOB, 200))], ignoresFilters: true };
+    expect((await load()).current.data!.map((e) => e.pubkey)).toEqual([ANN]);
+  });
+
+  it('the calendar hides a last day that was made private after the month ended', async () => {
+    const now = new Date();
+    const at = (day: number, hour: number) =>
+      Math.floor(new Date(now.getFullYear(), now.getMonth(), day, hour).getTime() / 1000);
+    const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const last = `${month}-${lastDay}`;
+    relays['wss://a'].events = [
+      entry(BOB, at(1, 12), `${month}-01`),
+      entry(ANN, at(lastDay, 12), last),
+      asPrivate(entry(ANN, at(lastDay + 1, 1), last)),
+    ];
+    render(<CommunityCalendar />, { wrapper });
+    await screen.findByLabelText(`${month}-01: 1 reflection`);
+    expect(screen.getByLabelText(`${last}: no reflections`)).toBeInTheDocument();
+  });
+});
+
+describe('useCommunityGratitude: large checks', () => {
+  const author = (i: number) => i.toString(16).padStart(64, '0');
+
+  it('splits the check into small requests and still finds a change in the last one', async () => {
+    relays['wss://a'].events = Array.from({ length: 1000 }, (_, i) => entry(author(i), 100));
+    relays['wss://b'].events = [deletion(author(999), 200)];
+    const data = (await load(1000)).current.data!;
+    expect(data).toHaveLength(999);
+    const checks = requests.filter((r) => r[0].kinds?.[0] === 5);
+    expect(checks.length).toBeGreaterThan(1);
+    expect(Math.max(...checks.map((r) => JSON.stringify(r).length))).toBeLessThan(50_000);
+    expect(Math.max(...checks.map((r) => r.length))).toBeLessThanOrEqual(10);
+  }, 20_000);
+
+  it('fails as a whole when one request is not answered by a majority', async () => {
+    relays['wss://a'].events = Array.from({ length: 30 }, (_, i) => entry(author(i), 100));
+    relays['wss://b'].refusesAuthor = author(29);
+    relays['wss://c'].refusesAuthor = author(29);
+    const result = await load(30);
+    expect(result.current.isError).toBe(true);
+    expect(result.current.data).toBeUndefined();
+  });
+});
+
+describe('a list already on screen', () => {
+  const failChecks = () => {
+    deletionsRefused = new Set(['wss://b', 'wss://c']);
+  };
+
+  it('stays when "Load earlier" fails, says so, and the button tries again', async () => {
+    relays['wss://a'].events = [entry(ANN, 100)];
+    render(<CommunityFeed />, { wrapper });
+    await screen.findByText('public text');
+
+    failChecks();
+    fireEvent.click(screen.getByText('Load earlier'));
+    expect(screen.getByText('public text')).toBeInTheDocument();
+    await screen.findByText('There was a problem reaching the relays.');
+    expect(screen.getByText('public text')).toBeInTheDocument();
+
+    deletionsRefused = new Set();
+    relays['wss://a'].events.push({ ...entry(BOB, 50), content: 'older text' });
+    fireEvent.click(screen.getByText('Load earlier'));
+    await screen.findByText('older text');
+    expect(screen.queryByText('There was a problem reaching the relays.')).not.toBeInTheDocument();
+  }, 10_000);
+
+  it('drops an entry deleted in this browser, even if the refresh fails', async () => {
+    relays['wss://a'].events = [entry(ANN, 100), entry(BOB, 100)];
+    const result = await load();
+    expect(result.current.data).toHaveLength(2);
+    addEntryTombstone(ANN, DAY, 200);
+    failChecks();
+    await act(async () => {
+      await result.current.refetch();
+    });
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.data!.map((e) => e.pubkey)).toEqual([BOB]);
+  });
+
+  it('is not shown under another month in the calendar', async () => {
+    relays['wss://a'].events = [entry(ANN, 100)];
+    const { result, rerender } = renderHook(
+      ({ until }) => useCommunityGratitude({ limit: 20, since: 0, until }),
+      { wrapper, initialProps: { until: 150 } }
+    );
+    await waitFor(() => expect(result.current.data).toHaveLength(1));
+    failChecks();
+    rerender({ until: 120 });
+    expect(result.current.data).toBeUndefined();
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.data).toBeUndefined();
   });
 });

@@ -1,8 +1,10 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRef } from 'react';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNostr } from '@nostrify/react';
-import type { NostrEvent, NostrFilter } from '@nostrify/nostrify';
+import type { NostrEvent } from '@nostrify/nostrify';
 import { useAppContext } from '@/hooks/useAppContext';
-import { queryForWrite, readRelayUrls, type RelayReqClient } from '@/lib/relayQuery';
+import { checkPublicEntries } from '@/lib/publicEntryCheck';
+import { readRelayUrls } from '@/lib/relayQuery';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
 import {
   entryAddress,
@@ -10,14 +12,7 @@ import {
   isEntryTombstoned,
   mergeTombstones,
   tombstonesFromDeletions,
-  type TombstoneMap,
 } from '@/lib/entryTombstones';
-
-/** Wait at most this long for a majority of read relays to answer about deletions. */
-const DELETION_CHECK_TIMEOUT_MS = 4000;
-
-/** Addresses per filter: relays cap how long one filter may be. */
-const ADDRESSES_PER_FILTER = 100;
 
 /**
  * Hook to fetch all gratitude entries for a specific user.
@@ -147,11 +142,15 @@ export interface CommunityGratitudeOptions {
  * The feed path (`useCommunityGratitude(20)`) produces a byte-identical entry
  * filter and React Query key to preserve its cache and behavior.
  *
- * Other people's deletions are looked up too, because a relay that missed one
- * keeps serving the entry. If too few relays answer that lookup, the query
- * fails with `IncompleteRelayReadError`: a deleted reflection must not be
- * shown just because we couldn't ask. A list that was already loaded (and
- * checked) stays on screen when a refresh fails.
+ * Every entry is then checked for a deletion or a newer, perhaps private,
+ * version (see `checkPublicEntries`), because a relay that missed the change
+ * keeps serving the old copy. If too few relays answer, the query fails with
+ * `IncompleteRelayReadError`: a deleted or private reflection must not be
+ * shown just because we couldn't ask.
+ *
+ * A list that was already checked stays when a refresh fails, and in the feed
+ * also while, or if, loading a longer one fails. Entries deleted in this
+ * browser are always left out.
  */
 export function useCommunityGratitude(
   options: number | CommunityGratitudeOptions = 20
@@ -164,13 +163,15 @@ export function useCommunityGratitude(
 
   // Keep the feed's key exactly `['community-gratitude', limit]`; only widen it
   // when bounds are present so bounded windows don't collide with the feed cache.
-  const queryKey =
-    since === undefined && until === undefined
-      ? ['community-gratitude', limit]
-      : ['community-gratitude', limit, since ?? null, until ?? null];
+  const isFeed = since === undefined && until === undefined;
+  const queryKey = isFeed
+    ? ['community-gratitude', limit]
+    : ['community-gratitude', limit, since ?? null, until ?? null];
 
-  return useQuery({
+  const query = useQuery({
     queryKey,
+    // Only for the feed: the calendar must not show one month under another.
+    placeholderData: isFeed ? keepPreviousData : undefined,
     // Each try can take several seconds, and the feed waits for it.
     retry: 1,
     queryFn: async (c) => {
@@ -212,51 +213,44 @@ export function useCommunityGratitude(
         }
       }
 
-      const deletions = await fetchEntryDeletions(
+      const current = await checkPublicEntries(
         nostr,
         readRelayUrls(config.relayMetadata.relays),
         [...byAddress.values()],
+        validateGratitudeEntry,
         c.signal
       );
 
-      return [...byAddress.values()]
-        .filter((e) => !isEntryTombstoned(e, deletions))
+      return current
         .sort((a, b) => b.created_at - a.created_at)
         .slice(0, limit);
     },
   });
+
+  // `placeholderData` stops applying once a longer list fails to load, so the
+  // feed keeps the last list itself.
+  const lastFeed = useRef<NostrEvent[] | undefined>(undefined);
+  if (isFeed && query.data) lastFeed.current = query.data;
+  const entries = query.data ?? (isFeed ? lastFeed.current : undefined);
+
+  return {
+    // Filtered on every render, not only when loading: a list kept after a
+    // failed refresh may still hold an entry deleted here since.
+    data: entries && withoutLocallyDeleted(entries),
+    isLoading: query.isLoading,
+    isError: query.isError,
+    isRefetching: query.isRefetching,
+    /** A longer feed is loading; `data` is still the shorter one. */
+    isLoadingMore: query.isPlaceholderData,
+    refetch: query.refetch,
+  };
 }
 
-/**
- * The deletions of `entries` made by their own authors (NIP-09), as a
- * tombstone map. Throws `IncompleteRelayReadError` unless a majority of
- * `relays` answered, so "couldn't ask" is never read as "nothing deleted".
- */
-async function fetchEntryDeletions(
-  client: RelayReqClient,
-  relays: string[],
-  entries: NostrEvent[],
-  signal: AbortSignal
-): Promise<TombstoneMap> {
-  if (entries.length === 0) return {};
-
-  const filters: NostrFilter[] = [];
-  for (let i = 0; i < entries.length; i += ADDRESSES_PER_FILTER) {
-    const batch = entries.slice(i, i + ADDRESSES_PER_FILTER);
-    filters.push({
-      kinds: [5],
-      authors: [...new Set(batch.map((e) => e.pubkey))],
-      '#a': batch.map((e) => entryAddress(e.pubkey, e.tags.find(([name]) => name === 'd')![1])),
-      limit: 500,
-    });
-  }
-
-  const events = await queryForWrite(client, relays, filters, {
-    timeoutMs: DELETION_CHECK_TIMEOUT_MS,
-    signal,
-  });
-  // Each deletion counts only for entries of the author who signed it.
-  return mergeTombstones(...events.map((e) => tombstonesFromDeletions([e], e.pubkey)));
+/** Leave out entries deleted in this browser. Same array when there are none. */
+function withoutLocallyDeleted(events: NostrEvent[]): NostrEvent[] {
+  const tombstones = getEntryTombstones();
+  const isDeleted = (e: NostrEvent) => isEntryTombstoned(e, tombstones);
+  return events.some(isDeleted) ? events.filter((e) => !isDeleted(e)) : events;
 }
 
 /**
