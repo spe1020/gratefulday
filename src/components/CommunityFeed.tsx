@@ -6,6 +6,7 @@ import { Heart, RefreshCw, Users } from 'lucide-react';
 import { useCommunityGratitude } from '@/hooks/useGratitudeEntries';
 import { useTaggedGratitude } from '@/hooks/useTaggedGratitude';
 import { useFeedModeration } from '@/hooks/useFeedModeration';
+import { CommunityLoadError } from '@/components/CommunityLoadError';
 import { GratitudeNoteCard } from '@/components/GratitudeNoteCard';
 import { TaggedNoteCard } from '@/components/TaggedNoteCard';
 import { mergeFeedEvents } from '@/lib/communityFeedUtils';
@@ -105,17 +106,8 @@ export function CommunityFeed() {
         </div>
       ) : isError ? (
         <Card className="border-dashed">
-          <CardContent className="py-12 px-8 text-center">
-            <div className="max-w-sm mx-auto space-y-4">
-              <p className="font-medium">Couldn't load the community feed</p>
-              <p className="text-sm text-muted-foreground">
-                There was a problem reaching the relays.
-              </p>
-              <Button variant="outline" size="sm" onClick={refresh} className="gap-2">
-                <RefreshCw className="h-4 w-4" />
-                Try again
-              </Button>
-            </div>
+          <CardContent className="p-0">
+            <CommunityLoadError onRetry={refresh} />
           </CardContent>
         </Card>
       ) : events.length > 0 ? (
