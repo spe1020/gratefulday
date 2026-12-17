@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DAILY_WISDOM } from './data/dailyWisdom';
 import { DAILY_WISDOM_EXPANDED } from './data/dailyWisdomExpanded';
+import { DAILY_WISDOM_REPLACEMENTS } from './data/dailyWisdomReplacements';
 import { DAILY_WISDOM_STATESMEN } from './data/dailyWisdomStatesmen';
 import { formatDateString, getDayOfYear, getQuoteForDay } from './gratitudeUtils';
 
@@ -27,6 +28,16 @@ export type WisdomItem = z.infer<typeof wisdomItemSchema>;
 // version rather than changing the length/order of this first rotation.
 export const WISDOM_START_DATE = '2026-09-12';
 export const WISDOM_EXPANDED_START_DATE = '2026-09-22';
+export const WISDOM_REPLACEMENTS_START_DATE = '2027-01-14';
+
+/** Whole days between two `YYYY-MM-DD` dates, normalized to UTC so DST can't shift them. */
+function daysBetween(from: string, to: string): number {
+  const utc = (dateString: string) => {
+    const [year, month, day] = dateString.split('-').map(Number);
+    return Date.UTC(year, month - 1, day);
+  };
+  return Math.round((utc(to) - utc(from)) / 86_400_000);
+}
 
 function weaveWisdom(base: readonly WisdomItem[], extra: readonly WisdomItem[], interval: number): WisdomItem[] {
   const rotation: WisdomItem[] = [];
@@ -48,18 +59,26 @@ function weaveWisdom(base: readonly WisdomItem[], extra: readonly WisdomItem[], 
 // Civic passages are woven through the longer rotation. September 22 still
 // opens on the first expanded item; a statesman follows every third of those.
 export const WISDOM_ROTATION = weaveWisdom(DAILY_WISDOM_EXPANDED, DAILY_WISDOM_STATESMEN, 3);
+
+// The same rotation with the replacements in place, continued from the position
+// it has reached on WISDOM_REPLACEMENTS_START_DATE (114), so every other day
+// keeps its passage.
+const replacements = new Map(DAILY_WISDOM_REPLACEMENTS.map(({ replaces, item }) => [replaces, item]));
+const resumeAt = daysBetween(WISDOM_EXPANDED_START_DATE, WISDOM_REPLACEMENTS_START_DATE) % WISDOM_ROTATION.length;
+export const WISDOM_ROTATION_WITH_REPLACEMENTS = [...WISDOM_ROTATION.slice(resumeAt), ...WISDOM_ROTATION.slice(0, resumeAt)]
+  .map((item) => replacements.get(item.id) ?? item);
+
 const schedules = [
   { from: WISDOM_START_DATE, items: DAILY_WISDOM },
   { from: WISDOM_EXPANDED_START_DATE, items: WISDOM_ROTATION },
+  { from: WISDOM_REPLACEMENTS_START_DATE, items: WISDOM_ROTATION_WITH_REPLACEMENTS },
 ] as const;
 
 export function getWisdomForDate(date: Date): WisdomItem | undefined {
   const dateString = formatDateString(date);
   const schedule = [...schedules].reverse().find((item) => item.from <= dateString);
   if (!schedule) return undefined;
-  const [year, month, day] = schedule.from.split('-').map(Number);
-  const elapsedDays = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(year, month - 1, day)) / 86_400_000);
-  return schedule.items[elapsedDays % schedule.items.length];
+  return schedule.items[daysBetween(schedule.from, dateString) % schedule.items.length];
 }
 
 export function getDailyWisdom(date: Date): WisdomItem | { text: string; author: string } {

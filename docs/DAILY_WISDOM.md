@@ -37,6 +37,14 @@ every third item from the longer collection, so September 22 is unchanged and
 September 25 is the first of the civic set. Each item keeps its own Grateful
 Day reading and question. V1 wording and order are unchanged.
 
+From **2027-01-14**, 15 passages are replaced because, shown with only the
+author's name, they demeaned people or badly misled. Each new passage is by the
+same author from the same edition, keeps the old one's reading, question and
+theme, and has its own ID (`dailyWisdomReplacements.ts`). The rotation continues
+from the position it had reached, so every other day keeps its passage. The old
+15 stay in the library unedited: earlier dates and saved history still use them.
+The iOS app bundles the same schedule, so change both together.
+
 To grow the collection, add items with new stable IDs and append an effective-
 dated schedule in `wisdom.ts`; keep previous schedules and their item order
 unchanged. No UI changes are needed. Do not silently revise historical wording:
