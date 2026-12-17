@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { useCommunityGratitude } from '@/hooks/useGratitudeEntries';
 import { groupEntriesByDay } from '@/lib/communityUtils';
+import { CommunityLoadError } from '@/components/CommunityLoadError';
 import { GratitudeNoteCard } from '@/components/GratitudeNoteCard';
 import { cn } from '@/lib/utils';
 
@@ -76,7 +77,7 @@ export function GratitudeGalaxy() {
     return { since: now - (WINDOW_MONTHS * 31 + 5) * SECONDS_PER_DAY, until: now };
   }, []);
 
-  const { data: events, isLoading, refetch, isRefetching } =
+  const { data: events, isLoading, isError, refetch, isRefetching } =
     useCommunityGratitude({ limit: GALAXY_LIMIT, since, until });
 
   const [selected, setSelected] = useState<GalaxyNode | null>(null);
@@ -196,6 +197,8 @@ export function GratitudeGalaxy() {
         <CardContent className="p-2 sm:p-4">
           {isLoading ? (
             <Skeleton className="w-full aspect-square max-w-2xl mx-auto rounded-full" />
+          ) : isError && !events ? (
+            <CommunityLoadError onRetry={() => refetch()} />
           ) : nodes.length === 0 ? (
             <div className="text-center py-16 px-4">
               <p className="text-sm text-muted-foreground">

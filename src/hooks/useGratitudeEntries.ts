@@ -1,6 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNostr } from '@nostrify/react';
-import type { NostrEvent } from '@nostrify/nostrify';
+import type { NostrEvent, NostrFilter } from '@nostrify/nostrify';
+import { useAppContext } from '@/hooks/useAppContext';
+import { queryForWrite, readRelayUrls, type RelayReqClient } from '@/lib/relayQuery';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
 import {
   entryAddress,
@@ -8,7 +10,14 @@ import {
   isEntryTombstoned,
   mergeTombstones,
   tombstonesFromDeletions,
+  type TombstoneMap,
 } from '@/lib/entryTombstones';
+
+/** Wait at most this long for a majority of read relays to answer about deletions. */
+const DELETION_CHECK_TIMEOUT_MS = 4000;
+
+/** Addresses per filter: relays cap how long one filter may be. */
+const ADDRESSES_PER_FILTER = 100;
 
 /**
  * Hook to fetch all gratitude entries for a specific user.
@@ -135,13 +144,20 @@ export interface CommunityGratitudeOptions {
  * hints only — they bound `created_at`, never which day an entry belongs to
  * (that is always the `d` tag, applied downstream by consumers).
  *
- * The feed path (`useCommunityGratitude(20)`) produces a byte-identical query
+ * The feed path (`useCommunityGratitude(20)`) produces a byte-identical entry
  * filter and React Query key to preserve its cache and behavior.
+ *
+ * Other people's deletions are looked up too, because a relay that missed one
+ * keeps serving the entry. If too few relays answer that lookup, the query
+ * fails with `IncompleteRelayReadError`: a deleted reflection must not be
+ * shown just because we couldn't ask. A list that was already loaded (and
+ * checked) stays on screen when a refresh fails.
  */
 export function useCommunityGratitude(
   options: number | CommunityGratitudeOptions = 20
 ) {
   const { nostr } = useNostr();
+  const { config } = useAppContext();
 
   const { limit = 20, since, until } =
     typeof options === 'number' ? { limit: options } : options;
@@ -155,6 +171,8 @@ export function useCommunityGratitude(
 
   return useQuery({
     queryKey,
+    // Each try can take several seconds, and the feed waits for it.
+    retry: 1,
     queryFn: async (c) => {
       const signal = AbortSignal.any([c.signal, AbortSignal.timeout(3000)]);
       const filter: {
@@ -194,11 +212,51 @@ export function useCommunityGratitude(
         }
       }
 
+      const deletions = await fetchEntryDeletions(
+        nostr,
+        readRelayUrls(config.relayMetadata.relays),
+        [...byAddress.values()],
+        c.signal
+      );
+
       return [...byAddress.values()]
+        .filter((e) => !isEntryTombstoned(e, deletions))
         .sort((a, b) => b.created_at - a.created_at)
         .slice(0, limit);
     },
   });
+}
+
+/**
+ * The deletions of `entries` made by their own authors (NIP-09), as a
+ * tombstone map. Throws `IncompleteRelayReadError` unless a majority of
+ * `relays` answered, so "couldn't ask" is never read as "nothing deleted".
+ */
+async function fetchEntryDeletions(
+  client: RelayReqClient,
+  relays: string[],
+  entries: NostrEvent[],
+  signal: AbortSignal
+): Promise<TombstoneMap> {
+  if (entries.length === 0) return {};
+
+  const filters: NostrFilter[] = [];
+  for (let i = 0; i < entries.length; i += ADDRESSES_PER_FILTER) {
+    const batch = entries.slice(i, i + ADDRESSES_PER_FILTER);
+    filters.push({
+      kinds: [5],
+      authors: [...new Set(batch.map((e) => e.pubkey))],
+      '#a': batch.map((e) => entryAddress(e.pubkey, e.tags.find(([name]) => name === 'd')![1])),
+      limit: 500,
+    });
+  }
+
+  const events = await queryForWrite(client, relays, filters, {
+    timeoutMs: DELETION_CHECK_TIMEOUT_MS,
+    signal,
+  });
+  // Each deletion counts only for entries of the author who signed it.
+  return mergeTombstones(...events.map((e) => tombstonesFromDeletions([e], e.pubkey)));
 }
 
 /**

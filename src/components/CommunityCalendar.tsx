@@ -21,6 +21,7 @@ import {
   getMonthGrid,
 } from '@/lib/communityUtils';
 import { formatDateString } from '@/lib/gratitudeUtils';
+import { CommunityLoadError } from '@/components/CommunityLoadError';
 import { GratitudeNoteCard } from '@/components/GratitudeNoteCard';
 import { DayAuthorAvatars } from '@/components/DayAuthorAvatars';
 import { cn } from '@/lib/utils';
@@ -47,7 +48,7 @@ export function CommunityCalendar() {
     [viewYear, viewMonth]
   );
 
-  const { data: events, isLoading, refetch, isRefetching } =
+  const { data: events, isLoading, isError, refetch, isRefetching } =
     useCommunityGratitude({ limit: CALENDAR_LIMIT, since, until });
 
   // Day attribution is always by the `d` tag (see communityUtils); since/until
@@ -78,6 +79,7 @@ export function CommunityCalendar() {
   };
 
   const monthHasEntries = buckets.size > 0;
+  const loadFailed = isError && !events;
 
   return (
     <div className="space-y-6">
@@ -152,6 +154,8 @@ export function CommunityCalendar() {
                 <Skeleton key={i} className="aspect-square rounded-md" />
               ))}
             </div>
+          ) : loadFailed ? (
+            <CommunityLoadError onRetry={() => refetch()} />
           ) : (
             <div className="grid grid-cols-7 gap-1 sm:gap-2">
               {cells.map((cell, i) => {
@@ -214,7 +218,7 @@ export function CommunityCalendar() {
             </div>
           )}
 
-          {!isLoading && !monthHasEntries && (
+          {!isLoading && !loadFailed && !monthHasEntries && (
             <div className="text-center py-8 px-4">
               <p className="text-sm text-muted-foreground">
                 No public reflections this month yet.
