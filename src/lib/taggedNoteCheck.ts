@@ -14,7 +14,7 @@
 import type { NostrEvent, NostrFilter } from '@nostrify/nostrify';
 import { entryAddress, isEntryTombstoned, tombstonesFromDeletions } from '@/lib/entryTombstones';
 import { toRequests } from '@/lib/publicEntryCheck';
-import { queryForWrite, type RelayReqClient } from '@/lib/relayQuery';
+import { queryForWrite, type RelayReqClient, type RequiredAnswers } from '@/lib/relayQuery';
 
 const CHECK_TIMEOUT_MS = 4000;
 const NOTES_PER_REQUEST = 100;
@@ -102,13 +102,14 @@ export function isShareWithdrawn(note: NostrEvent, events: NostrEvent[]): boolea
 /**
  * The notes that may still be shown, in their order. Throws
  * `IncompleteRelayReadError` if any request wasn't answered by a majority of
- * `relays`: "couldn't ask" must never be read as "not deleted".
+ * `relays`, and by any `requiredAnswers`: "couldn't ask" must never be read as "not deleted".
  */
 export async function checkTaggedNotes(
   client: RelayReqClient,
   relays: string[],
   notes: NostrEvent[],
-  signal: AbortSignal
+  signal: AbortSignal,
+  requiredAnswers?: RequiredAnswers
 ): Promise<NostrEvent[]> {
   if (notes.length === 0) return notes;
 
@@ -121,7 +122,11 @@ export async function checkTaggedNotes(
       requests
         .slice(i, i + PARALLEL_REQUESTS)
         .map((filters) =>
-          queryForWrite(client, relays, filters, { timeoutMs: CHECK_TIMEOUT_MS, signal })
+          queryForWrite(client, relays, filters, {
+            timeoutMs: CHECK_TIMEOUT_MS,
+            signal,
+            requiredAnswers,
+          })
         )
     );
     events.push(...answers.flat());

@@ -17,6 +17,8 @@ let sent: Record<string, NostrEvent[]>;
 let stored: Record<string, NostrEvent[]>;
 /** Relays that answer no read. */
 let silent: Set<string>;
+/** Relays that answer reads late, by this many ms. */
+let slow: Record<string, number>;
 /** Relays that accept no event. */
 let refusing: Set<string>;
 
@@ -32,8 +34,9 @@ vi.mock('@nostrify/nostrify', async (importOriginal) => ({
           opts?.signal?.addEventListener('abort', abort);
         });
       }
+      if (slow[this.url]) await new Promise((r) => setTimeout(r, slow[this.url]));
       for (const e of stored[this.url] ?? []) {
-        if (filters.some((f) => f.kinds?.includes(e.kind) && f.authors?.includes(e.pubkey))) {
+        if (filters.some((f) => f.kinds?.includes(e.kind) && (!f.authors || f.authors.includes(e.pubkey)))) {
           yield ['EVENT', 's', e];
         }
       }
@@ -51,6 +54,11 @@ const ME = 'a'.repeat(64);
 const DAY = '2026-12-18';
 const signer = {
   signEvent: async (t: object) => ({ ...t, id: `id-${Math.random()}`, pubkey: ME, sig: 's' }),
+  // Not encrypted, so the tests can write settings as plain JSON.
+  nip44: {
+    encrypt: async (_pubkey: string, text: string) => text,
+    decrypt: async (_pubkey: string, text: string) => text,
+  },
 };
 vi.mock('@/hooks/useCurrentUser', () => ({
   useCurrentUser: () => ({ user: { pubkey: ME, signer } }),
@@ -77,9 +85,14 @@ import { NostrSync } from '@/components/NostrSync';
 import { RelayListContext } from '@/contexts/RelayListContext';
 import { useAppContext } from '@/hooks/useAppContext';
 import { useDeleteGratitudeEntry } from '@/hooks/useDeleteGratitudeEntry';
+import { useAppSettings } from '@/hooks/useAppSettings';
+import { useToast } from '@/hooks/useToast';
+import { useCommunityGratitude } from '@/hooks/useGratitudeEntries';
+import { useTaggedGratitude } from '@/hooks/useTaggedGratitude';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
 import { useNostrPublish } from '@/hooks/useNostrPublish';
 import { useZaps } from '@/hooks/useZaps';
+import { writeAccountRelays } from '@/lib/accountRelays';
 import { DEFAULT_RELAYS } from '@/lib/defaultRelays';
 import { IncompleteRelayReadError } from '@/lib/relayQuery';
 
@@ -93,8 +106,8 @@ const entry = {
   tags: [['d', DAY], ['published_at', '100'], ['day', '352']],
 } as NostrEvent;
 
-/** Renders signed in, and waits until the relay list lookup is done. */
-async function setup() {
+/** Renders signed in. */
+function renderApp<T>(useExtra: () => T) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
@@ -126,11 +139,18 @@ async function setup() {
       remove: useDeleteGratitudeEntry(),
       check: useEntryBaseCheck(),
       zaps: useZaps(entry, null, null),
+      extra: useExtra(),
     }),
     { wrapper }
   );
-  await waitFor(() => expect(result.current.status).toBe('resolved'), { timeout: 4000 });
   return result;
+}
+
+/** Renders signed in, and waits until the relay list lookup is done. */
+async function setup<T = undefined>(useExtra: () => T = () => undefined as T, timeout = 4000) {
+  const hook = renderApp(useExtra);
+  await waitFor(() => expect(hook.current.status).toBe('resolved'), { timeout });
+  return hook;
 }
 
 const kindsSentTo = (url: string) => (sent[url] ?? []).map((e) => e.kind);
@@ -139,6 +159,7 @@ beforeEach(() => {
   sent = {};
   stored = {};
   silent = new Set();
+  slow = {};
   refusing = new Set();
   localStorage.clear();
   vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -240,6 +261,153 @@ describe('default relays: the check before a save', () => {
 
 const ownList = (tags: string[][]) =>
   ({ id: 'l', pubkey: ME, kind: 10002, created_at: 50, content: '', sig: 's', tags }) as NostrEvent;
+
+/** An own list. With damus and nos.lol silent, a majority of it still answers. */
+const OWN_LIST = {
+  relays: [DITTO, WINE, PRIMAL, DAMUS, 'wss://mine'].map((url) => ({ url, read: true, write: true })),
+  updatedAt: 50,
+};
+
+describe('the Community check: two of damus, nos.lol and primal must answer', () => {
+  const ANN = 'b'.repeat(64);
+  const note = { ...entry, id: 'note', pubkey: ANN, kind: 1, tags: [['t', 'grateful']] };
+  const publicDay = { ...entry, id: 'public', pubkey: ANN };
+  const privateDay = {
+    ...publicDay,
+    id: 'private',
+    created_at: 200,
+    tags: [...publicDay.tags, ['encrypted', 'nip44']],
+  };
+  const deletedNote = { ...note, id: 'deletion', kind: 5, created_at: 200, tags: [['e', 'note']] };
+
+  const useFeed = () => {
+    const { data, isError } = useCommunityGratitude();
+    return { shown: data?.map((e) => e.id), isError };
+  };
+  const useTagged = () => {
+    const { data, isError } = useTaggedGratitude();
+    return { shown: data?.pages.flatMap((p) => p.events.map((e) => e.id)), isError };
+  };
+
+  // The old copy is on primal. Only damus and nos.lol know it was withdrawn.
+  const cases = [
+    ['an entry since made private', publicDay, privateDay, useFeed],
+    ['a deleted note', note, deletedNote, useTagged],
+  ] as const;
+
+  describe.each(cases)('%s', (_name, old, change, useList) => {
+    beforeEach(() => {
+      stored = { [PRIMAL]: [old], [DAMUS]: [change], [NOS]: [change] };
+    });
+
+    it('is not shown when damus and nos.lol are silent and Ditto missed the change', async () => {
+      silent = new Set([DAMUS, NOS]);
+      const hook = renderApp(useList);
+      await waitFor(() => expect(hook.current.extra.isError).toBe(true), { timeout: 25_000 });
+      expect(hook.current.extra.shown).toBeUndefined();
+    }, 30_000);
+
+    it('is checked, and hidden, when only one of the three is silent', async () => {
+      silent = new Set([DAMUS]);
+      const hook = await setup(useList);
+      await waitFor(() => expect(hook.current.extra.shown).toEqual([]), { timeout: 10_000 });
+    }, 15_000);
+
+    it("needs only a majority on a person's own list, as before", async () => {
+      writeAccountRelays({ [ME]: OWN_LIST });
+      silent = new Set([DAMUS, NOS]);
+      const hook = await setup(useList);
+      await waitFor(() => expect(hook.current.extra.shown).toEqual([old.id]), { timeout: 10_000 });
+    }, 15_000);
+  });
+});
+
+describe('reads before a write: two of damus, nos.lol and primal must answer', () => {
+  const base = { id: entry.id, created_at: entry.created_at };
+  const newer = { ...entry, id: 'newer', created_at: 200 };
+  const dayDeletion = { ...entry, id: 'gone', kind: 5, created_at: 200, tags: [['a', `36669:${ME}:${DAY}`]] };
+
+  describe.each([
+    ['a newer version', newer],
+    ['a deletion', dayDeletion],
+  ])('%s of the day only on damus and nos.lol', (_name, change) => {
+    beforeEach(() => {
+      stored = { [PRIMAL]: [entry], [DAMUS]: [change], [NOS]: [change] };
+    });
+
+    it('blocks the save when both are silent', async () => {
+      const hook = await setup();
+      silent = new Set([DAMUS, NOS]);
+      await expect(hook.current.check(ME, DAY, base)).rejects.toBeInstanceOf(IncompleteRelayReadError);
+    }, 10_000);
+
+    it('is found when nos.lol answers 1.5 s after three others', async () => {
+      const hook = await setup();
+      silent = new Set([DAMUS]);
+      slow = { [NOS]: 1500 };
+      await expect(hook.current.check(ME, DAY, base)).resolves.toMatchObject({ status: 'conflict', newestAt: 200 });
+    }, 10_000);
+
+    it("needs only a majority on a person's own list, as before", async () => {
+      writeAccountRelays({ [ME]: OWN_LIST });
+      const hook = await setup();
+      silent = new Set([DAMUS, NOS]);
+      await expect(hook.current.check(ME, DAY, base)).resolves.toMatchObject({ status: 'ok' });
+    }, 10_000);
+  });
+
+  describe('newer settings only on damus and nos.lol, both silent', () => {
+    const settings = (created_at: number) => ({
+      ...entry,
+      id: `settings-${created_at}`,
+      kind: 30078,
+      created_at,
+      content: JSON.stringify({ privacyDefault: true, celebratedMilestones: [] }),
+      tags: [['d', 'gratefulday:settings']],
+    });
+    const useSettings = () => ({ ...useAppSettings(), toasts: useToast().toasts });
+
+    beforeEach(() => {
+      stored = { [PRIMAL]: [settings(100)], [DAMUS]: [settings(200)], [NOS]: [settings(200)] };
+    });
+
+    async function change() {
+      const hook = await setup(useSettings);
+      await waitFor(() => expect(hook.current.extra.isLoading).toBe(false), { timeout: 5000 });
+      silent = new Set([DAMUS, NOS]);
+      const before = hook.current.extra.settings.privacyDefault;
+      act(() => hook.current.extra.updateSettings({ privacyDefault: !before }));
+      return hook;
+    }
+
+    it('are not written over', async () => {
+      const hook = await change();
+      await waitFor(
+        () => expect(hook.current.extra.toasts[0]?.title).toBe('Privacy default saved on this device'),
+        { timeout: 6000 }
+      );
+      expect(sent).toEqual({});
+    }, 15_000);
+
+    it("need only a majority on a person's own list, as before", async () => {
+      writeAccountRelays({ [ME]: OWN_LIST });
+      await change();
+      await waitFor(() => expect(kindsSentTo('wss://mine')).toEqual([30078]), { timeout: 6000 });
+    }, 15_000);
+  });
+
+  it("doesn't take the defaults for someone whose list is only on damus and nos.lol, both silent", async () => {
+    const list = { ...entry, id: 'list', kind: 10002, tags: [['r', 'wss://mine']] };
+    stored = { [DAMUS]: [list], [NOS]: [list] };
+    silent = new Set([DAMUS, NOS]);
+    // They answer again once the first lookup has failed.
+    vi.spyOn(console, 'warn').mockImplementation((message) => {
+      if (String(message).startsWith('Relay list lookup incomplete')) silent = new Set();
+    });
+    const hook = await setup(undefined, 15_000);
+    expect(hook.current.app.config.relayMetadata.relays.map((r) => r.url)).toEqual(['wss://mine']);
+  }, 20_000);
+});
 
 describe('where a zap asks for its receipt to be published', () => {
   /** Zaps, and returns the relays named in the request the payment service gets. */

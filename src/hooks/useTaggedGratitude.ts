@@ -72,7 +72,8 @@ export function useTaggedGratitude(filter: TaggedFilter = 'all') {
         nostr,
         readRelayUrls(config.relayMetadata.relays),
         events,
-        querySignal
+        querySignal,
+        config.relayMetadata.requiredAnswers
       );
       return { events: shown, next } satisfies TaggedPage;
     },

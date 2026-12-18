@@ -16,5 +16,11 @@ export const DEFAULT_RELAYS: RelayMetadata = {
     { url: 'wss://nostr.wine', read: true, write: true },
   ],
   deletionRelays: ['wss://relay.ditto.pub'],
+  // Ditto isn't sent entries, and nostr.wine only takes them from paid
+  // accounts, so those two plus one other could all have missed a change.
+  requiredAnswers: {
+    from: ['wss://relay.damus.io', 'wss://nos.lol', 'wss://relay.primal.net'],
+    atLeast: 2,
+  },
   updatedAt: 0,
 };

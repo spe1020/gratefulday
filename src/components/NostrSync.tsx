@@ -40,15 +40,17 @@ export function NostrSync({ defaultRelays }: NostrSyncProps) {
 
     const lookup = async () => {
       const own = readAccountRelays()[pubkey]?.relays ?? [];
-      const relays = [
-        ...new Set([...readRelayUrls(defaultRelays.relays), ...readRelayUrls(own)]),
-      ];
+      const defaults = readRelayUrls(defaultRelays.relays);
+      const relays = [...new Set([...defaults, ...readRelayUrls(own)])];
+      // The defaults' extra requirement, when only they are asked.
+      const requiredAnswers =
+        relays.length === defaults.length ? defaultRelays.requiredAnswers : undefined;
       try {
         const events = await queryForWrite(
           nostr,
           relays,
           [{ kinds: [10002], authors: [pubkey], limit: 5 }],
-          { timeoutMs: LOOKUP_TIMEOUT_MS, signal: controller.signal }
+          { timeoutMs: LOOKUP_TIMEOUT_MS, signal: controller.signal, requiredAnswers }
         );
         if (controller.signal.aborted) return;
         const latest = latestRelayList(events, pubkey);

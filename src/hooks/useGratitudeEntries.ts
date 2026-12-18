@@ -218,7 +218,8 @@ export function useCommunityGratitude(
         readRelayUrls(config.relayMetadata.relays),
         [...byAddress.values()],
         validateGratitudeEntry,
-        c.signal
+        c.signal,
+        config.relayMetadata.requiredAnswers
       );
 
       return current

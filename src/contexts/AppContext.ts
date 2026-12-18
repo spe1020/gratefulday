@@ -1,4 +1,5 @@
 import { createContext } from "react";
+import type { RequiredAnswers } from "@/lib/relayQuery";
 
 export type Theme = "dark" | "light" | "system";
 
@@ -10,6 +11,11 @@ export interface RelayMetadata {
    * default list has any: a person's own list is used exactly as it is.
    */
   deletionRelays?: string[];
+  /**
+   * What every strict read (`queryForWrite`) needs on top of a majority.
+   * Only the app's default list has it.
+   */
+  requiredAnswers?: RequiredAnswers;
   /** Unix timestamp of when the relay list was last updated */
   updatedAt: number;
 }
