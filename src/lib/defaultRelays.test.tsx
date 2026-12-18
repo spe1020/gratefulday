@@ -55,6 +55,19 @@ const signer = {
 vi.mock('@/hooks/useCurrentUser', () => ({
   useCurrentUser: () => ({ user: { pubkey: ME, signer } }),
 }));
+vi.mock('@/hooks/useAuthor', () => ({
+  useAuthor: () => ({ data: { metadata: { lud16: 'a@pay.example' }, event: { id: 'profile' } } }),
+}));
+vi.mock('@/hooks/useNWCContext', () => ({
+  useNWC: () => ({ sendPayment: vi.fn(), getActiveConnection: () => null }),
+}));
+vi.mock('nostr-tools', async (importOriginal) => {
+  const real = await importOriginal<typeof import('nostr-tools')>();
+  return {
+    ...real,
+    nip57: { ...real.nip57, getZapEndpoint: async () => 'https://pay.example/callback' },
+  };
+});
 vi.mock('@nostrify/react/login', () => ({ useNostrLogin: () => ({ logins: [{ pubkey: ME }] }) }));
 
 import { AccountRelayProvider } from '@/components/AccountRelayProvider';
@@ -66,6 +79,7 @@ import { useAppContext } from '@/hooks/useAppContext';
 import { useDeleteGratitudeEntry } from '@/hooks/useDeleteGratitudeEntry';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
 import { useNostrPublish } from '@/hooks/useNostrPublish';
+import { useZaps } from '@/hooks/useZaps';
 import { DEFAULT_RELAYS } from '@/lib/defaultRelays';
 import { IncompleteRelayReadError } from '@/lib/relayQuery';
 
@@ -111,6 +125,7 @@ async function setup() {
       publish: useNostrPublish(),
       remove: useDeleteGratitudeEntry(),
       check: useEntryBaseCheck(),
+      zaps: useZaps(entry, null, null),
     }),
     { wrapper }
   );
@@ -223,10 +238,42 @@ describe('default relays: the check before a save', () => {
   }, 15_000);
 });
 
-describe("a person's own relay list", () => {
-  const ownList = (tags: string[][]) =>
-    ({ id: 'l', pubkey: ME, kind: 10002, created_at: 50, content: '', sig: 's', tags }) as NostrEvent;
+const ownList = (tags: string[][]) =>
+  ({ id: 'l', pubkey: ME, kind: 10002, created_at: 50, content: '', sig: 's', tags }) as NostrEvent;
 
+describe('where a zap asks for its receipt to be published', () => {
+  /** Zaps, and returns the relays named in the request the payment service gets. */
+  async function zapRelays() {
+    const fetchMock = vi.fn(async (_url: string) => Response.json({ pr: 'lnbc1' }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const hook = await setup();
+      await act(() => hook.current.zaps.zap(21, ''));
+      const call = fetchMock.mock.calls.find(([url]) => url.startsWith('https://pay.example/callback'));
+      const request = JSON.parse(new URL(call![0]).searchParams.get('nostr')!) as NostrEvent;
+      expect(request.kind).toBe(9734);
+      return request.tags.find(([name]) => name === 'relays')!.slice(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  }
+
+  it('the write relays, not Ditto, on the defaults', async () => {
+    expect((await zapRelays()).sort()).toEqual([...WRITE_RELAYS].sort());
+  });
+
+  it('the write relays only, on an own list with a read-only relay', async () => {
+    stored[NOS] = [ownList([['r', 'wss://both'], ['r', 'wss://in', 'read'], ['r', 'wss://out', 'write']])];
+    expect(await zapRelays()).toEqual(['wss://both', 'wss://out']);
+  });
+
+  it('the read relays, on an own list without any write relay', async () => {
+    stored[NOS] = [ownList([['r', 'wss://in', 'read'], ['r', 'wss://in2', 'read']])];
+    expect(await zapRelays()).toEqual(['wss://in', 'wss://in2']);
+  });
+});
+
+describe("a person's own relay list", () => {
   it.each([
     ['without Ditto', [['r', 'wss://mine']]],
     ['with Ditto for reading only', [['r', 'wss://mine'], ['r', DITTO, 'read']]],

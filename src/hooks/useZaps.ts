@@ -273,12 +273,18 @@ export function useZaps(
 
       const zapAmount = amount * 1000; // convert to millisats
 
+      // Where the receipt gets published, so write relays only. A list without
+      // any gets its read relays: a zap request has to name somewhere, and
+      // that is where this person would look for the receipt.
+      const { relays } = config.relayMetadata;
+      const writeRelays = relays.filter(r => r.write);
+      const receiptRelays = (writeRelays.length > 0 ? writeRelays : relays).map(r => r.url);
+
       const zapRequest = nip57.makeZapRequest({
         profile: actualTarget.pubkey,
         event: event,
         amount: zapAmount,
-        // Where the receipt gets published, so write relays only.
-        relays: config.relayMetadata.relays.filter(r => r.write).map(r => r.url),
+        relays: receiptRelays,
         comment
       });
 
