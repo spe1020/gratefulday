@@ -15,6 +15,7 @@ import { AppProvider } from '@/components/AppProvider';
 import { AccountRelayProvider } from '@/components/AccountRelayProvider';
 import { NWCProvider } from '@/contexts/NWCContext';
 import { AppConfig } from '@/contexts/AppContext';
+import { DEFAULT_RELAYS } from '@/lib/defaultRelays';
 import { DEFAULT_TEACHING_PREFERENCES } from '@/lib/teachingUtils';
 import AppRouter from './AppRouter';
 
@@ -36,16 +37,7 @@ const queryClient = new QueryClient({
 
 const defaultConfig: AppConfig = {
   theme: "light",
-  relayMetadata: {
-    relays: [
-      { url: 'wss://relay.damus.io', read: true, write: true },
-      { url: 'wss://relay.nostr.band', read: true, write: true },
-      { url: 'wss://nos.lol', read: true, write: true },
-      { url: 'wss://relay.primal.net', read: true, write: true },
-      { url: 'wss://nostr.wine', read: true, write: true },
-    ],
-    updatedAt: 0,
-  },
+  relayMetadata: DEFAULT_RELAYS,
   defaultWalletApp: 'none',
   teachingPreferences: DEFAULT_TEACHING_PREFERENCES,
 };

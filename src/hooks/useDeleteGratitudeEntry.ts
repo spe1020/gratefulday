@@ -4,7 +4,8 @@ import type { NostrEvent } from '@nostrify/nostrify';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
 import { signWithTimeout } from '@/hooks/useNostrPublish';
-import { useAssertStillActive } from '@/hooks/useRelayListGate';
+import { useAssertStillActive, useRelayListGate } from '@/hooks/useRelayListGate';
+import { copyDeletion } from '@/lib/copyDeletion';
 import { addEntryTombstone, entryAddress } from '@/lib/entryTombstones';
 import {
   type EntryBase,
@@ -40,6 +41,7 @@ export function useDeleteGratitudeEntry() {
   const { nostr } = useNostr();
   const { user } = useCurrentUser();
   const checkEntryBase = useEntryBaseCheck();
+  const waitForRelayList = useRelayListGate();
   const assertStillActive = useAssertStillActive();
   const queryClient = useQueryClient();
 
@@ -66,6 +68,7 @@ export function useDeleteGratitudeEntry() {
       );
       if (status === 'conflict') throw new EntryChangedElsewhereError();
 
+      const relayList = await waitForRelayList(user.pubkey);
       const deletion = await signWithTimeout(user.signer, {
         kind: 5,
         content: 'Deleted gratitude entry',
@@ -81,6 +84,7 @@ export function useDeleteGratitudeEntry() {
       assertStillActive(user.pubkey);
 
       await nostr.event(deletion, { signal: AbortSignal.timeout(5000) });
+      copyDeletion(nostr, deletion, relayList);
 
       return { deletion, dateString };
     },

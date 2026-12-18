@@ -277,7 +277,8 @@ export function useZaps(
         profile: actualTarget.pubkey,
         event: event,
         amount: zapAmount,
-        relays: config.relayMetadata.relays.map(r => r.url),
+        // Where the receipt gets published, so write relays only.
+        relays: config.relayMetadata.relays.filter(r => r.write).map(r => r.url),
         comment
       });
 

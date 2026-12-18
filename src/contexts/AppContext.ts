@@ -5,6 +5,11 @@ export type Theme = "dark" | "light" | "system";
 export interface RelayMetadata {
   /** List of relays with read/write permissions */
   relays: { url: string; read: boolean; write: boolean }[];
+  /**
+   * Relays that are also sent deletions, and nothing else. Only the app's
+   * default list has any: a person's own list is used exactly as it is.
+   */
+  deletionRelays?: string[];
   /** Unix timestamp of when the relay list was last updated */
   updatedAt: number;
 }

@@ -4,6 +4,8 @@ import { useMutation, type UseMutationResult } from "@tanstack/react-query";
 import { useCurrentUser } from "./useCurrentUser";
 import { useAssertStillActive, useRelayListGate } from "./useRelayListGate";
 
+import { copyDeletion } from "@/lib/copyDeletion";
+
 import type { NostrEvent, NostrSigner } from "@nostrify/nostrify";
 
 const SIGN_TIMEOUT_MS = 20_000;
@@ -48,7 +50,7 @@ export function useNostrPublish(): UseMutationResult<NostrEvent> {
       if (user) {
         // Never publish for an account before its own relay list is known:
         // until then the relays in effect may not be the ones it chose.
-        await waitForRelayList(user.pubkey);
+        const relayList = await waitForRelayList(user.pubkey);
 
         const tags = t.tags ?? [];
 
@@ -70,6 +72,7 @@ export function useNostrPublish(): UseMutationResult<NostrEvent> {
         assertStillActive(user.pubkey);
 
         await nostr.event(event, { signal: AbortSignal.timeout(5000) });
+        copyDeletion(nostr, event, relayList);
         return event;
       } else {
         throw new Error("User is not logged in");

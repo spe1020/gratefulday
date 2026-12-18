@@ -14,8 +14,8 @@
  * unknown — never as empty — and skip the write.
  *
  * Why a majority and not every relay: one dead relay in the user's list would
- * otherwise block every write forever (at the time of writing,
- * `wss://relay.nostr.band` from the default list never answers). A majority
+ * otherwise block every write forever (`wss://relay.nostr.band`, a default
+ * until December 2026, never answered for weeks). A majority
  * still rules out the failure this guards against: a slow network or a stalled
  * read returning an empty, partial result.
  *
