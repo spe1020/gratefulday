@@ -143,9 +143,10 @@ export function useAppSettings(): UseAppSettingsResult {
     if (!pubkey || !user) return null;
     // The strict read that guards a write uses this account's own resolved
     // relay list, never one in effect before it was known.
-    const { relays } = await waitForRelayList(pubkey);
+    const { relays, requiredAnswers } = await waitForRelayList(pubkey);
     const events = await queryForWrite(nostr, readRelayUrls(relays), settingsFilter, {
       timeoutMs: SETTINGS_READ_TIMEOUT_MS,
+      requiredAnswers,
     });
     // Bounded like encrypt and sign: a bunker that never answers the decrypt
     // must not hold the write queue (and its cross-tab lock) forever. A
