@@ -2,11 +2,11 @@ import { describe, it, expect } from 'vitest';
 import type { NostrEvent } from '@nostrify/nostrify';
 import {
   MAX_HASHTAGS,
+  TAGGED_HASHTAGS,
   filterTaggedNotes,
+  hasGratitudeTag,
   hasMeaningfulContent,
-  hasReplyGratitudeTag,
   isHashtagSpam,
-  isReply,
 } from './taggedFeedUtils';
 
 function note(overrides: Partial<NostrEvent> = {}): NostrEvent {
@@ -22,12 +22,11 @@ function note(overrides: Partial<NostrEvent> = {}): NostrEvent {
   };
 }
 
-describe('isReply', () => {
-  it('treats a note with an e tag as a reply', () => {
-    expect(isReply(note({ tags: [['e', 'parent']] }))).toBe(true);
-  });
-  it('treats a plain tagged note as standalone', () => {
-    expect(isReply(note())).toBe(false);
+describe('TAGGED_HASHTAGS', () => {
+  it('is the list Seth approved (Community decision 2)', () => {
+    expect([...TAGGED_HASHTAGS].sort()).toEqual(
+      ['blessed', 'grateful', 'gratefulchain', 'gratefulday', 'thankful']
+    );
   });
 });
 
@@ -53,15 +52,29 @@ describe('isHashtagSpam', () => {
   });
 });
 
-describe('hasReplyGratitudeTag', () => {
-  it('accepts any of the gratitude tags (same set as roots)', () => {
-    for (const tag of ['grateful', 'gratefulchain', 'thankful', 'blessed', 'faithstr', 'biblestr']) {
-      expect(hasReplyGratitudeTag(note({ tags: [['t', tag]] }))).toBe(true);
+describe('hasGratitudeTag', () => {
+  it('accepts each feed tag', () => {
+    for (const tag of ['grateful', 'gratefulchain', 'thankful', 'blessed', 'gratefulday']) {
+      expect(hasGratitudeTag(note({ tags: [['t', tag]] }))).toBe(true);
     }
   });
-  it('rejects a note with no gratitude tag', () => {
-    expect(hasReplyGratitudeTag(note({ tags: [['t', 'nostr']] }))).toBe(false);
-    expect(hasReplyGratitudeTag(note({ tags: [] }))).toBe(false);
+  it('rejects faithstr and biblestr on their own', () => {
+    expect(hasGratitudeTag(note({ tags: [['t', 'faithstr']] }))).toBe(false);
+    expect(hasGratitudeTag(note({ tags: [['t', 'biblestr']] }))).toBe(false);
+    expect(hasGratitudeTag(note({ tags: [['t', 'faithstr'], ['t', 'biblestr']] }))).toBe(false);
+  });
+  it('accepts a faith post that also carries a gratitude tag', () => {
+    expect(hasGratitudeTag(note({ tags: [['t', 'faithstr'], ['t', 'grateful']] }))).toBe(true);
+    expect(hasGratitudeTag(note({ tags: [['t', 'biblestr'], ['t', 'thankful']] }))).toBe(true);
+  });
+  it('rejects a note with no feed tag', () => {
+    expect(hasGratitudeTag(note({ tags: [['t', 'nostr']] }))).toBe(false);
+    expect(hasGratitudeTag(note({ tags: [] }))).toBe(false);
+  });
+  it('matches exactly, like a relay #t query', () => {
+    expect(hasGratitudeTag(note({ tags: [['t', 'Grateful']] }))).toBe(false);
+    expect(hasGratitudeTag(note({ tags: [['t']] }))).toBe(false);
+    expect(hasGratitudeTag(note({ tags: [['p', 'grateful']] }))).toBe(false);
   });
 });
 
@@ -95,6 +108,27 @@ describe('filterTaggedNotes', () => {
       tags: [['e', 'root'], ['t', 'grateful'], ...Array.from({ length: MAX_HASHTAGS }, (_, i) => ['t', `x${i}`])],
     });
     expect(filterTaggedNotes([emptyReply, spamReply])).toEqual([]);
+  });
+
+  it('shows #gratefulday notes, the tag the app\'s own shared notes carry', () => {
+    const shared = note({ id: 'shared', tags: [['t', 'gratefulday']] });
+    expect(filterTaggedNotes([shared]).map((e) => e.id)).toEqual(['shared']);
+  });
+
+  it('drops faith posts with only #faithstr or #biblestr, keeps those with a gratitude tag too', () => {
+    const faithOnly = note({ id: 'faith-only', tags: [['t', 'faithstr']] });
+    const bibleOnly = note({ id: 'bible-only', tags: [['t', 'biblestr']] });
+    const faithGrateful = note({ id: 'faith-grateful', tags: [['t', 'faithstr'], ['t', 'grateful']] });
+    const bibleBlessed = note({ id: 'bible-blessed', tags: [['t', 'biblestr'], ['t', 'blessed']] });
+    const faithReply = note({ id: 'faith-reply', tags: [['e', 'root'], ['t', 'faithstr']] });
+
+    const result = filterTaggedNotes([faithOnly, bibleOnly, faithGrateful, bibleBlessed, faithReply]);
+    expect(result.map((e) => e.id)).toEqual(['faith-grateful', 'bible-blessed']);
+  });
+
+  it('drops a root note a relay sent back without any feed tag', () => {
+    const untagged = note({ id: 'untagged', tags: [['t', 'nostr']] });
+    expect(filterTaggedNotes([untagged])).toEqual([]);
   });
 
   it('dedups by id, keeping the first occurrence and preserving order', () => {

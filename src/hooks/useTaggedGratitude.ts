@@ -17,7 +17,7 @@ function tagsForFilter(filter: TaggedFilter): string[] {
 }
 
 /**
- * Fetch open-network kind 1 notes tagged #grateful / #gratefulchain.
+ * Fetch open-network kind 1 notes carrying any of `TAGGED_HASHTAGS`.
  *
  * Unlike the kind-36669 community journal, this inherits arbitrary public
  * Nostr content. Notes are newest-first; `until`-based pagination loads older
