@@ -10,11 +10,13 @@ import { Button } from '@/components/ui/button';
  * word for word, with the replacement lines Seth approved in P338 (the
  * "Privacy copy check" section of
  * OUTBOX/GRATEFUL_DAY_ACCOUNT_DELETION_5_1_1_V_AND_PRIVACY_COPY_2026_12_05.md).
- * Contact and effective date from Seth (P355). Don't edit the copy here
+ * Contact from Seth (P355). The old-entries lines under "Deleting" are from
+ * OUTBOX/GRATEFUL_DAY_OLD_ENTRIES_COPY_2026_12_15.md, approved by Seth. The
+ * effective date is the day the latest change goes live. Don't edit the copy here
  * without a matching change to the approved text.
  */
 export const PRIVACY_CONTACT_EMAIL = 'support@zap.cooking';
-export const PRIVACY_EFFECTIVE_DATE = 'December 8, 2026';
+export const PRIVACY_EFFECTIVE_DATE = 'December 17, 2026';
 
 export default function Privacy() {
   useHead({
@@ -112,9 +114,10 @@ export default function Privacy() {
             </li>
             <li>
               Private reflections left on relays are encrypted. Without your key, no one can open them. If you saved
-              your key elsewhere, or use it on the web or in another app, your account and journal still work there.
+              your key elsewhere, or use it on the web or in another app, your account still works there, with any of
+              your journal that relays still have.
             </li>
-            <li>Public days and notes you've shared stay on relays, and others may have copied them.</li>
+            <li>Public days and notes you've shared may stay on relays, and others may have copied them.</li>
             <li>How long relays keep data is up to each relay.</li>
             <li>To stop sending data, sign out or delete your account.</li>
           </ul>
