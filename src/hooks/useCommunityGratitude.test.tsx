@@ -80,7 +80,20 @@ vi.mock('@/hooks/useTaggedGratitude', () => ({
   useTaggedGratitude: () => ({
     data: {
       pages: [
-        [{ id: 'note', pubkey: 'c'.repeat(64), kind: 1, created_at: 5, content: 'tagged note', sig: '', tags: [] }],
+        {
+          events: [
+            {
+              id: 'note',
+              pubkey: 'c'.repeat(64),
+              kind: 1,
+              created_at: 5,
+              content: 'tagged note',
+              sig: '',
+              tags: [['t', 'grateful']],
+            },
+          ],
+          next: undefined,
+        },
       ],
     },
     isLoading: false,

@@ -30,7 +30,7 @@ export function CommunityFeed() {
   // entries left untouched (first-party). Each card routes by event.kind.
   const events = useMemo(
     () =>
-      mergeFeedEvents(journal.data ?? [], (tagged.data?.pages ?? []).flat(), {
+      mergeFeedEvents(journal.data ?? [], (tagged.data?.pages ?? []).flatMap((page) => page.events), {
         hiddenIds,
         mutedPubkeys,
       }),
