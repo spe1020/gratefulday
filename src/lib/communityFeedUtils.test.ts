@@ -68,3 +68,53 @@ describe('mergeFeedEvents', () => {
     expect(merged.map((e) => e.id)).toEqual(['a']);
   });
 });
+
+describe('one card per person per day', () => {
+  const ANN = 'ann';
+  const PUBLISHED = 1_781_308_800; // 2026-06-13 00:00 UTC
+  const entry = (pubkey = ANN, day = '164', publishedAt = PUBLISHED): NostrEvent => ({
+    id: `entry-${pubkey}-${day}-${publishedAt}`,
+    pubkey,
+    created_at: publishedAt + 3600,
+    kind: 36669,
+    tags: [['d', '2026-06-13'], ['day', day], ['published_at', String(publishedAt)]],
+    content: 'entry',
+    sig: 'sig',
+  });
+  const share = (id: string, tags: string[][], pubkey = ANN, created_at = PUBLISHED + 7200): NostrEvent => ({
+    id,
+    pubkey,
+    created_at,
+    kind: 1,
+    tags,
+    content: 'Day 164',
+    sig: 'sig',
+  });
+  const SHARE_TAGS = [['t', 'gratefulday'], ['t', 'gratefuldayspace'], ['day', '164']];
+
+  it('drops a shared note when the same person\'s entry for that day is in the feed', () => {
+    const web = share('web', [...SHARE_TAGS, ['d', '2026-06-13']]);
+    const iphone = share('iphone', SHARE_TAGS);
+    const merged = mergeFeedEvents([entry()], [web, iphone]);
+    expect(merged.map((e) => e.id)).toEqual([entry().id]);
+  });
+
+  it('keeps the shared note when there is no entry for that day in the feed', () => {
+    expect(mergeFeedEvents([], [share('s', SHARE_TAGS)]).map((e) => e.id)).toEqual(['s']);
+  });
+
+  it('keeps it when the entry is someone else\'s, or another day', () => {
+    const merged = mergeFeedEvents([entry('bob'), entry(ANN, '165')], [share('s', SHARE_TAGS)]);
+    expect(merged.map((e) => e.id)).toContain('s');
+  });
+
+  it('keeps it when the entry with that day number is from another year', () => {
+    const lastYear = entry(ANN, '164', PUBLISHED - 365 * 86_400);
+    expect(mergeFeedEvents([lastYear], [share('s', SHARE_TAGS)]).map((e) => e.id)).toContain('s');
+  });
+
+  it('keeps a note with a day tag but no #gratefulday, which isn\'t a share', () => {
+    const other = share('other', [['t', 'grateful'], ['day', '164']]);
+    expect(mergeFeedEvents([entry()], [other]).map((e) => e.id)).toContain('other');
+  });
+});

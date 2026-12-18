@@ -37,7 +37,7 @@ function replaces(a: NostrEvent, b: NostrEvent): boolean {
 }
 
 /** Split `entries` by author into requests within the limits above. */
-function toRequests(entries: NostrEvent[]): NostrFilter[][] {
+export function toRequests(entries: NostrEvent[]): NostrFilter[][] {
   const requests: Map<string, string[]>[] = [];
   let current = new Map<string, string[]>();
   let count = 0;
