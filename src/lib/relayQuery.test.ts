@@ -75,6 +75,39 @@ describe('hasReadQuorum', () => {
   });
 });
 
+describe('queryForWrite with requiredAnswers', () => {
+  const requiredAnswers = { from: ['wss://a', 'wss://b', 'wss://c'], atLeast: 2 };
+  const ok = { kind: 'eose' } as const;
+  const hang = { kind: 'hang' } as const;
+
+  it('throws when a majority answered but too few of the required relays did', async () => {
+    const { client } = fakeClient({ 'wss://a': hang, 'wss://b': hang, 'wss://c': ok, 'wss://d': ok, 'wss://e': ok });
+    await expect(
+      queryForWrite(client, FIVE, FILTERS, { timeoutMs: 50, graceMs: 5, requiredAnswers })
+    ).rejects.toBeInstanceOf(IncompleteRelayReadError);
+    await expect(queryForWrite(client, FIVE, FILTERS, { timeoutMs: 50, graceMs: 5 })).resolves.toEqual([]);
+  });
+
+  it('still needs a majority when the required relays answered', async () => {
+    const { client } = fakeClient({ 'wss://a': ok, 'wss://b': ok, 'wss://c': hang, 'wss://d': hang, 'wss://e': hang });
+    await expect(
+      queryForWrite(client, FIVE, FILTERS, { timeoutMs: 50, requiredAnswers })
+    ).rejects.toBeInstanceOf(IncompleteRelayReadError);
+  });
+
+  it('waits past the grace period for a slow required relay', async () => {
+    const { client } = fakeClient({
+      'wss://a': { kind: 'eose', delayMs: 100, events: [ev('late')] },
+      'wss://b': hang,
+      'wss://c': ok,
+      'wss://d': ok,
+      'wss://e': ok,
+    });
+    const events = await queryForWrite(client, FIVE, FILTERS, { timeoutMs: 2000, graceMs: 5, requiredAnswers });
+    expect(events.map((e) => e.id)).toEqual(['late']);
+  });
+});
+
 describe('queryForWrite', () => {
   it('passes when 3 of 5 relays send EOSE, and returns their events deduped', async () => {
     const { client, calls } = fakeClient({

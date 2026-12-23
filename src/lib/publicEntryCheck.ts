@@ -13,7 +13,7 @@ import {
   mergeTombstones,
   tombstonesFromDeletions,
 } from '@/lib/entryTombstones';
-import { queryForWrite, type RelayReqClient } from '@/lib/relayQuery';
+import { queryForWrite, type RelayReqClient, type RequiredAnswers } from '@/lib/relayQuery';
 
 /** Wait at most this long for a majority of the relays to answer one request. */
 const CHECK_TIMEOUT_MS = 4000;
@@ -77,14 +77,15 @@ export function toRequests(entries: NostrEvent[]): NostrFilter[][] {
  *
  * `entries` holds one public entry per author and day. Throws
  * `IncompleteRelayReadError` if any request wasn't answered by a majority of
- * `relays`: "couldn't ask" must never be read as "nothing changed".
+ * `relays`, and by any `requiredAnswers`: "couldn't ask" must never be read as "nothing changed".
  */
 export async function checkPublicEntries(
   client: RelayReqClient,
   relays: string[],
   entries: NostrEvent[],
   isValid: (event: NostrEvent) => boolean,
-  signal: AbortSignal
+  signal: AbortSignal,
+  requiredAnswers?: RequiredAnswers
 ): Promise<NostrEvent[]> {
   const requests = toRequests(entries);
   const events: NostrEvent[] = [];
@@ -93,7 +94,11 @@ export async function checkPublicEntries(
       requests
         .slice(i, i + PARALLEL_REQUESTS)
         .map((filters) =>
-          queryForWrite(client, relays, filters, { timeoutMs: CHECK_TIMEOUT_MS, signal })
+          queryForWrite(client, relays, filters, {
+            timeoutMs: CHECK_TIMEOUT_MS,
+            signal,
+            requiredAnswers,
+          })
         )
     );
     events.push(...answers.flat());

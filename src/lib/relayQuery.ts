@@ -14,8 +14,8 @@
  * unknown — never as empty — and skip the write.
  *
  * Why a majority and not every relay: one dead relay in the user's list would
- * otherwise block every write forever (at the time of writing,
- * `wss://relay.nostr.band` from the default list never answers). A majority
+ * otherwise block every write forever (`wss://relay.nostr.band`, a default
+ * until December 2026, never answered for weeks). A majority
  * still rules out the failure this guards against: a slow network or a stalled
  * read returning an empty, partial result.
  *
@@ -48,21 +48,29 @@ export class IncompleteRelayReadError extends Error {
     readonly answered: number,
     readonly total: number
   ) {
-    super(`Only ${answered} of ${total} relays answered in time`);
+    super(`Too few relays answered in time (${answered} of ${total})`);
     this.name = 'IncompleteRelayReadError';
   }
+}
+
+/** A read also needs `atLeast` of the relays in `from` to answer. */
+export interface RequiredAnswers {
+  from: string[];
+  atLeast: number;
 }
 
 export interface QueryForWriteOptions {
   /** Hard limit for the whole read. */
   timeoutMs: number;
   /**
-   * Once a majority has answered, how long to keep waiting for the rest
+   * Once enough have answered, how long to keep waiting for the rest
    * before returning. Keeps one dead relay from adding the full timeout to
    * every save, while still giving slower healthy relays a moment.
    */
   graceMs?: number;
   signal?: AbortSignal;
+  /** Needed on top of a majority. */
+  requiredAnswers?: RequiredAnswers;
 }
 
 /** True when `answered` is a strict majority of `total` relays. */
@@ -74,6 +82,8 @@ interface RelayReadResult {
   events: NostrEvent[];
   /** Relays that sent EOSE before the read ended. */
   answered: number;
+  /** A majority answered, and so did any relays required on top of it. */
+  complete: boolean;
   /** Configured, de-duplicated relays asked. */
   total: number;
   /** The caller's signal aborted the read. */
@@ -88,12 +98,12 @@ async function readRelays(
   client: RelayReqClient,
   relays: string[],
   filters: NostrFilter[],
-  { timeoutMs, graceMs = 750, signal }: QueryForWriteOptions
+  { timeoutMs, graceMs = 750, signal, requiredAnswers }: QueryForWriteOptions
 ): Promise<RelayReadResult> {
   const urls = [...new Set(relays)];
-  if (urls.length === 0) return { events: [], answered: 0, total: 0, aborted: false };
+  if (urls.length === 0) return { events: [], answered: 0, complete: false, total: 0, aborted: false };
 
-  if (signal?.aborted) return { events: [], answered: 0, total: urls.length, aborted: true };
+  if (signal?.aborted) return { events: [], answered: 0, complete: false, total: urls.length, aborted: true };
 
   const controller = new AbortController();
   let release!: () => void;
@@ -108,7 +118,11 @@ async function readRelays(
   const timer = setTimeout(release, timeoutMs);
 
   const events = new Map<string, NostrEvent>();
-  let answered = 0;
+  const answeredUrls = new Set<string>();
+  const isComplete = () =>
+    hasReadQuorum(answeredUrls.size, urls.length) &&
+    (!requiredAnswers ||
+      requiredAnswers.from.filter((url) => answeredUrls.has(url)).length >= requiredAnswers.atLeast);
   let finished = 0;
   let graceTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -130,11 +144,11 @@ async function readRelays(
       // Abort, socket error, or relay failure: this relay did not answer.
     }
     if (controller.signal.aborted && !gotEose) return;
-    if (gotEose) answered++;
+    if (gotEose) answeredUrls.add(url);
     finished++;
     if (finished === urls.length) {
       release();
-    } else if (gotEose && graceTimer === undefined && hasReadQuorum(answered, urls.length)) {
+    } else if (gotEose && graceTimer === undefined && isComplete()) {
       graceTimer = setTimeout(release, graceMs);
     }
   });
@@ -151,7 +165,8 @@ async function readRelays(
 
   return {
     events: [...events.values()],
-    answered,
+    answered: answeredUrls.size,
+    complete: isComplete(),
     total: urls.length,
     aborted: signal?.aborted ?? false,
   };
@@ -159,8 +174,9 @@ async function readRelays(
 
 /**
  * Strict read for a result that is about to decide a write. Throws
- * `IncompleteRelayReadError` unless a strict majority of the relays answered
- * before the timeout (an external abort also throws).
+ * `IncompleteRelayReadError` unless a strict majority of the relays, and any
+ * `requiredAnswers`, answered before the timeout (an external abort also
+ * throws).
  */
 export async function queryForWrite(
   client: RelayReqClient,
@@ -168,8 +184,13 @@ export async function queryForWrite(
   filters: NostrFilter[],
   options: QueryForWriteOptions
 ): Promise<NostrEvent[]> {
-  const { events, answered, total, aborted } = await readRelays(client, relays, filters, options);
-  if (aborted || !hasReadQuorum(answered, total)) {
+  const { events, answered, complete, total, aborted } = await readRelays(
+    client,
+    relays,
+    filters,
+    options
+  );
+  if (aborted || !complete) {
     throw new IncompleteRelayReadError(answered, total);
   }
   return events;

@@ -41,7 +41,7 @@ export function useEntryBaseCheck() {
     async (pubkey: string, dateString: string, base: EntryBase | null): Promise<EntryBaseCheckResult> => {
       // Read from this account's own relays: "no newer version" on relays
       // it doesn't use would say nothing.
-      const { relays } = await waitForRelayList(pubkey);
+      const { relays, requiredAnswers } = await waitForRelayList(pubkey);
       const events = await queryForWrite(
         nostr,
         readRelayUrls(relays),
@@ -49,7 +49,7 @@ export function useEntryBaseCheck() {
           { kinds: [36669], authors: [pubkey], '#d': [dateString], limit: 5 },
           { kinds: [5], authors: [pubkey], '#a': [entryAddress(pubkey, dateString)], limit: 20 },
         ],
-        { timeoutMs: BASE_CHECK_TIMEOUT_MS }
+        { timeoutMs: BASE_CHECK_TIMEOUT_MS, requiredAnswers }
       );
 
       const address = entryAddress(pubkey, dateString);
