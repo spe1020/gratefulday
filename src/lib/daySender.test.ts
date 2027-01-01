@@ -88,7 +88,7 @@ describe('a retry', () => {
   });
 
   it('sends nothing when too few relays answer, and keeps it', async () => {
-    relays.modes = { [B]: 'down', [C]: 'down' };
+    relays.modes = { [B]: 'silent', [C]: 'silent' }; // they would take it
     waiting(entry('mine', 200), 'public');
     await retry();
     expect(relays.sent).toEqual([]);
@@ -149,9 +149,11 @@ describe('a deletion and the relays that only get deletions', () => {
     waiting(deletion('gone', 200), 'deletion', []);
     const run = () => retryDay({ ...deps(), relayList: async () => withCopy }, D, new AbortController().signal);
     await run();
-    await run();
-    expect(relays.sent.filter(({ url }) => url === ditto)).toHaveLength(1);
     expect(ids()).toEqual(['gone sending']);
+    relays.modes = {};
+    await run();
+    expect(ids()).toEqual([]);
+    expect(relays.sent.filter(({ url }) => url === ditto)).toHaveLength(1);
   });
 });
 
@@ -201,6 +203,14 @@ describe('a newer change while one is waiting', () => {
     }
   );
 
+  it('without cross-tab locks, another tab may still be signing: nothing is sent', async () => {
+    waiting(OLD, 'public');
+    startDayChange(ME, D, 'private');
+    expect(await retry()).toBe(false);
+    expect(relays.sent).toEqual([]);
+    expect(getDayRecord(ME, D)!.starting?.kind).toBe('private');
+  });
+
   it('our own older tries on relays are not taken for another device', async () => {
     waiting(OLD, 'public');
     waiting(entry('new', 300), 'public', [B], BASE);
@@ -249,6 +259,15 @@ describe('accounts', () => {
     expect(JSON.stringify(localStorage)).not.toContain('text of held');
     expect(getDayRecord(ME, D)).toMatchObject({ changes: [], erased: [{ id: 'held', created_at: 200 }] });
     expect(getDayRecord(ME, '2026-12-02')!.changes).toHaveLength(1);
+  });
+
+  it('so does text held when a deletion fails after signing out', () => {
+    setSignedInAccounts([ME]);
+    waiting(entry('old', 200), 'public');
+    waiting(deletion('gone', 300), 'deletion', []);
+    setSignedInAccounts([]);
+    failDayChange(ME, D, 'deletion', 'gone');
+    expect(JSON.stringify(localStorage)).not.toContain('text of old');
   });
 
   it('text that becomes held after signing out goes too', () => {

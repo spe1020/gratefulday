@@ -377,6 +377,27 @@ describe('while it waits', () => {
   });
 });
 
+it('another device changes the day while someone is writing: the writing stays, and nothing replaces either version', async () => {
+  start(false);
+  relays.modes = { [B]: 'refuses', [C]: 'refuses' };
+  openPage();
+  await save('mine', 'Public');
+  await message();
+  toast.mockClear();
+  relays.modes = {};
+  relays.sent = [];
+  await write('mine, and more');
+  putOn([C], entry('theirs', TODAY, T - 500, 'their words'));
+  await later();
+  await waitFor(() => expect(line()).toContain('January 2 changed on another device.'));
+  expect(screen.getByTestId('editor')).toHaveValue('mine, and more');
+  expect(screen.queryByRole('button', { name: /delete entry/i })).toBeNull();
+  await press(SAVE);
+  expect((await message()).title).toBe('This day changed on another device');
+  expect(screen.getByTestId('editor')).toHaveValue('mine, and more');
+  expect(relays.sent).toEqual([]);
+});
+
 describe.each([['today', TODAY, 'January 2'], ['a past day', '2027-01-01', 'January 1'], ['a day from last year', '2026-12-20', 'December 20, 2026']])(
   'another device changed it too: %s',
   (_name, d, label) => {
