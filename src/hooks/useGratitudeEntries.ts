@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { useNostr } from '@nostrify/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import { useAppContext } from '@/hooks/useAppContext';
+import { getDayRecord, getDayRecords, withDayChanges } from '@/lib/dayOutbox';
 import { checkPublicEntries } from '@/lib/publicEntryCheck';
 import { readRelayUrls } from '@/lib/relayQuery';
 import { dedupeEntriesByDTag } from '@/lib/streakUtils';
@@ -31,7 +32,7 @@ export function useGratitudeEntries(pubkey: string | undefined) {
       if (!pubkey) return [];
 
       const signal = AbortSignal.any([c.signal, AbortSignal.timeout(3000)]);
-      const events = await nostr.query(
+      const found = await nostr.query(
         [
           {
             kinds: [36669],
@@ -47,6 +48,8 @@ export function useGratitudeEntries(pubkey: string | undefined) {
         ],
         { signal }
       );
+      // What is still being sent from here counts, even if no relay has it.
+      const events = withDayChanges(found, getDayRecords(pubkey));
 
       const tombstones = mergeTombstones(
         getEntryTombstones(),
@@ -83,7 +86,7 @@ export function useGratitudeEntry(pubkey: string | undefined, dateString: string
       if (!pubkey || !dateString) return null;
 
       const signal = AbortSignal.any([c.signal, AbortSignal.timeout(1500)]);
-      const events = await nostr.query(
+      const found = await nostr.query(
         [
           {
             kinds: [36669],
@@ -99,13 +102,16 @@ export function useGratitudeEntry(pubkey: string | undefined, dateString: string
         { signal }
       );
 
+      // The loaded copy goes last, so a relay's copy wins a tie, as in the check
+      // before a save. What is still being sent from here counts as well.
+      const loaded = queryClient.getQueryData<NostrEvent | null>(queryKey);
+      const record = getDayRecord(pubkey, dateString);
+      const events = withDayChanges(loaded ? [...found, loaded] : found, record ? [record] : []);
       const tombstones = mergeTombstones(
         getEntryTombstones(),
         tombstonesFromDeletions(events, pubkey)
       );
-      // Last, so a relay's copy wins a tie, as in the check before a save.
-      const loaded = queryClient.getQueryData<NostrEvent | null>(queryKey);
-      const candidates = (loaded ? [...events, loaded] : events).filter(
+      const candidates = events.filter(
         (e) =>
           isAuthoredBy(e, pubkey) &&
           validateGratitudeEntry(e) &&

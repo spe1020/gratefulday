@@ -13,6 +13,9 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx';
 import { WalletModal } from '@/components/WalletModal';
 import { SettingsModal } from '@/components/SettingsModal';
+import { LogOutDialog } from '@/components/LogOutDialog';
+import { logOutNotice } from '@/lib/dayCopy';
+import { getDayRecords } from '@/lib/dayOutbox';
 import { useLoggedInAccounts, type Account } from '@/hooks/useLoggedInAccounts';
 import { genUserName } from '@/lib/genUserName';
 
@@ -23,6 +26,7 @@ interface AccountSwitcherProps {
 export function AccountSwitcher({ onAddAccountClick }: AccountSwitcherProps) {
   const { currentUser, otherUsers, setLogin, removeLogin } = useLoggedInAccounts();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [logOutWarning, setLogOutWarning] = useState<string | null>(null);
 
   if (!currentUser) return null;
 
@@ -88,7 +92,12 @@ export function AccountSwitcher({ onAddAccountClick }: AccountSwitcherProps) {
           <span>Add another account</span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => removeLogin(currentUser.id)}
+          onClick={() => {
+            // Something may still be on its way to relays.
+            const notice = logOutNotice(getDayRecords(currentUser.pubkey));
+            if (notice) setLogOutWarning(notice);
+            else removeLogin(currentUser.id);
+          }}
           className='flex items-center gap-2 cursor-pointer p-2 rounded-md text-red-500'
         >
           <LogOut className='w-4 h-4' />
@@ -96,6 +105,14 @@ export function AccountSwitcher({ onAddAccountClick }: AccountSwitcherProps) {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    <LogOutDialog
+      notice={logOutWarning}
+      onStay={() => setLogOutWarning(null)}
+      onLogOut={() => {
+        setLogOutWarning(null);
+        removeLogin(currentUser.id);
+      }}
+    />
     <SettingsModal open={settingsOpen} onOpenChange={setSettingsOpen} />
     </>
   );

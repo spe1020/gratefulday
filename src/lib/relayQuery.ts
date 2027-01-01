@@ -71,6 +71,8 @@ export interface QueryForWriteOptions {
   signal?: AbortSignal;
   /** Needed on top of a majority. */
   requiredAnswers?: RequiredAnswers;
+  /** Decides whether enough relays answered, instead of the two rules above. */
+  isEnough?: (answered: ReadonlySet<string>) => boolean;
 }
 
 /** True when `answered` is a strict majority of `total` relays. */
@@ -98,7 +100,7 @@ async function readRelays(
   client: RelayReqClient,
   relays: string[],
   filters: NostrFilter[],
-  { timeoutMs, graceMs = 750, signal, requiredAnswers }: QueryForWriteOptions
+  { timeoutMs, graceMs = 750, signal, requiredAnswers, isEnough }: QueryForWriteOptions
 ): Promise<RelayReadResult> {
   const urls = [...new Set(relays)];
   if (urls.length === 0) return { events: [], answered: 0, complete: false, total: 0, aborted: false };
@@ -120,9 +122,11 @@ async function readRelays(
   const events = new Map<string, NostrEvent>();
   const answeredUrls = new Set<string>();
   const isComplete = () =>
-    hasReadQuorum(answeredUrls.size, urls.length) &&
-    (!requiredAnswers ||
-      requiredAnswers.from.filter((url) => answeredUrls.has(url)).length >= requiredAnswers.atLeast);
+    isEnough
+      ? isEnough(answeredUrls)
+      : hasReadQuorum(answeredUrls.size, urls.length) &&
+        (!requiredAnswers ||
+          requiredAnswers.from.filter((url) => answeredUrls.has(url)).length >= requiredAnswers.atLeast);
   let finished = 0;
   let graceTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -175,7 +179,7 @@ async function readRelays(
 /**
  * Strict read for a result that is about to decide a write. Throws
  * `IncompleteRelayReadError` unless a strict majority of the relays, and any
- * `requiredAnswers`, answered before the timeout (an external abort also
+ * `requiredAnswers` (or whatever `isEnough` asks for), answered before the timeout (an external abort also
  * throws).
  */
 export async function queryForWrite(

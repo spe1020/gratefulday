@@ -50,6 +50,13 @@ vi.mock('@nostrify/nostrify', async (importOriginal) => ({
   },
 }));
 
+vi.mock('@/lib/relaySend', () => ({
+  sendToRelay: async (url: string, event: NostrEvent) => {
+    (sent[url] ??= []).push(event);
+    return refusing.has(url) ? { status: 'refused', reason: 'blocked' } : { status: 'accepted' };
+  },
+}));
+
 const ME = 'a'.repeat(64);
 const DAY = '2026-12-18';
 const signer = {

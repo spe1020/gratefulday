@@ -13,6 +13,7 @@ import {
   readAccountRelays,
   writeAccountRelays,
 } from '@/lib/accountRelays';
+import { setSignedInAccounts } from '@/lib/dayOutbox';
 import { forgetOtherAccounts } from '@/lib/daySaves';
 
 interface AccountRelayProviderProps {
@@ -58,6 +59,9 @@ export function AccountRelayProvider({ children, defaultRelays }: AccountRelayPr
   // account it was written under. This provider is always mounted, so the text
   // goes even when the day editor isn't on the page.
   useEffect(() => forgetOtherAccounts(activePubkey), [activePubkey]);
+
+  // Signing out also removes readable text that would never be sent again.
+  useEffect(() => setSignedInAccounts(logins.map(({ pubkey }) => pubkey)), [logins]);
 
   // Keep in step with other tabs.
   useEffect(() => {

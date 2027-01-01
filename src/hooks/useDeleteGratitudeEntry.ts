@@ -1,11 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNostr } from '@nostrify/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
-import { signWithTimeout } from '@/hooks/useNostrPublish';
-import { useAssertStillActive, useRelayListGate } from '@/hooks/useRelayListGate';
-import { copyDeletion } from '@/lib/copyDeletion';
+import { useDayPublish } from '@/hooks/useDayPublish';
+import { lockDay, stopDaySends } from '@/lib/dayLock';
 import { addEntryTombstone, entryAddress } from '@/lib/entryTombstones';
 import {
   type EntryBase,
@@ -13,15 +11,21 @@ import {
   nextEntryCreatedAt,
   toEntryBase,
 } from '@/lib/entryVersion';
+import { isEncryptedEntry } from '@/lib/privacyUtils';
 import { unlinkWisdomReflections } from '@/lib/wisdomStore';
 
 export interface DeleteEntryInput {
   entry: NostrEvent;
   /**
    * The version on screen, when it isn't `entry`: after a save in the same
-   * window it is the event just saved. Defaults to `entry`.
+   * window it is the event just saved. Defaults to `entry`. Null when the day
+   * is already deleted elsewhere, and this only settles it.
    */
   base?: EntryBase | null;
+  /** Whether that version is public. Defaults to what `entry` is. */
+  basePublic?: boolean;
+  /** The stopped change this delete settles (see `useEntryBaseCheck`). */
+  choosing?: string;
 }
 
 /**
@@ -31,22 +35,24 @@ export interface DeleteEntryInput {
  * the day changed elsewhere (`EntryChangedElsewhereError`), too few relays
  * answered (`IncompleteRelayReadError`), or the day's newest event is dated
  * too far ahead (`EntryDateTooFarAheadError`), or the signer doesn't answer
- * (`SignerTimeoutError`).
+ * (`SignerTimeoutError`), or there is no relay to send to
+ * (`NoWriteRelaysError`).
+ *
+ * It resolves once enough relays have the deletion, or every relay had its
+ * time; `status` says how far it got (see `useDayPublish`).
  *
  * Deletion on Nostr is a request — most relays honor it, but it is
  * best-effort. On success the entry is evicted from both query caches and a
  * local tombstone is recorded so slow relays can't resurrect it on refetch.
  */
 export function useDeleteGratitudeEntry() {
-  const { nostr } = useNostr();
   const { user } = useCurrentUser();
   const checkEntryBase = useEntryBaseCheck();
-  const waitForRelayList = useRelayListGate();
-  const assertStillActive = useAssertStillActive();
+  const publishDay = useDayPublish();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ entry, base }: DeleteEntryInput) => {
+    mutationFn: async ({ entry, base, basePublic, choosing }: DeleteEntryInput) => {
       if (!user) {
         throw new Error('User is not logged in');
       }
@@ -59,34 +65,41 @@ export function useDeleteGratitudeEntry() {
         throw new Error('Entry has no date tag');
       }
 
-      // Also waits, as every publish must, until this account's relay list is
-      // known.
-      const { status, newestAt } = await checkEntryBase(
-        user.pubkey,
-        dateString,
-        base ?? toEntryBase(entry)
-      );
-      if (status === 'conflict') throw new EntryChangedElsewhereError();
+      const startedFrom = base === undefined ? toEntryBase(entry) : base;
+      stopDaySends(user.pubkey, dateString);
+      const unlock = await lockDay(user.pubkey, dateString);
+      let check: Awaited<ReturnType<typeof checkEntryBase>>;
+      try {
+        // Also waits, as every publish must, until this account's relay list
+        // is known.
+        check = await checkEntryBase(user.pubkey, dateString, startedFrom, choosing);
+        if (check.status === 'conflict') throw new EntryChangedElsewhereError();
+      } catch (error) {
+        unlock();
+        throw error;
+      }
 
-      const relayList = await waitForRelayList(user.pubkey);
-      const deletion = await signWithTimeout(user.signer, {
-        kind: 5,
-        content: 'Deleted gratitude entry',
-        tags: [
-          ['a', entryAddress(user.pubkey, dateString)],
-          ['e', entry.id],
-          ['k', '36669'],
-        ],
-        created_at: nextEntryCreatedAt(newestAt),
+      const { event: deletion, status, wasPublic } = await publishDay({
+        dateString,
+        kind: 'deletion',
+        base: startedFrom,
+        basePublic: basePublic ?? !isEncryptedEntry(entry),
+        deletedBefore: check.deletedAt,
+        known: check.known,
+        unlock,
+        build: async () => ({
+          kind: 5,
+          content: 'Deleted gratitude entry',
+          tags: [
+            ['a', entryAddress(user.pubkey, dateString)],
+            ['e', entry.id],
+            ['k', '36669'],
+          ],
+          created_at: nextEntryCreatedAt(check.newestAt),
+        }),
       });
 
-      // As for every publish: not if another account became active meanwhile.
-      assertStillActive(user.pubkey);
-
-      await nostr.event(deletion, { signal: AbortSignal.timeout(5000) });
-      copyDeletion(nostr, deletion, relayList);
-
-      return { deletion, dateString };
+      return { deletion, dateString, status, wasPublic };
     },
     onSuccess: ({ deletion, dateString }) => {
       if (!user) return;

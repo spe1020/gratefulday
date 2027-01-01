@@ -43,6 +43,18 @@ vi.mock('@/hooks/useNostrPublish', () => ({
   }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
+vi.mock('@/hooks/useDayPublish', () => ({
+  // The day's own publish path; the spy gets its outcome as callbacks.
+  useDayPublish: () => async ({ build, unlock }: { build: () => Promise<EntryEvent>; unlock: () => void }) => {
+    try {
+      const template = await build();
+      const event = await new Promise<NostrEvent>((onSuccess) => saveEntry(template, { onSuccess }));
+      return { event, status: 'confirmed', wasPublic: false };
+    } finally {
+      unlock();
+    }
+  },
+}));
 vi.mock('@/lib/relayQuery', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/relayQuery')>()),
   queryForWrite: (...args: unknown[]) => queryForWrite(...args),
@@ -71,6 +83,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDayLocks } from '@/lib/dayLock';
 import { resetDaySaves } from '@/lib/daySaves';
 import { resetSettingsSync } from '@/lib/settingsSync';
 
@@ -166,6 +179,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   resetSettingsSync();
   resetDaySaves();
+  resetDayLocks();
   client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   user = { pubkey: 'pk', method: 'bunker', signer: makeSigner() };
   entryQuery.mockReturnValue({ data: null });

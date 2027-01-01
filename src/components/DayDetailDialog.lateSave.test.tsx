@@ -41,6 +41,13 @@ const nostr = {
   },
 };
 vi.mock('@nostrify/react', () => ({ useNostr: () => ({ nostr }) }));
+// Journal saves and deletions go to each relay over its own connection.
+vi.mock('@/lib/relaySend', () => ({
+  sendToRelay: async (url: string, event: NostrEvent) => {
+    if (url === RELAYS[0]) await nostr.event(event);
+    return { status: 'accepted' };
+  },
+}));
 vi.mock('@/hooks/useAppContext', () => ({
   useAppContext: () => ({
     config: { relayMetadata: { relays: RELAYS.map((url) => ({ url, read: true, write: true })), updatedAt: 0 } },
@@ -70,6 +77,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDayLocks } from '@/lib/dayLock';
 import { SignerTimeoutError } from '@/hooks/useNostrPublish';
 import { forgetOtherAccounts, resetDaySaves, startDaySave } from '@/lib/daySaves';
 
@@ -131,6 +139,7 @@ const toasted = (title: RegExp) =>
 beforeEach(() => {
   localStorage.clear();
   resetDaySaves();
+  resetDayLocks();
   vi.clearAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'log').mockImplementation(() => {});
