@@ -4,8 +4,9 @@ import type { NostrEvent } from '@nostrify/nostrify';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { signWithTimeout, withClientTag } from '@/hooks/useNostrPublish';
 import { useAssertStillActive, useRelayListGate } from '@/hooks/useRelayListGate';
-import { trackDaySend } from '@/lib/dayLock';
+import { lockDay, stopDaySends, trackDaySend } from '@/lib/dayLock';
 import {
+  type ChangeKind,
   type NewDayChange,
   acceptDayChange,
   addDayChange,
@@ -31,17 +32,51 @@ export interface PublishedDay {
   wasPublic: boolean;
 }
 
+/** The right to change one day. End it with one of the two, once. */
+export interface DayClaim {
+  /** Nothing is being sent any more. */
+  release: () => void;
+  /** The change failed for certain. `id` is unset when it was never signed. */
+  fail: (id?: string) => void;
+}
+
+/**
+ * Start a save or deletion of a day: stop what is being sent, take the day's
+ * lock, and put on record what the person wants. That comes before every check,
+ * so that whatever fails next, an older public version is no longer sent once
+ * someone tried to delete it or make it private.
+ */
+export async function claimDay(pubkey: string, dateString: string, kind: ChangeKind): Promise<DayClaim> {
+  stopDaySends(pubkey, dateString);
+  startDayChange(pubkey, dateString, kind);
+  let unlock: () => void;
+  try {
+    unlock = await lockDay(pubkey, dateString);
+  } catch (error) {
+    failDayChange(pubkey, dateString, kind);
+    throw error;
+  }
+  // Again: another tab that had the day may have cleared it.
+  startDayChange(pubkey, dateString, kind);
+  return {
+    release: unlock,
+    fail: (id) => {
+      failDayChange(pubkey, dateString, kind, id);
+      unlock();
+    },
+  };
+}
+
 export interface DayPublishInput extends Omit<NewDayChange, 'event'> {
   dateString: string;
-  /**
-   * Builds what to sign (encrypting it if needed). Runs after the change is on
-   * record, so an older public version is held back from here on.
-   */
+  /** Builds what to sign (encrypting it if needed). */
   build: () => Promise<Pick<NostrEvent, 'kind' | 'content' | 'tags' | 'created_at'>>;
   /** An existing version signed again: don't even add this site's client tag. */
   keepTags?: boolean;
-  /** From `lockDay`. Released here, once nothing is being sent any more. */
-  unlock: () => void;
+  /** Runs once it is signed, before it is sent. */
+  onSigned?: () => void;
+  /** From `claimDay`. Ended here, once nothing is being sent any more. */
+  claim: DayClaim;
 }
 
 /**
@@ -57,16 +92,11 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
   const assertStillActive = useAssertStillActive();
 
   return useCallback(
-    async ({ dateString, build, keepTags, unlock, ...change }) => {
+    async ({ dateString, build, keepTags, onSigned, claim, ...change }) => {
       let event: NostrEvent | undefined;
-      const fail = () => {
-        if (user) failDayChange(user.pubkey, dateString, change.kind, event?.id);
-        unlock();
-      };
       try {
         if (!user) throw new Error('User is not logged in');
         const { pubkey, signer } = user;
-        startDayChange(pubkey, dateString, change.kind);
         const list = await waitForRelayList(pubkey);
         const urls = writeRelayUrls(list);
         if (urls.length === 0) throw new NoWriteRelaysError();
@@ -77,6 +107,7 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
         assertStillActive(pubkey);
         const signed = event;
         addDayChange(pubkey, dateString, { ...change, event: signed });
+        onSigned?.();
         const wasPublic = !!getDayRecord(pubkey, dateString)?.changes.at(-1)?.mayBePublic;
 
         return await new Promise<PublishedDay>((resolve, reject) => {
@@ -92,7 +123,7 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
           }).then((results) => {
             done();
             if (accepted.length > 0 || results.some(({ status }) => status === 'unanswered')) {
-              unlock();
+              claim.release();
               resolve({ event: signed, status: accepted.length > 0 ? 'waiting' : 'unknown', wasPublic });
               return;
             }
@@ -106,7 +137,7 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
           });
         });
       } catch (error) {
-        fail();
+        claim.fail(event?.id);
         // Also in production: the reason is recorded nowhere else.
         console.error('Failed to publish a day:', error, ...(error instanceof AggregateError ? error.errors : []));
         throw error;

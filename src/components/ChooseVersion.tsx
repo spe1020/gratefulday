@@ -2,7 +2,7 @@ import type { NostrEvent } from '@nostrify/nostrify';
 import { Globe, Loader2, Lock } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { useDecryptedEntry } from '@/hooks/useDecryptedEntry';
+import { type DecryptedEntry, useDecryptedEntry } from '@/hooks/useDecryptedEntry';
 import { CHOOSE } from '@/lib/dayCopy';
 import { type DayChange, mayShowPublic } from '@/lib/dayOutbox';
 import { isEncryptedEntry } from '@/lib/privacyUtils';
@@ -21,8 +21,8 @@ interface ChooseVersionProps {
   onChoose: (choice: VersionChoice) => void;
 }
 
-function Version({ title, event }: { title: string; event: NostrEvent }) {
-  const { content, isEncrypted, isDecrypting, decryptError } = useDecryptedEntry(event);
+function Version({ title, entry }: { title: string; entry: DecryptedEntry }) {
+  const { content, isEncrypted, isDecrypting, decryptError } = entry;
   const Icon = isEncrypted ? Lock : Globe;
   return (
     <section aria-label={title} className="space-y-2 rounded-lg border border-border/60 bg-muted/40 p-4">
@@ -57,6 +57,10 @@ function Version({ title, event }: { title: string; event: NostrEvent }) {
  */
 export function ChooseVersion({ stopped, latest, busy, onChoose }: ChooseVersionProps) {
   const mine = stopped.kind === 'deletion' ? null : stopped.event;
+  const latestEntry = useDecryptedEntry(latest);
+  const mineEntry = useDecryptedEntry(mine);
+  // Nothing is replaced before the person could read it.
+  const isReading = latestEntry.isDecrypting || mineEntry.isDecrypting;
   // Keep the day private if that's what the person was doing when it stopped.
   const asPrivate = stopped.kind === 'private';
   const isPublic = mayShowPublic(stopped, latest);
@@ -88,11 +92,11 @@ export function ChooseVersion({ stopped, latest, busy, onChoose }: ChooseVersion
   return (
     <div className="space-y-4">
       <p className="text-sm text-foreground">{text}</p>
-      {latest && <Version title={CHOOSE.latest} event={latest} />}
-      {mine && <Version title={CHOOSE.mine} event={mine} />}
+      {latest && <Version title={CHOOSE.latest} entry={latestEntry} />}
+      {mine && <Version title={CHOOSE.mine} entry={mineEntry} />}
       <div className="flex flex-col gap-3 sm:flex-row">
         {buttons.map(({ label, onClick }) => (
-          <Button key={label} variant="outline" className="min-h-11" disabled={busy} onClick={onClick}>
+          <Button key={label} variant="outline" className="min-h-11" disabled={busy || isReading} onClick={onClick}>
             {label}
           </Button>
         ))}

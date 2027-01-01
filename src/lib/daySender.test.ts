@@ -13,7 +13,7 @@ vi.mock('@/lib/relaySend', () => ({
 import { lockDay, resetDayLocks, stopDaySends } from './dayLock';
 import {
   type ChangeKind, acceptDayChange, addDayChange, failDayChange, getDayRecord, getDayRecords, isDayRecordStored,
-  resetDayOutbox, setSignedInAccounts, startDayChange, stoppedChange, withDayChanges,
+  resetDayOutbox, resumeDeletion, setSignedInAccounts, startDayChange, stoppedChange, withDayChanges,
 } from './dayOutbox';
 import { isConfirmed, relayKey } from './dayRules';
 import { type DaySenderDeps, retryDay, startDaySender } from './daySender';
@@ -132,6 +132,21 @@ describe('a retry', () => {
     expect(shown).toEqual(['base', 'theirs']);
   });
 
+  it.each([['their entry is gone', true], ['their entry is still there', false]])(
+    'a stopped deletion that goes on reads the day first: %s',
+    async (_name, isGone) => {
+      waiting(deletion('mine', 200), 'deletion');
+      relays.put(C, entry('theirs', 150));
+      await retry();
+      if (isGone) relays.put(C, deletion('their deletion', 160));
+      resumeDeletion(ME, D, 'mine');
+      expect(getDayRecord(ME, D)!.changes[0]).toMatchObject({ attempts: 0, lastTry: 0 }); // tried right away
+      await retry();
+      expect(relays.sent.length > 0).toBe(isGone);
+      expect(ids()).toEqual(isGone ? [] : ['mine stopped']);
+    }
+  );
+
   it('counts only what the account writes to now', async () => {
     waiting(entry('mine', 200), 'public', [A]);
     const moved = { ...list, relays: list.relays.map((r) => ({ ...r, write: r.url !== A })) };
@@ -211,6 +226,23 @@ describe('a newer change while one is waiting', () => {
     expect(getDayRecord(ME, D)!.starting?.kind).toBe('private');
   });
 
+  it("two saves in a row: another device's entry from before both still stops them", async () => {
+    waiting(entry('first', 200), 'public', [A]);
+    waiting(entry('second', 300), 'public', [A], entry('first', 200));
+    relays.put(C, entry('theirs', 150));
+    await retry();
+    expect(relays.sent).toEqual([]);
+    expect(stoppedChange(getDayRecord(ME, D))).toMatchObject({ event: { id: 'second' }, other: { id: 'theirs' } });
+  });
+
+  it('three in a row: the first one, still on a silent relay, is our own', async () => {
+    waiting(entry('first', 200), 'public', [B]);
+    waiting(entry('second', 300), 'public', [A], entry('first', 200));
+    waiting(entry('third', 400), 'public', [A], entry('second', 300));
+    await retry();
+    expect(relays.serving()).toEqual(['third', 'third', 'third']);
+  });
+
   it('our own older tries on relays are not taken for another device', async () => {
     waiting(OLD, 'public');
     waiting(entry('new', 300), 'public', [B], BASE);
@@ -259,6 +291,19 @@ describe('accounts', () => {
     expect(JSON.stringify(localStorage)).not.toContain('text of held');
     expect(getDayRecord(ME, D)).toMatchObject({ changes: [], erased: [{ id: 'held', created_at: 200 }] });
     expect(getDayRecord(ME, '2026-12-02')!.changes).toHaveLength(1);
+  });
+
+  it.each<[ChangeKind, NostrEvent, boolean]>([
+    ['deletion', deletion('newer', 300), false],
+    ['private', entry('newer', 300, { secret: true }), false],
+    ['public', entry('newer', 300), true],
+  ])('signing out while a newer %s is unconfirmed: does the older public text stay?', (kind, newer, stays) => {
+    setSignedInAccounts([ME]);
+    waiting(entry('old', 200), 'public');
+    waiting(newer, kind, [], entry('old', 200));
+    setSignedInAccounts([]);
+    expect(JSON.stringify(localStorage).includes('text of old')).toBe(stays);
+    expect(ids()).toContain('newer sending');
   });
 
   it('so does text held when a deletion fails after signing out', () => {

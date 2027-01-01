@@ -31,7 +31,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useNostrPublish, SignerTimeoutError } from '@/hooks/useNostrPublish';
 import { useGratitudeEntry } from '@/hooks/useGratitudeEntries';
 import { type DeleteEntryInput, useDeleteGratitudeEntry } from '@/hooks/useDeleteGratitudeEntry';
-import { type PublishedDay, useDayPublish } from '@/hooks/useDayPublish';
+import { type PublishedDay, claimDay, useDayPublish } from '@/hooks/useDayPublish';
 import { useDayRecords } from '@/hooks/useDayRecords';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
 import {
@@ -72,8 +72,7 @@ import {
   subscribeDaySaves,
 } from '@/lib/daySaves';
 import { NO_RELAY_TO_DELETE, NO_RELAY_TO_SAVE, NOT_SHARED_YET, notConfirmedMessage } from '@/lib/dayCopy';
-import { lockDay, stopDaySends } from '@/lib/dayLock';
-import { type ChangeKind, stoppedChange } from '@/lib/dayOutbox';
+import { type ChangeKind, resumeDeletion, stoppedChange } from '@/lib/dayOutbox';
 import { NoWriteRelaysError } from '@/lib/dayRules';
 import { ChooseVersion, type VersionChoice } from './ChooseVersion';
 import LoginDialog from './auth/LoginDialog';
@@ -259,6 +258,8 @@ interface ChangeToPublish {
   keepTags?: boolean;
   /** Runs right before signing. Throw to send nothing. */
   beforeSigning?: () => void;
+  /** See `useDayPublish`. */
+  onSigned?: () => void;
 }
 
 const ACCOUNT_CHANGED: SaveFailure = { kind: 'account', title: 'Failed to save' };
@@ -381,6 +382,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     useDayRecords(ownerPubkey).find((record) => record.dateString === day?.dateString) ?? null
   );
   const stoppedId = stopped?.event.id;
+  const isStoppedDeletion = stopped?.kind === 'deletion';
   const [readForStopped, setReadForStopped] = useState<string>();
   const [isChoosing, setIsChoosing] = useState(false);
   const entryQueryPending = !!user && entryQuery.isPending;
@@ -654,6 +656,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   // Text in the editor that isn't in the version it started from.
   const isEdited = normalizeNotes(joinNotes(notes.map((note) => note.text))) !== savedContentRef.current;
   const refetchEntry = entryQuery.refetch;
+  const dateString = day?.dateString;
   useEffect(() => {
     if (!open) {
       setReadForStopped(undefined);
@@ -663,11 +666,19 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     // while someone is typing: their next save says the day changed.
     if (!stoppedId || readForStopped === stoppedId || (isEdited && !restoredRef.current)) return;
     let isCurrent = true;
-    void refetchEntry().then(() => isCurrent && setReadForStopped(stoppedId));
+    void refetchEntry().then(({ isSuccess, data }) => {
+      if (!isCurrent) return;
+      // Deleted on both sides: nothing to choose.
+      if (isStoppedDeletion && ownerPubkey && dateString && isSuccess && !data) {
+        resumeDeletion(ownerPubkey, dateString, stoppedId);
+      } else {
+        setReadForStopped(stoppedId);
+      }
+    });
     return () => {
       isCurrent = false;
     };
-  }, [open, stoppedId, readForStopped, isEdited, refetchEntry]);
+  }, [open, stoppedId, isStoppedDeletion, readForStopped, isEdited, refetchEntry, ownerPubkey, dateString]);
 
   if (!day) return null;
 
@@ -953,8 +964,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
   ): Promise<PublishedDay> => {
     const { dateString } = day;
     try {
-      stopDaySends(pubkey, dateString);
-      const unlock = await lockDay(pubkey, dateString);
+      const claim = await claimDay(pubkey, dateString, change.kind);
       let check: Awaited<ReturnType<typeof checkEntryBase>>;
       try {
         // Make sure nobody saved or deleted the day since this version. Too
@@ -975,7 +985,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
           });
         }
       } catch (error) {
-        unlock();
+        claim.fail();
         throw error;
       }
 
@@ -985,7 +995,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
         base,
         deletedBefore: check.deletedAt,
         known: check.known,
-        unlock,
+        claim,
         build: async () => {
           const unsigned = await build().catch((error) => {
             throw new SaveStopped(describeEncryptError(error));
@@ -1043,8 +1053,10 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
         build: buildEntryEvent,
         beforeSigning: () => {
           if (save.isForgotten()) throw new SaveStopped(ACCOUNT_CHANGED);
-          rememberVisibilityChoice();
         },
+        // Not earlier: it asks the signer too, and when that doesn't answer,
+        // its message would replace the one about this save.
+        onSigned: rememberVisibilityChoice,
       });
     } catch (error) {
       const failure = save.isForgotten()
@@ -1093,7 +1105,8 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const choosing = choice.event.id;
     if (picked.action === 'delete') {
       requestDeletion({
-        entry: latest ?? choice.event,
+        // Our deletion isn't an entry. Every stopped one has the other device's.
+        entry: latest ?? (choice.kind === 'deletion' ? choice.other! : choice.event),
         base: toEntryBase(latest),
         basePublic: !!latest && !isEncryptedEntry(latest),
         choosing,

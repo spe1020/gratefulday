@@ -28,10 +28,10 @@ vi.mock('@/hooks/useAppContext', () => ({ useAppContext: () => ({ config: { rela
 
 import { RelayListContext, type RelayListContextType } from '@/contexts/RelayListContext';
 import { RelayAccountChangedError } from '@/lib/accountRelays';
-import { lockDay, resetDayLocks, stopDaySends } from '@/lib/dayLock';
+import { DayBusyError, lockDay, resetDayLocks, stopDaySends } from '@/lib/dayLock';
 import { addDayChange, getDayRecord, resetDayOutbox } from '@/lib/dayOutbox';
 import { NoWriteRelaysError, relayKey } from '@/lib/dayRules';
-import { type DayPublishInput, useDayPublish } from './useDayPublish';
+import { type DayPublishInput, claimDay, useDayPublish } from './useDayPublish';
 
 let isActive = true;
 function setup() {
@@ -48,8 +48,13 @@ const unlock = vi.fn();
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 async function publish(input: Partial<DayPublishInput> = {}) {
   const outcome = vi.fn();
+  const claim = await claimDay(ME, D, 'private');
   void setup()({
-    dateString: D, kind: 'private', base: null, known: [], basePublic: false, unlock,
+    dateString: D, kind: 'private', base: null, known: [], basePublic: false,
+    claim: {
+      release: () => { unlock(); claim.release(); },
+      fail: (id) => { unlock(); claim.fail(id); },
+    },
     build: async () => ({ kind: 36669, content: 'CIPHERTEXT', tags: [['d', D]], created_at: 100 }),
     ...input,
   }).then(outcome, outcome);
@@ -106,6 +111,7 @@ describe('a save or deletion', () => {
   it('names this site as the client, like everything it publishes', async () => {
     vi.stubGlobal('location', { protocol: 'https:', hostname: 'gratefulday.space' });
     await publish();
+    resetDayLocks(); // the first one is still sending
     await publish({ build: async () => ({ kind: 36669, content: '', tags: [['d', D], ['client', 'other']], created_at: 1 }) });
     vi.unstubAllGlobals();
     expect(signEvent.mock.calls.map(([t]) => (t as NostrEvent).tags)).toEqual([
@@ -193,10 +199,43 @@ it('an older public save is held back while a private one is encrypted, and afte
 });
 
 it('the day stays locked for a retry until the last send is over', async () => {
-  const release = await lockDay(ME, D);
-  await publish({ unlock: release });
+  await publish();
   for (const url of [MAIN[0], MAIN[1], EXTRA]) await answer(url, ACCEPTED);
   expect(await lockDay(ME, D, { wait: false })).toBeNull();
   await answer(MAIN[2], { status: 'unanswered' });
   expect(await lockDay(ME, D, { wait: false })).not.toBeNull();
+});
+
+describe('an older public save, once someone tries to make the day private', () => {
+  const old = { id: 'old', pubkey: ME, kind: 36669, created_at: 50, content: 'text', tags: [['d', D]], sig: 's' };
+  const states = () => getDayRecord(ME, D)!.changes.map(({ event, state }) => `${event.id} ${state}`);
+  beforeEach(() => addDayChange(ME, D, { event: old, kind: 'public', base: null, known: [], basePublic: false }));
+
+  it('is held when another tab keeps the day busy', async () => {
+    vi.stubGlobal('navigator', { locks: { request: async () => { throw new Error('timed out'); } } });
+    await expect(claimDay(ME, D, 'private')).rejects.toBeInstanceOf(DayBusyError);
+    vi.unstubAllGlobals();
+    expect(states()).toEqual(['old held']);
+    expect(getDayRecord(ME, D)!.starting).toBeUndefined();
+  });
+
+  it('is held also when another tab saved the day while this one waited', async () => {
+    const release = await lockDay(ME, D);
+    const claiming = claimDay(ME, D, 'private');
+    addDayChange(ME, D, { event: { ...old, id: 'other tab' }, kind: 'public', base: null, known: [], basePublic: false });
+    release();
+    const claim = await claiming;
+    expect(getDayRecord(ME, D)!.starting?.kind).toBe('private');
+    claim.fail();
+    expect(states()).toEqual(['old held', 'other tab held']);
+  });
+});
+
+it('says when it is signed: not before, and not when that fails', async () => {
+  const onSigned = vi.fn(() => expect(answers.size).toBe(0));
+  signEvent.mockRejectedValueOnce(new Error('refused'));
+  await publish({ onSigned });
+  expect(onSigned).not.toHaveBeenCalled();
+  await publish({ onSigned });
+  expect(onSigned).toHaveBeenCalledTimes(1);
 });

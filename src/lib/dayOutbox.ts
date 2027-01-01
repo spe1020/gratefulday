@@ -52,7 +52,7 @@ export interface DayRecord {
   changes: DayChange[];
   /** A change being written and signed right now, or cut off by a reload. */
   starting?: { kind: ChangeKind; at: number };
-  /** Held public versions whose text was removed at sign-out. */
+  /** Public versions whose text was removed at sign-out. */
   erased: EntryBase[];
 }
 
@@ -152,16 +152,27 @@ function holdPublic(record: DayRecord, kind: ChangeKind): void {
   for (const change of record.changes) {
     if (change.kind === 'public' && change.state === 'sending') change.state = 'held';
   }
-  if (signedIn && !signedIn.has(record.pubkey)) eraseHeld(record);
+  if (signedIn && !signedIn.has(record.pubkey)) eraseUnwanted(record);
 }
 
-function eraseHeld(record: DayRecord): void {
-  const held = record.changes.filter(({ state }) => state === 'held');
-  record.erased.push(...held.map(({ event }) => toEntryBase(event)!));
-  record.changes = record.changes.filter(({ state }) => state !== 'held');
+/** Readable text the person since deleted or made private: it's never sent again. */
+function unwantedText({ changes }: DayRecord): DayChange[] {
+  return changes.filter(
+    ({ kind, state }, i) =>
+      kind === 'public' && (state === 'held' || changes.slice(i + 1).some((newer) => newer.kind !== 'public'))
+  );
 }
 
-/** A new change is about to be encrypted and signed. Older ones wait for it. */
+function eraseUnwanted(record: DayRecord): void {
+  const unwanted = unwantedText(record);
+  record.erased.push(...unwanted.map(({ event }) => toEntryBase(event)!));
+  record.changes = record.changes.filter((change) => !unwanted.includes(change));
+}
+
+/**
+ * A new change is about to be checked, encrypted and signed. Older ones wait
+ * for it. Use `claimDay`, which also takes the day's lock.
+ */
 export function startDayChange(pubkey: string, dateString: string, kind: ChangeKind): void {
   update(pubkey, dateString, (record) => {
     record.starting = { kind, at: Date.now() };
@@ -177,14 +188,24 @@ export type NewDayChange = Pick<DayChange, 'event' | 'kind' | 'base' | 'deletedB
 export function addDayChange(
   pubkey: string,
   dateString: string,
-  { basePublic, known, ...change }: NewDayChange
+  { basePublic, known, base, ...change }: NewDayChange
 ): void {
   update(pubkey, dateString, (record) => {
     const { changes, erased } = record;
     delete record.starting;
+    // Written from our own version that isn't confirmed yet: what another
+    // device did since that one's start may still turn up, and was never seen.
+    const replaced = changes.find(({ event }) => event.id === base?.id);
     changes.push({
       ...change,
-      known: [...new Set([...known, ...changes.map(({ event }) => event.id), ...erased.map(({ id }) => id)])],
+      base: replaced ? replaced.base : base,
+      known: [
+        ...new Set([
+          ...known,
+          ...changes.flatMap((older) => [older.event.id, ...older.known]),
+          ...erased.map(({ id }) => id),
+        ]),
+      ],
       mayBePublic:
         basePublic ||
         erased.length > 0 ||
@@ -268,6 +289,20 @@ export function stopDayChange(pubkey: string, dateString: string, id: string, ot
   });
 }
 
+/**
+ * The other device seems to have deleted the day too, so there is nothing to
+ * choose: send our deletion again. The next try reads the day first, and stops
+ * it again if the other device's entry is still there.
+ */
+export function resumeDeletion(pubkey: string, dateString: string, id: string): void {
+  update(pubkey, dateString, (record) => {
+    const change = record.changes.find(({ event }) => event.id === id);
+    if (change?.kind !== 'deletion' || change.state !== 'stopped') return;
+    delete change.other;
+    Object.assign(change, { state: 'sending', attempts: 0, lastTry: 0 });
+  });
+}
+
 /** The change to send next, if any: the newest one that isn't held or stopped. */
 export function changeToSend(record: DayRecord): DayChange | undefined {
   return record.changes.filter(({ state }) => state === 'sending').at(-1);
@@ -311,11 +346,11 @@ export function setSignedInAccounts(pubkeys: string[]): void {
   const left = [...(signedIn ?? [])].filter((pubkey) => !pubkeys.includes(pubkey));
   signedIn = new Set(pubkeys);
   for (const pubkey of left) {
-    for (const { dateString, starting, changes } of getDayRecords(pubkey)) {
-      if (!starting && !changes.some(({ state }) => state === 'held')) continue;
-      update(pubkey, dateString, (record) => {
+    for (const existing of getDayRecords(pubkey)) {
+      if (!existing.starting && unwantedText(existing).length === 0) continue;
+      update(pubkey, existing.dateString, (record) => {
         if (record.starting) holdPublic(record, record.starting.kind);
-        eraseHeld(record);
+        eraseUnwanted(record);
       });
     }
   }

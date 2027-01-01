@@ -334,6 +334,39 @@ describe('Share to Nostr', () => {
   });
 });
 
+describe('a public save waits, and then too few relays answer to change it', () => {
+  it.each<[string, 'Private' | 'Public' | 'deletion', boolean]>([
+    ['making it private', 'Private', false],
+    ['deleting it', 'deletion', false],
+    ['saving it again as public', 'Public', true],
+  ])('%s fails: does the older text still go out?', async (_name, change, goesOut) => {
+    start(false);
+    relays.modes = { [B]: 'refuses', [C]: 'refuses' };
+    openPage();
+    await save('secret words', 'Public');
+    await message();
+    toast.mockClear();
+    relays.modes = { [B]: 'down', [C]: 'down' };
+    if (change === 'deletion') {
+      await press(/delete entry/i);
+      await press(/request deletion/i);
+    } else {
+      await write('newer words');
+      await setVisibility(change);
+      await press(SAVE);
+    }
+    expect((await message()).title).toBe(change === 'deletion' ? "Couldn't delete right now" : "Couldn't save right now");
+    expect(getDayRecord(ME, TODAY)).toMatchObject({ changes: [{ state: goesOut ? 'sending' : 'held' }] });
+    expect(getDayRecord(ME, TODAY)!.starting).toBeUndefined();
+    relays.modes = {};
+    relays.sent = [];
+    await later();
+    await act(async () => void (await new Promise((resolve) => setTimeout(resolve, 100))));
+    const other = goesOut ? 'public: secret words' : 'public: before';
+    expect(shown(TODAY)).toEqual(['public: secret words', other, other]);
+  });
+});
+
 describe('while it waits', () => {
   it('goes on after a reload, and the line goes away by itself', async () => {
     start(false);
@@ -600,6 +633,49 @@ describe.each([['today', TODAY, 'January 2'], ['a past day', '2027-01-01', 'Janu
       await press('Keep latest version');
       expect((await message()).title).toBe('This day changed on another device');
       expect(relays.sent).toEqual([]);
+    });
+
+    it('a deletion, then the other device deletes it too: it goes on without asking', async () => {
+      await stop('deletion', edited());
+      putOn([B, C], deletion('their deletion', d, THEIRS + 50));
+      await press('Review');
+      await waitFor(() => expect(line()).toBeNull());
+      expect(screen.queryByRole('button', { name: 'Delete this day' })).toBeNull();
+      expect(shown(d)).toEqual([gone, gone, gone]);
+      expect(relays.sent.map(({ id }) => id)).toEqual(['mine', 'mine']);
+      expect(toast).not.toHaveBeenCalled();
+    });
+
+    it("the same when the day can't be loaded: the button works", async () => {
+      await stop('deletion', edited());
+      putOn([B, C], deletion('their deletion', d, THEIRS + 50));
+      vi.spyOn(nostr, 'query').mockRejectedValue(new Error('offline'));
+      await press('Review');
+      await press('Delete this day');
+      expect((await message()).title).toBe('Deletion requested');
+      vi.mocked(nostr.query).mockRestore();
+      expect(shown(d)).toEqual([gone, gone, gone]);
+      expect(relays.stored[A].at(-1)!.tags).toContainEqual(['e', 'theirs']);
+    });
+
+    it.each(['my words', 'their words'])('nothing can be chosen until both versions are readable, or decrypting failed: %s last', async (last) => {
+      const answers: ((text: string) => void)[] = [];
+      let fail = () => {};
+      vi.spyOn(user.signer.nip44, 'decrypt').mockImplementation((_, text) =>
+        text.includes(last)
+          ? new Promise((_resolve, reject) => { fail = () => reject(new Error('no')); })
+          : new Promise((resolve) => answers.push(resolve))
+      );
+      await stop('private', entry('theirs', d, THEIRS, 'their words', true), { wasPrivate: true });
+      await press('Choose a version');
+      const buttons = async () => [await button('Keep latest, as private'), await button('Use mine, as private')];
+      for (const each of await buttons()) expect(each).toBeDisabled();
+      await waitFor(() => expect(answers.length).toBeGreaterThan(0));
+      await act(async () => answers.forEach((answer) => answer('first words')));
+      for (const each of await buttons()) expect(each).toBeDisabled();
+      await act(async () => fail());
+      for (const each of await buttons()) expect(each).toBeEnabled();
+      vi.mocked(user.signer.nip44.decrypt).mockRestore();
     });
 
     it('deleted on both: nothing to choose', async () => {

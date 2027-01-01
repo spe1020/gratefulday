@@ -3,6 +3,7 @@ import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import type { DayInfo } from '@/lib/gratitudeUtils';
+import type { DayPublishInput } from '@/hooks/useDayPublish';
 import type { DecryptedEntry } from '@/hooks/useDecryptedEntry';
 import { DAILY_WISDOM } from '@/lib/data/dailyWisdom';
 import { getWisdomHistory, recordWisdomInteraction } from '@/lib/wisdomStore';
@@ -62,15 +63,17 @@ vi.mock('@/hooks/useNostrPublish', () => ({
   }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
-vi.mock('@/hooks/useDayPublish', () => ({
+vi.mock('@/hooks/useDayPublish', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useDayPublish')>()),
   // The day's own publish path; the spy gets its outcome as callbacks.
-  useDayPublish: () => async ({ build, unlock }: { build: () => Promise<unknown>; unlock: () => void }) => {
+  useDayPublish: () => async ({ build, onSigned, claim }: DayPublishInput) => {
     try {
       const template = await build();
+      onSigned?.();
       const event = await new Promise((onSuccess, onError) => publish(template, { onSuccess, onError }));
       return { event, status: 'confirmed', wasPublic: false };
     } finally {
-      unlock();
+      claim.release();
     }
   },
 }));

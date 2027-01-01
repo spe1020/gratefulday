@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { NostrEvent } from '@nostrify/nostrify';
+import type { DayPublishInput } from '@/hooks/useDayPublish';
 import type { DayInfo } from '@/lib/gratitudeUtils';
 
 // Who can read a day: what the Public/Private control starts on, what may move
@@ -43,15 +44,17 @@ vi.mock('@/hooks/useNostrPublish', () => ({
   }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
-vi.mock('@/hooks/useDayPublish', () => ({
+vi.mock('@/hooks/useDayPublish', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useDayPublish')>()),
   // The day's own publish path; the spy gets its outcome as callbacks.
-  useDayPublish: () => async ({ build, unlock }: { build: () => Promise<EntryEvent>; unlock: () => void }) => {
+  useDayPublish: () => async ({ build, onSigned, claim }: DayPublishInput) => {
     try {
-      const template = await build();
+      const template = (await build()) as EntryEvent;
+      onSigned?.();
       const event = await new Promise<NostrEvent>((onSuccess) => saveEntry(template, { onSuccess }));
       return { event, status: 'confirmed', wasPublic: false };
     } finally {
-      unlock();
+      claim.release();
     }
   },
 }));

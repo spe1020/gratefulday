@@ -315,6 +315,27 @@ describe('a slow signer', () => {
     return () => act(async () => release());
   }
 
+  it("a save it doesn't answer: nothing else is asked of it, so the message about the save stays", async () => {
+    nip44.supported = true;
+    stored = [entry('base', NOW - 1000)];
+    open();
+    await edit('unsaved words');
+    fireEvent.click(screen.getByRole('button', { name: /^visibility:/i }));
+    holdSignature();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
+    await act(() => vi.advanceTimersByTimeAsync(25_000));
+    expect(toast).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Failed to save', description: expect.stringContaining('Your signer did not respond.') })
+    );
+    expect(sent).toEqual([]);
+    expect(updateSettings).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
+    await act(() => vi.advanceTimersByTimeAsync(5_000));
+    expect(sent).toHaveLength(1);
+    expect(updateSettings).toHaveBeenCalledWith({ privacyDefault: true });
+  });
+
   it('a delete it answers too late stops after 20 seconds, sends nothing and frees Save', async () => {
     stored = [entry('base', NOW - 1000)];
     open();

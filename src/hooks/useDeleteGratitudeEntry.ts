@@ -2,8 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { NostrEvent } from '@nostrify/nostrify';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useEntryBaseCheck } from '@/hooks/useEntryBaseCheck';
-import { useDayPublish } from '@/hooks/useDayPublish';
-import { lockDay, stopDaySends } from '@/lib/dayLock';
+import { claimDay, useDayPublish } from '@/hooks/useDayPublish';
 import { addEntryTombstone, entryAddress } from '@/lib/entryTombstones';
 import {
   type EntryBase,
@@ -66,8 +65,7 @@ export function useDeleteGratitudeEntry() {
       }
 
       const startedFrom = base === undefined ? toEntryBase(entry) : base;
-      stopDaySends(user.pubkey, dateString);
-      const unlock = await lockDay(user.pubkey, dateString);
+      const claim = await claimDay(user.pubkey, dateString, 'deletion');
       let check: Awaited<ReturnType<typeof checkEntryBase>>;
       try {
         // Also waits, as every publish must, until this account's relay list
@@ -75,7 +73,7 @@ export function useDeleteGratitudeEntry() {
         check = await checkEntryBase(user.pubkey, dateString, startedFrom, choosing);
         if (check.status === 'conflict') throw new EntryChangedElsewhereError();
       } catch (error) {
-        unlock();
+        claim.fail();
         throw error;
       }
 
@@ -86,7 +84,7 @@ export function useDeleteGratitudeEntry() {
         basePublic: basePublic ?? !isEncryptedEntry(entry),
         deletedBefore: check.deletedAt,
         known: check.known,
-        unlock,
+        claim,
         build: async () => ({
           kind: 5,
           content: 'Deleted gratitude entry',
