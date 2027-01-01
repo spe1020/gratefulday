@@ -255,6 +255,8 @@ interface ChangeToPublish {
   /** The stopped change this settles. */
   choosing?: string;
   build: () => Promise<Pick<NostrEvent, 'kind' | 'content' | 'tags'>>;
+  /** See `useDayPublish`. */
+  keepTags?: boolean;
   /** Runs right before signing. Throw to send nothing. */
   beforeSigning?: () => void;
 }
@@ -1102,6 +1104,7 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
     const { version } = picked;
     const isVersionPrivate = isEncryptedEntry(version);
     const savedPrivately = picked.asPrivate || isVersionPrivate;
+    const makePrivate = savedPrivately && !isVersionPrivate;
     setIsChoosing(true);
     try {
       const published = await publishChange(user.pubkey, {
@@ -1109,10 +1112,11 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
         basePublic: !!latest && !isEncryptedEntry(latest),
         kind: savedPrivately ? 'private' : 'public',
         choosing,
+        keepTags: !makePrivate,
         build: async () =>
           // The same entry again, text and tags unchanged, unless a public
           // version has to become private.
-          savedPrivately && !isVersionPrivate
+          makePrivate
             ? buildPrivateEvent(
                 version.content,
                 version.tags.filter(([name]) => ['d', 'published_at', 'day', 'client'].includes(name))

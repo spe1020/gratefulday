@@ -4,7 +4,7 @@ import { Globe, Loader2, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDecryptedEntry } from '@/hooks/useDecryptedEntry';
 import { CHOOSE } from '@/lib/dayCopy';
-import type { DayChange } from '@/lib/dayOutbox';
+import { type DayChange, mayShowPublic } from '@/lib/dayOutbox';
 import { isEncryptedEntry } from '@/lib/privacyUtils';
 
 /** What the person wants the day to be. */
@@ -59,24 +59,25 @@ export function ChooseVersion({ stopped, latest, busy, onChoose }: ChooseVersion
   const mine = stopped.kind === 'deletion' ? null : stopped.event;
   // Keep the day private if that's what the person was doing when it stopped.
   const asPrivate = stopped.kind === 'private';
+  const isPublic = mayShowPublic(stopped, latest);
   const save = (version: NostrEvent) => () => onChoose({ action: 'save', version, asPrivate });
   const remove = () => onChoose({ action: 'delete' });
 
   const buttons: { label: string; onClick: () => void }[] = [];
   let text: string;
   if (!mine) {
-    text = CHOOSE.deletion;
+    text = isPublic ? `${CHOOSE.deletion} ${CHOOSE.publicVersion}` : CHOOSE.deletion;
     buttons.push({ label: 'Delete this day', onClick: remove });
     if (latest) buttons.push({ label: 'Keep latest version', onClick: save(latest) });
   } else if (!latest) {
     text =
-      asPrivate && stopped.mayBePublic ? `${CHOOSE.deletedElsewhere} ${CHOOSE.olderPublic}` : CHOOSE.deletedElsewhere;
+      asPrivate && isPublic ? `${CHOOSE.deletedElsewhere} ${CHOOSE.olderPublic}` : CHOOSE.deletedElsewhere;
     buttons.push(
       { label: asPrivate ? 'Save mine, as private' : 'Save my version', onClick: save(mine) },
       { label: 'Leave it deleted', onClick: remove }
     );
   } else {
-    text = asPrivate ? CHOOSE.private : CHOOSE.save;
+    text = asPrivate && isPublic ? CHOOSE.private : CHOOSE.save;
     const mineLabel = isEncryptedEntry(latest) ? 'Use my version (public)' : 'Use my version';
     buttons.push(
       { label: asPrivate ? 'Keep latest, as private' : 'Keep latest version', onClick: save(latest) },

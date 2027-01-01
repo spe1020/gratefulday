@@ -273,6 +273,14 @@ export function changeToSend(record: DayRecord): DayChange | undefined {
   return record.changes.filter(({ state }) => state === 'sending').at(-1);
 }
 
+/**
+ * Whether a public version of a stopped day may be on some relay: one from
+ * before our change, or what the other device (`latest`, once read) made of it.
+ */
+export function mayShowPublic({ mayBePublic, other }: DayChange, latest: NostrEvent | null = null): boolean {
+  return mayBePublic || [other, latest].some((event) => !!event && isPublicEntry(event));
+}
+
 /** The stopped change the person has to look at, unless a newer one replaced it. */
 export function stoppedChange(record: DayRecord | null): DayChange | undefined {
   const newest = record?.changes.at(-1);

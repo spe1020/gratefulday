@@ -65,6 +65,7 @@ import { resetDayLocks } from '@/lib/dayLock';
 import { resetDaySaves } from '@/lib/daySaves';
 import { type ChangeKind, acceptDayChange, addDayChange, getDayRecord, resetDayOutbox } from '@/lib/dayOutbox';
 import { relayKey } from '@/lib/dayRules';
+import { ENCRYPTED_ALT, ENCRYPTED_TAG } from '@/lib/privacyUtils';
 
 const TODAY = '2027-01-02';
 const NOW = Date.parse(`${TODAY}T12:00:00`);
@@ -405,13 +406,13 @@ describe.each([['today', TODAY, 'January 2'], ['a past day', '2027-01-01', 'Janu
     const THEIRS = T - 200;
 
     /** Our change is on relay A only, and another device's is on B and C. */
-    async function stop(kind: ChangeKind, theirs: NostrEvent) {
-      const base = entry('base', d, T - 1000, 'before');
+    async function stop(kind: ChangeKind, theirs: NostrEvent, { wasPrivate = false } = {}) {
+      const base = entry('base', d, T - 1000, 'before', wasPrivate);
       const mine = kind === 'deletion' ? deletion('mine', d, MINE) : entry('mine', d, MINE, 'my words', kind === 'private');
       putOn([A, B, C], base);
       putOn([B, C], theirs);
       putOn([A], mine);
-      addDayChange(ME, d, { event: mine, kind, base: { id: 'base', created_at: T - 1000 }, known: ['base'], basePublic: true });
+      addDayChange(ME, d, { event: mine, kind, base: { id: 'base', created_at: T - 1000 }, known: ['base'], basePublic: !wasPrivate });
       acceptDayChange(ME, d, 'mine', relayKey(A), () => false);
       openPage();
       await later();
@@ -483,6 +484,74 @@ describe.each([['today', TODAY, 'January 2'], ['a past day', '2027-01-01', 'Janu
       await later();
       expect(shown(d)).toEqual([result, result, result]);
       expect(line()).toBeNull();
+    });
+
+    describe('the day was private before', () => {
+      const PRIVATE_TEXT = 'Choose which version to keep. It will be saved as private. A public version may still be visible until then, and some relays may keep a copy.';
+      const SAVE_TEXT = 'Choose which version to keep. The other one will be replaced.';
+      const REVIEW = 'You deleted this day, but it was changed on another device.';
+      const secret = () => entry('theirs', d, THEIRS, 'their words', true);
+
+      it.each<[string, ChangeKind, () => NostrEvent, string, string, string, string | undefined]>([
+        ['a private save, private there too: no public warning', 'private', secret,
+          'We stopped sending your version so you can choose which one to keep.', SAVE_TEXT, 'Use mine, as private', 'private: my words'],
+        ['and the other way round', 'private', secret,
+          'We stopped sending your version so you can choose which one to keep.', SAVE_TEXT, 'Keep latest, as private', 'private: their words'],
+        ['a private save, public there: a warning', 'private', edited,
+          'We stopped sending your private version, so a public version may still be visible.', PRIVATE_TEXT, 'Use mine, as private', 'private: my words'],
+        ['a deletion, private there too: no public warning', 'deletion', secret,
+          'We stopped the deletion.', REVIEW, 'Delete this day', gone],
+        ['a deletion, public there: a warning', 'deletion', edited,
+          'We stopped the deletion, so a public version may still be visible.', `${REVIEW} A public version may still be visible.`, 'Delete this day', gone],
+      ])('%s', async (_case, kind, theirs, notice, text, name, result) => {
+        await stop(kind, theirs(), { wasPrivate: true });
+        const open = kind === 'deletion' ? 'Review' : 'Choose a version';
+        expect(line()).toBe(`${CHANGED} ${notice}${open}`);
+        await press(open);
+        expect(await within(await screen.findByRole('dialog')).findByText(text)).toBeInTheDocument();
+        await press(name);
+        await waitFor(() => expect(shown(d)).toEqual([result, result, result]));
+      });
+
+      it('a private save, deleted there: no public warning', async () => {
+        await stop('private', deleted(), { wasPrivate: true });
+        expect(line()).toBe(`${DELETED} We stopped sending your version.Choose a version`);
+        await press('Choose a version');
+        expect(await screen.findByText('This day was deleted on another device. You can save your version again or leave the day deleted.')).toBeInTheDocument();
+      });
+    });
+
+    it('a public version kept as private leaves nothing readable, in the usual format', async () => {
+      const theirs = edited();
+      theirs.tags.push(['client', 'gratefulday.space'], ['t', 'their words']);
+      await stop('private', theirs);
+      await press('Choose a version');
+      await press('Keep latest, as private');
+      await waitFor(() => expect(signEvent).toHaveBeenCalledTimes(1));
+      expect(signEvent.mock.calls[0][0]).toEqual({
+        kind: 36669,
+        content: 'CT:their words',
+        created_at: expect.any(Number),
+        tags: [['d', d], ['published_at', '1000'], ['day', '2'], ['client', 'gratefulday.space'], [...ENCRYPTED_TAG], ['alt', ENCRYPTED_ALT]],
+      });
+    });
+
+    it.each([
+      ['Keep latest version', 'public', false], ['Keep latest version', 'public', true],
+      ['Use my version', 'public', false], ['Use mine, as private', 'private', true],
+    ] as const)('%s signs that version again, with only a new date: ours %s, theirs private: %s', async (name, kind, isPrivate) => {
+      const theirs = entry('theirs', d, THEIRS, 'their words', isPrivate);
+      await stop(kind, theirs);
+      const version = name === 'Keep latest version' ? theirs : getDayRecord(ME, d)!.changes[0].event;
+      await press('Choose a version');
+      await button(name);
+      vi.stubGlobal('location', { protocol: 'https:', hostname: 'gratefulday.space' }); // where a client tag is added
+      await press(name);
+      await waitFor(() => expect(signEvent).toHaveBeenCalledTimes(1));
+      vi.unstubAllGlobals();
+      const signed = signEvent.mock.calls[0][0] as NostrEvent;
+      expect(signed).toEqual({ kind: 36669, content: version.content, tags: version.tags, created_at: expect.any(Number) });
+      expect(signed.created_at).toBeGreaterThan(MINE);
     });
 
     it('closing without choosing changes nothing', async () => {

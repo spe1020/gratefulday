@@ -38,6 +38,8 @@ export interface DayPublishInput extends Omit<NewDayChange, 'event'> {
    * record, so an older public version is held back from here on.
    */
   build: () => Promise<Pick<NostrEvent, 'kind' | 'content' | 'tags' | 'created_at'>>;
+  /** An existing version signed again: don't even add this site's client tag. */
+  keepTags?: boolean;
   /** From `lockDay`. Released here, once nothing is being sent any more. */
   unlock: () => void;
 }
@@ -55,7 +57,7 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
   const assertStillActive = useAssertStillActive();
 
   return useCallback(
-    async ({ dateString, build, unlock, ...change }) => {
+    async ({ dateString, build, keepTags, unlock, ...change }) => {
       let event: NostrEvent | undefined;
       const fail = () => {
         if (user) failDayChange(user.pubkey, dateString, change.kind, event?.id);
@@ -70,7 +72,7 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
         if (urls.length === 0) throw new NoWriteRelaysError();
 
         const unsigned = await build();
-        event = await signWithTimeout(signer, { ...unsigned, tags: withClientTag(unsigned.tags) });
+        event = await signWithTimeout(signer, keepTags ? unsigned : { ...unsigned, tags: withClientTag(unsigned.tags) });
         // Not if another account became active while signing.
         assertStillActive(pubkey);
         const signed = event;

@@ -13,6 +13,7 @@ import {
   type DayRecord,
   changeToSend,
   isDayRecordStored,
+  mayShowPublic,
   stoppedChange,
 } from '@/lib/dayOutbox';
 
@@ -143,6 +144,7 @@ export const isDeletedElsewhere = ({ other }: DayChange) => other?.kind === 5;
 /** The line for a day another device changed. */
 export function stoppedNotice(dateString: string, change: DayChange): Notice & { button: string } {
   const deleted = isDeletedElsewhere(change);
+  const isPublic = mayShowPublic(change);
   const text = {
     public: deleted
       ? 'We stopped sending your version.'
@@ -150,10 +152,10 @@ export function stoppedNotice(dateString: string, change: DayChange): Notice & {
     private: deleted
       ? 'We stopped sending your private version. An older public version may still be visible.'
       : 'We stopped sending your private version, so a public version may still be visible.',
-    deletion: 'We stopped the deletion, so a public version may still be visible.',
+    deletion: isPublic ? 'We stopped the deletion, so a public version may still be visible.' : 'We stopped the deletion.',
   };
-  // A save whose earlier version wasn't public needs no warning.
-  const saved = change.kind === 'private' && !change.mayBePublic ? 'public' : change.kind;
+  // A private save needs no warning when nothing public may be left.
+  const saved = change.kind === 'private' && !isPublic ? 'public' : change.kind;
   return {
     lead: `${dayName(dateString)} ${deleted ? 'was deleted' : 'changed'} on another device.`,
     text: text[saved],
@@ -167,7 +169,8 @@ export const CHOOSE = {
   save: 'Choose which version to keep. The other one will be replaced.',
   private:
     'Choose which version to keep. It will be saved as private. A public version may still be visible until then, and some relays may keep a copy.',
-  deletion: 'You deleted this day, but it was changed on another device. A public version may still be visible.',
+  deletion: 'You deleted this day, but it was changed on another device.',
+  publicVersion: 'A public version may still be visible.',
   deletedElsewhere:
     'This day was deleted on another device. You can save your version again or leave the day deleted.',
   olderPublic: 'An older public version may still be visible.',
