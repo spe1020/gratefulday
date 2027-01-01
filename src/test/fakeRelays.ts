@@ -34,6 +34,8 @@ export class FakeRelays {
 
   mode = (url: string) => this.modes[url] ?? 'ok';
 
+  private answersReads = (url: string) => ['ok', 'refuses'].includes(this.mode(url));
+
   put(url: string, event: NostrEvent): void {
     const all = this.stored[url] ?? [];
     const deletedAt = Math.max(-1, ...all.filter((e) => e.kind === 5).map((e) => e.created_at));
@@ -70,14 +72,14 @@ export class FakeRelays {
   /** Stands in for the pool. */
   nostr = {
     query: async (filters: NostrFilter[]): Promise<NostrEvent[]> => {
-      const found = this.urls.filter((url) => this.mode(url) === 'ok').flatMap((url) => this.find(url, filters));
+      const found = this.urls.filter(this.answersReads).flatMap((url) => this.find(url, filters));
       return [...new Map(found.map((e) => [e.id, e])).values()];
     },
     req: async function* (this: FakeRelays, filters: NostrFilter[], opts?: { relays?: string[] }) {
       const url = opts!.relays![0];
       this.reads.push(url);
       await this.onRead?.(url);
-      if (this.mode(url) !== 'ok' && this.mode(url) !== 'refuses') throw new Error('no answer');
+      if (!this.answersReads(url)) throw new Error('no answer');
       for (const event of this.find(url, filters)) yield ['EVENT', 's', event] as ['EVENT', string, NostrEvent];
       yield ['EOSE', 's'] as ['EOSE', string];
     }.bind(this),
