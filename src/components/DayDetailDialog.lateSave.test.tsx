@@ -78,6 +78,7 @@ vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
 import { resetDayLocks } from '@/lib/dayLock';
+import { addEntryTombstone } from '@/lib/entryTombstones';
 import { SignerTimeoutError } from '@/hooks/useNostrPublish';
 import { forgetOtherAccounts, resetDaySaves, startDaySave } from '@/lib/daySaves';
 
@@ -1052,5 +1053,66 @@ describe('a save started before midnight, with the page left and reopened after 
     await act(async () => {});
     expectReadOnly();
     expect(screen.getByText(/no reflection was recorded/i)).toBeVisible();
+  });
+});
+
+describe('a saved day, when its window closes, never brings back old or deleted text', () => {
+  /** A new day, saved, with its window still open. */
+  const saveNew = async () => {
+    open();
+    await write('my words');
+    await press(/save entry/i);
+    await toasted(/reflection saved/i);
+  };
+  /** The calendar page lets go of a day once its window has closed. */
+  const reopened = async () => {
+    openOther(NEXT);
+    openOther(DAY);
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20))); // until it's on screen
+    return onScreen();
+  };
+  const readAgain = () => act(() => client.invalidateQueries({ queryKey: ['gratitude-entry', ME, D] }));
+
+  it('normally it is what the day shows, without reading it again', async () => {
+    await saveNew();
+    const read = vi.spyOn(nostr, 'query');
+    expect(await reopened()).toEqual(['my words']);
+    expect(read.mock.calls.filter(([[{ '#d': days }]]) => days?.includes(D))).toEqual([]);
+  });
+
+  it('not after the day was deleted in another tab', async () => {
+    await saveNew();
+    addEntryTombstone(ME, D, NOW + 10);
+    expect(await reopened()).toEqual(['[]']);
+  });
+
+  it.each([['newer', NOW + 60], ['just as new', NOW]])('not over a version that is %s', async (_age, date) => {
+    await saveNew();
+    stored = [];
+    await savedElsewhere(entry('phone', date, 'from the phone'));
+    expect(await reopened()).toEqual(['from the phone']);
+  });
+
+  it('not after another read found the day empty', async () => {
+    await saveNew();
+    stored = [];
+    await readAgain();
+    expect(await reopened()).toEqual(['[]']);
+  });
+
+  it('and then the day is read once more when it opens', async () => {
+    await saveNew();
+    stored = [];
+    await readAgain();
+    stored = [entry('phone', NOW + 60, 'from the phone')];
+    expect(await reopened()).toContain('from the phone');
+  });
+
+  it('nor instead of reading a day that changed on another device', async () => {
+    await saveNew();
+    stored.push(entry('phone', NOW + 60, 'from the phone'));
+    await press(/save entry/i);
+    await toasted(/changed on another device/i);
+    expect(await reopened()).toEqual(['from the phone']);
   });
 });
