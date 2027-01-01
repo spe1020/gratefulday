@@ -1,5 +1,10 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
+import { localRelaysOnly } from './localRelaysOnly';
+
+if (typeof WebSocket !== 'undefined') {
+  globalThis.WebSocket = localRelaysOnly(WebSocket);
+}
 
 // Browser mocks only apply in the jsdom environment; files that opt into
 // `@vitest-environment node` (e.g. crypto tests) have no window to patch.
