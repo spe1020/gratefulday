@@ -134,7 +134,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'log').mockImplementation(() => {});
-  vi.spyOn(Date, 'now').mockReturnValue(NOW * 1000);
+  // The whole clock, not only Date.now(): what the page says depends on the year.
+  vi.useFakeTimers({ toFake: ['Date'], now: NOW * 1000 });
   stored = [];
   sent.length = 0;
   deadRelays.clear();
@@ -143,6 +144,7 @@ beforeEach(() => {
   client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } });
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -788,15 +790,31 @@ describe('a save that fails after its window closed', () => {
     expect(sent).toEqual([]);
   });
 
-  it("doesn't say to reopen a day from last year, which the calendar no longer lists", async () => {
+  it("doesn't say to reopen a day from last year without an entry, which the calendar doesn't list", async () => {
+    client.setQueryData(['gratitude-entries', ME], [entry('other', NOW - 1000, 'another day', '2026-06-12')]);
     open();
     await write('one');
     const signer = await startSave();
     close();
-    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-01T00:01:00') });
+    vi.setSystemTime(new Date('2027-01-01T00:01:00'));
     await signer.fail();
-    vi.useRealTimers();
     expect(lastToast().description).toBe("Your signer did not respond. It's only on this page for now.");
+  });
+
+  it('says to reopen a day from last year that has an entry, which the calendar still lists', async () => {
+    stored = [entry('base', NOW - 1000)];
+    client.setQueryData(['gratitude-entries', ME], stored);
+    open();
+    await edit('my words');
+    const signer = await startSave();
+    close();
+    vi.setSystemTime(new Date('2027-01-01T00:01:00'));
+    await signer.fail();
+    expect(lastToast().description).toBe(
+      "Your signer did not respond. It's only on this page for now. Reopen that day and save again before you reload or close this page."
+    );
+    reopen();
+    expect(editors()).toEqual(['my words']);
   });
 
   it('deleting the day drops the text too', async () => {

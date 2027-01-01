@@ -99,6 +99,20 @@ export function isFuture(date: Date): boolean {
   return checkDate > today;
 }
 
+function toDayInfo(date: Date): DayInfo {
+  const todayCheck = isToday(date);
+  const futureCheck = isFuture(date);
+  return {
+    dayOfYear: getDayOfYear(date),
+    date,
+    dateString: formatDateString(date),
+    isToday: todayCheck,
+    isFuture: futureCheck,
+    isPast: !todayCheck && !futureCheck,
+    isUnlocked: !futureCheck, // Unlocked if today or past
+  };
+}
+
 /**
  * Get all days in the current year with metadata
  */
@@ -107,24 +121,24 @@ export function getAllDaysInYear(year: number): DayInfo[] {
   const days: DayInfo[] = [];
 
   for (let dayOfYear = 1; dayOfYear <= totalDays; dayOfYear++) {
-    const date = getDateFromDayOfYear(year, dayOfYear);
-    const dateString = formatDateString(date);
-    const todayCheck = isToday(date);
-    const futureCheck = isFuture(date);
-    const pastCheck = !todayCheck && !futureCheck;
-
-    days.push({
-      dayOfYear,
-      date,
-      dateString,
-      isToday: todayCheck,
-      isFuture: futureCheck,
-      isPast: pastCheck,
-      isUnlocked: !futureCheck, // Unlocked if today or past
-    });
+    days.push(toDayInfo(getDateFromDayOfYear(year, dayOfYear)));
   }
 
   return days;
+}
+
+/**
+ * The days before `year` among these `YYYY-MM-DD` dates, oldest first. Dates
+ * that don't exist are left out.
+ */
+export function getDaysBeforeYear(dateStrings: Iterable<string>, year: number): DayInfo[] {
+  return [...new Set(dateStrings)]
+    .filter((dateString) => isValidDateString(dateString) && Number(dateString.slice(0, 4)) < year)
+    .sort()
+    .map((dateString) => {
+      const [y, m, d] = dateString.split('-').map(Number);
+      return toDayInfo(new Date(y, m - 1, d));
+    });
 }
 
 /**
