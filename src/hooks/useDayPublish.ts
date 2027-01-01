@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import type { NostrEvent } from '@nostrify/nostrify';
 
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { signWithTimeout } from '@/hooks/useNostrPublish';
+import { signWithTimeout, withClientTag } from '@/hooks/useNostrPublish';
 import { useAssertStillActive, useRelayListGate } from '@/hooks/useRelayListGate';
 import { trackDaySend } from '@/lib/dayLock';
 import {
@@ -69,7 +69,8 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
         const urls = writeRelayUrls(list);
         if (urls.length === 0) throw new NoWriteRelaysError();
 
-        event = await signWithTimeout(signer, await build());
+        const unsigned = await build();
+        event = await signWithTimeout(signer, { ...unsigned, tags: withClientTag(unsigned.tags) });
         // Not if another account became active while signing.
         assertStillActive(pubkey);
         const signed = event;
@@ -104,6 +105,8 @@ export function useDayPublish(): (input: DayPublishInput) => Promise<PublishedDa
         });
       } catch (error) {
         fail();
+        // Also in production: the reason is recorded nowhere else.
+        console.error('Failed to publish a day:', error, ...(error instanceof AggregateError ? error.errors : []));
         throw error;
       }
     },

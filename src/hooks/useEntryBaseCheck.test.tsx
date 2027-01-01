@@ -17,6 +17,7 @@ vi.mock('@/lib/relayQuery', async (importOriginal) => {
 
 import { useEntryBaseCheck } from './useEntryBaseCheck';
 import { IncompleteRelayReadError } from '@/lib/relayQuery';
+import { addDayChange, getDayRecord, resetDayOutbox, stopDayChange } from '@/lib/dayOutbox';
 import { addEntryTombstone, entryAddress } from '@/lib/entryTombstones';
 import { RelayListContext, type RelayListContextType } from '@/contexts/RelayListContext';
 import type { ReactNode } from 'react';
@@ -40,7 +41,8 @@ function check() {
 
 beforeEach(() => {
   queryForWrite.mockReset();
-  localStorage.removeItem('gratefulday:deleted-entries:v1');
+  localStorage.clear();
+  resetDayOutbox();
 });
 
 describe('useEntryBaseCheck', () => {
@@ -134,5 +136,47 @@ describe('useEntryBaseCheck — per-account relays', () => {
     expect(await run).toMatchObject({ status: 'ok' });
     expect(relayList.waitForRelayList).toHaveBeenCalledWith(ME, expect.any(AbortSignal));
     expect(queryForWrite.mock.calls[0][1]).toEqual(['wss://own']);
+  });
+});
+
+describe('useEntryBaseCheck, with a change of the day still waiting', () => {
+  const base = { id: 'base', created_at: 100 };
+  const mine = { id: 'mine', created_at: 200 };
+  const wait = (event: NostrEvent = entry('mine', 200), kind: 'public' | 'deletion' = 'public') =>
+    addDayChange(ME, D, { event, kind, base, known: ['base'], basePublic: true });
+  const states = () => getDayRecord(ME, D)!.changes.map(({ state }) => state);
+
+  it('counts it even if no relay that answered has it', async () => {
+    wait();
+    queryForWrite.mockResolvedValue([entry('base', 100)]);
+    expect(await check()(ME, D, mine)).toMatchObject({ status: 'ok', newestAt: 200 });
+    expect(await check()(ME, D, base)).toMatchObject({ status: 'conflict' });
+  });
+
+  it('counts a waiting deletion: a new save is dated after it', async () => {
+    wait(deletion(200), 'deletion');
+    queryForWrite.mockResolvedValue([entry('base', 100)]);
+    expect(await check()(ME, D, null)).toMatchObject({ status: 'ok', newestAt: 200, deletedAt: 200 });
+  });
+
+  it('stops it, and says so, when it was made without seeing another device', async () => {
+    wait();
+    queryForWrite.mockResolvedValue([entry('theirs', 150)]);
+    expect(await check()(ME, D, mine)).toMatchObject({ status: 'conflict' });
+    expect(states()).toEqual(['stopped']);
+  });
+
+  it('a stopped day stays in conflict until the person chooses', async () => {
+    wait();
+    stopDayChange(ME, D, 'mine', entry('theirs', 150));
+    queryForWrite.mockResolvedValue([entry('theirs', 150), entry('mine', 200)]);
+    const theirs = { id: 'theirs', created_at: 150 };
+    for (const from of [base, mine, theirs]) {
+      expect(await check()(ME, D, from)).toMatchObject({ status: 'conflict' });
+    }
+    expect(await check()(ME, D, theirs, 'mine')).toMatchObject({ status: 'ok', newestAt: 200 });
+    expect(await check()(ME, D, theirs, 'another')).toMatchObject({ status: 'conflict' });
+    queryForWrite.mockResolvedValue([entry('newest', 300)]);
+    expect(await check()(ME, D, theirs, 'mine')).toMatchObject({ status: 'conflict' });
   });
 });

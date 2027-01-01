@@ -39,6 +39,12 @@ export async function signWithTimeout(
   }
 }
 
+/** Every event this site publishes names it, unless it already names a client. */
+export function withClientTag(tags: string[][]): string[][] {
+  const isNamed = location.protocol !== "https:" || tags.some(([name]) => name === "client");
+  return isNamed ? tags : [...tags, ["client", location.hostname]];
+}
+
 export function useNostrPublish(): UseMutationResult<NostrEvent> {
   const { nostr } = useNostr();
   const { user } = useCurrentUser();
@@ -52,17 +58,10 @@ export function useNostrPublish(): UseMutationResult<NostrEvent> {
         // until then the relays in effect may not be the ones it chose.
         const relayList = await waitForRelayList(user.pubkey);
 
-        const tags = t.tags ?? [];
-
-        // Add the client tag if it doesn't exist
-        if (location.protocol === "https:" && !tags.some(([name]) => name === "client")) {
-          tags.push(["client", location.hostname]);
-        }
-
         const event = await signWithTimeout(user.signer, {
           kind: t.kind,
           content: t.content ?? "",
-          tags,
+          tags: withClientTag(t.tags ?? []),
           created_at: t.created_at ?? Math.floor(Date.now() / 1000),
         });
 
