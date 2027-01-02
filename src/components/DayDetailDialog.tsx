@@ -833,8 +833,14 @@ export function DayDetailDialog({ day, open, onOpenChange, focusWisdom = false }
               "It's only on this page for now.",
               'Reopen that day and save again before you reload or close this page.',
             ];
-      // The calendar only lists this year, so after New Year the day is gone.
-      const canReopen = day.date.getFullYear() === new Date().getFullYear();
+      // The calendar lists every day of this year, but only the days with an
+      // entry of earlier ones. So after New Year, a new day that wasn't saved
+      // is gone from it.
+      const canReopen =
+        day.date.getFullYear() === new Date().getFullYear() ||
+        !!queryClient
+          .getQueryData<NostrEvent[]>(['gratitude-entries', user?.pubkey])
+          ?.some((entry) => entry.tags.some(([name, value]) => name === 'd' && value === day.dateString));
       toast({
         title: lateTitle,
         description: [cause, comesBack && where, comesBack && canReopen && next].filter(Boolean).join(' '),

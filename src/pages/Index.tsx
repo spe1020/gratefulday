@@ -11,6 +11,7 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useGratitudeEntries } from '@/hooks/useGratitudeEntries';
 import {
   getAllDaysInYear,
+  getDaysBeforeYear,
 } from '@/lib/gratitudeUtils';
 import { Logo } from '@/components/Logo';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -65,9 +66,6 @@ export default function Index() {
     setSearchParams({ tab });
   };
 
-  // Get all days in the current year
-  const allDays = useMemo(() => getAllDaysInYear(currentYear), [currentYear]);
-
   // Create a map of dates with entries for quick lookup
   const entriesByDate = useMemo(() => {
     const map = new Map<string, boolean>();
@@ -81,6 +79,12 @@ export default function Index() {
     }
     return map;
   }, [gratitudeEntries]);
+
+  // Every day of this year, after the days of earlier years that have an entry
+  const allDays = useMemo(
+    () => [...getDaysBeforeYear(entriesByDate.keys(), currentYear), ...getAllDaysInYear(currentYear)],
+    [entriesByDate, currentYear]
+  );
 
   return (
     <Tabs value={activeTab} onValueChange={handleTabChange}>

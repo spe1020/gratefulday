@@ -13,6 +13,7 @@ interface PastDaysListProps {
 export function PastDaysList({ days, entriesByDate, onDayClick }: PastDaysListProps) {
   // Filter to only past days (not today, not future)
   const pastDays = days.filter((day) => day.isPast);
+  const currentYear = new Date().getFullYear();
 
   return (
     <>
@@ -42,7 +43,7 @@ export function PastDaysList({ days, entriesByDate, onDayClick }: PastDaysListPr
             
             return (
               <Card
-                key={day.dayOfYear}
+                key={day.dateString}
                 className={cn(
                   'flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 relative overflow-hidden',
                   'border border-border/50 hover:border-amber-300 dark:hover:border-amber-700',
@@ -67,7 +68,12 @@ export function PastDaysList({ days, entriesByDate, onDayClick }: PastDaysListPr
                         {day.date.toLocaleDateString('en-US', { weekday: 'short' })}
                       </p>
                       <p className="text-xs font-medium text-foreground">
-                        {day.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                        {day.date.toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          // Only earlier years need it
+                          year: day.date.getFullYear() === currentYear ? undefined : 'numeric',
+                        })}
                       </p>
                     </div>
                   </div>
