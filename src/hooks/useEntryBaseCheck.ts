@@ -4,6 +4,8 @@ import type { NostrEvent } from '@nostrify/nostrify';
 
 import { useRelayListGate } from '@/hooks/useRelayListGate';
 import { validateGratitudeEntry } from '@/hooks/useGratitudeEntries';
+import { getDayRecord, stopDayChange, stoppedChange, withDayChanges } from '@/lib/dayOutbox';
+import { dayFilters, judgeDayChange } from '@/lib/dayRules';
 import {
   entryAddress,
   getEntryTombstones,
@@ -25,6 +27,10 @@ export interface EntryBaseCheckResult {
    * copies. Pass it to `nextEntryCreatedAt` to date what replaces it.
    */
   newestAt: number | undefined;
+  /** Newest deletion known for the day, if any. */
+  deletedAt: number | undefined;
+  /** Ids of every event read: the save or deletion is made knowing them. */
+  known: string[];
 }
 
 /**
@@ -32,25 +38,39 @@ export interface EntryBaseCheckResult {
  * saving over (or deleting) `base` would lose a version written elsewhere. It
  * throws `IncompleteRelayReadError` when too few relays answered: the caller
  * must treat that as unknown and neither save nor delete.
+ *
+ * Changes of this day that are still being sent count as part of it, even if no
+ * relay that answered has them. If one of them was made without seeing what
+ * another device did, it is stopped here, and that is a conflict too. A day
+ * with a stopped change stays in conflict until the person chooses a version:
+ * `choosing` is the id of the stopped change that `base` was shown beside.
  */
 export function useEntryBaseCheck() {
   const { nostr } = useNostr();
   const waitForRelayList = useRelayListGate();
 
   return useCallback(
-    async (pubkey: string, dateString: string, base: EntryBase | null): Promise<EntryBaseCheckResult> => {
+    async (
+      pubkey: string,
+      dateString: string,
+      base: EntryBase | null,
+      choosing?: string
+    ): Promise<EntryBaseCheckResult> => {
       // Read from this account's own relays: "no newer version" on relays
       // it doesn't use would say nothing.
       const { relays, requiredAnswers } = await waitForRelayList(pubkey);
-      const events = await queryForWrite(
-        nostr,
-        readRelayUrls(relays),
-        [
-          { kinds: [36669], authors: [pubkey], '#d': [dateString], limit: 5 },
-          { kinds: [5], authors: [pubkey], '#a': [entryAddress(pubkey, dateString)], limit: 20 },
-        ],
-        { timeoutMs: BASE_CHECK_TIMEOUT_MS, requiredAnswers }
-      );
+      const read = await queryForWrite(nostr, readRelayUrls(relays), dayFilters(pubkey, dateString), {
+        timeoutMs: BASE_CHECK_TIMEOUT_MS,
+        requiredAnswers,
+      });
+
+      for (const change of getDayRecord(pubkey, dateString)?.changes ?? []) {
+        if (change.state === 'stopped') continue;
+        const verdict = judgeDayChange(change, read, dateString);
+        if (verdict.action === 'stop') stopDayChange(pubkey, dateString, change.event.id, verdict.other);
+      }
+      const record = getDayRecord(pubkey, dateString);
+      const events = withDayChanges(read, record ? [record] : []);
 
       const address = entryAddress(pubkey, dateString);
       const deletedAt = mergeTombstones(
@@ -74,13 +94,22 @@ export function useEntryBaseCheck() {
           null
         );
 
-      const dates = versions.map((e) => e.created_at);
+      // Everything counts here, also what this browser stopped sending or no
+      // longer has the text of: some relay may have it.
+      const dates = [...read, ...events, ...(record?.changes.map((change) => change.event) ?? []), ...(record?.erased ?? [])]
+        .filter((e) => !('pubkey' in e) || e.pubkey === pubkey)
+        .map((e) => e.created_at);
       if (deletedAt !== undefined) dates.push(deletedAt);
       if (base) dates.push(base.created_at);
 
       return {
-        status: hasEntryConflict(base, toEntryBase(latest), deletedAt) ? 'conflict' : 'ok',
+        status:
+          stoppedChange(record)?.event.id !== choosing || hasEntryConflict(base, toEntryBase(latest), deletedAt)
+            ? 'conflict'
+            : 'ok',
         newestAt: dates.length > 0 ? Math.max(...dates) : undefined,
+        deletedAt,
+        known: read.map((e) => e.id),
       };
     },
     [nostr, waitForRelayList]

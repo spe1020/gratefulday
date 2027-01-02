@@ -7,6 +7,7 @@ import { InferSeoMetaPlugin } from '@unhead/addons';
 import { Suspense } from 'react';
 import NostrProvider from '@/components/NostrProvider';
 import { NostrSync } from '@/components/NostrSync';
+import { DaySender } from '@/components/DaySender';
 import { LoginPersistence } from '@/components/LoginPersistence';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -52,6 +53,7 @@ export function App() {
               <NostrProvider>
                 <LoginPersistence />
                 <NostrSync defaultRelays={defaultConfig.relayMetadata} />
+                <DaySender />
                 <NWCProvider>
                   <TooltipProvider>
                     <Toaster />

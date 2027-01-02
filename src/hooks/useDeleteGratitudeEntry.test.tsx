@@ -10,6 +10,7 @@ async function* req() {
   yield ['EOSE', 'sub'] as const;
 }
 vi.mock('@nostrify/react', () => ({ useNostr: () => ({ nostr: { event, req } }) }));
+vi.mock('@/lib/relaySend', () => ({ sendToRelay: () => event() }));
 const ME = 'a'.repeat(64);
 const signEvent = vi.fn(async (t: object) => ({ ...t, id: 'del', pubkey: ME, sig: 'sig' }));
 vi.mock('@/hooks/useCurrentUser', () => ({ useCurrentUser: () => ({ user: { pubkey: ME, signer: { signEvent } } }) }));

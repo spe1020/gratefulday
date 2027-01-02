@@ -3,6 +3,7 @@ import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 import type { DayInfo } from '@/lib/gratitudeUtils';
+import type { DayPublishInput } from '@/hooks/useDayPublish';
 import type { DecryptedEntry } from '@/hooks/useDecryptedEntry';
 import { DAILY_WISDOM } from '@/lib/data/dailyWisdom';
 import { getWisdomHistory, recordWisdomInteraction } from '@/lib/wisdomStore';
@@ -62,6 +63,20 @@ vi.mock('@/hooks/useNostrPublish', () => ({
   }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
+vi.mock('@/hooks/useDayPublish', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useDayPublish')>()),
+  // The day's own publish path; the spy gets its outcome as callbacks.
+  useDayPublish: () => async ({ build, onSigned, claim }: DayPublishInput) => {
+    try {
+      const template = await build();
+      onSigned?.();
+      const event = await new Promise((onSuccess, onError) => publish(template, { onSuccess, onError }));
+      return { event, status: 'confirmed', wasPublic: false };
+    } finally {
+      claim.release();
+    }
+  },
+}));
 const updateAppSettings = vi.fn();
 // These suites are about saving, not visibility (that's
 // DayDetailDialog.visibility.test.tsx): the person has chosen Public before.
@@ -110,6 +125,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDayLocks } from '@/lib/dayLock';
 import { resetDaySaves } from '@/lib/daySaves';
 
 const TODAY: DayInfo = {
@@ -137,7 +153,10 @@ const encryptedEntry: NostrEvent = {
   ],
 };
 
-beforeEach(() => resetDaySaves());
+beforeEach(() => {
+  resetDaySaves();
+  resetDayLocks();
+});
 
 describe('DayDetailDialog — wisdom context', () => {
   const wisdom = DAILY_WISDOM[0];
@@ -806,7 +825,7 @@ describe('DayDetailDialog — base-version check before save', () => {
     expect(checkEntryBase).toHaveBeenCalledWith('pk-self', '2026-06-13', {
       id: 'evt-base',
       created_at: 1_700_000_000,
-    });
+    }, undefined);
     // The check runs before anything is published.
     expect(checkEntryBase.mock.invocationCallOrder[0]).toBeLessThan(
       publish.mock.invocationCallOrder[0]
@@ -820,7 +839,7 @@ describe('DayDetailDialog — base-version check before save', () => {
     fireEvent.change(await screen.findByTestId('editor'), { target: { value: 'first words' } });
     fireEvent.click(screen.getByRole('button', { name: /save entry/i }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
-    expect(checkEntryBase).toHaveBeenCalledWith('pk-self', '2026-06-13', null);
+    expect(checkEntryBase).toHaveBeenCalledWith('pk-self', '2026-06-13', null, undefined);
   });
 
   it('does not save when the day changed elsewhere; keeps the notes and says so', async () => {
@@ -918,7 +937,7 @@ describe('DayDetailDialog — base-version check before save', () => {
     expect(checkEntryBase).toHaveBeenLastCalledWith('pk-self', '2026-06-13', {
       id: 'evt-mine',
       created_at: 1_800_000_000,
-    });
+    }, undefined);
   });
 });
 

@@ -54,6 +54,24 @@ export function addEntryTombstone(pubkey: string, dateString: string, deletedAt:
 }
 
 /**
+ * Undo `addEntryTombstone` for one deletion that didn't go through, back to the
+ * deletion known before it, if any. A later deletion of the day stays.
+ */
+export function restoreEntryTombstone(
+  pubkey: string,
+  dateString: string,
+  deletedAt: number,
+  previous: number | undefined
+): void {
+  const store = readStore();
+  const address = entryAddress(pubkey, dateString);
+  if (store[address] !== deletedAt) return;
+  if (previous === undefined) delete store[address];
+  else store[address] = previous;
+  writeStore(store);
+}
+
+/**
  * Read the tombstone map once. Pass the result to isEntryTombstoned when
  * filtering a batch so localStorage isn't re-parsed per event.
  */

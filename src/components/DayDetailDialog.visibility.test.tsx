@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { NostrEvent } from '@nostrify/nostrify';
+import type { DayPublishInput } from '@/hooks/useDayPublish';
 import type { DayInfo } from '@/lib/gratitudeUtils';
 
 // Who can read a day: what the Public/Private control starts on, what may move
@@ -43,6 +44,20 @@ vi.mock('@/hooks/useNostrPublish', () => ({
   }),
   SignerTimeoutError: class SignerTimeoutError extends Error {},
 }));
+vi.mock('@/hooks/useDayPublish', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useDayPublish')>()),
+  // The day's own publish path; the spy gets its outcome as callbacks.
+  useDayPublish: () => async ({ build, onSigned, claim }: DayPublishInput) => {
+    try {
+      const template = (await build()) as EntryEvent;
+      onSigned?.();
+      const event = await new Promise<NostrEvent>((onSuccess) => saveEntry(template, { onSuccess }));
+      return { event, status: 'confirmed', wasPublic: false };
+    } finally {
+      claim.release();
+    }
+  },
+}));
 vi.mock('@/lib/relayQuery', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/relayQuery')>()),
   queryForWrite: (...args: unknown[]) => queryForWrite(...args),
@@ -71,6 +86,7 @@ vi.mock('./AutocompleteTextarea', () => ({
 vi.mock('./auth/LoginDialog', () => ({ default: () => null }));
 
 import { DayDetailDialog } from './DayDetailDialog';
+import { resetDayLocks } from '@/lib/dayLock';
 import { resetDaySaves } from '@/lib/daySaves';
 import { resetSettingsSync } from '@/lib/settingsSync';
 
@@ -166,6 +182,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   resetSettingsSync();
   resetDaySaves();
+  resetDayLocks();
   client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   user = { pubkey: 'pk', method: 'bunker', signer: makeSigner() };
   entryQuery.mockReturnValue({ data: null });

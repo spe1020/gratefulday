@@ -4,9 +4,10 @@ import { StreakBadge } from './StreakBadge';
 import { GratitudeVine } from './GratitudeVine';
 import { TodayTeachingCard } from './TodayTeachingCard';
 import { PastDaysList } from './PastDaysList';
+import { UnsentDays } from './UnsentDays';
 import { DayDetailDialog } from './DayDetailDialog';
 import type { DayInfo } from '@/lib/gratitudeUtils';
-import { getTotalDaysInYear } from '@/lib/gratitudeUtils';
+import { getDaysBeforeYear, getTotalDaysInYear } from '@/lib/gratitudeUtils';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 interface CalendarViewProps {
@@ -83,6 +84,15 @@ function CalendarContent({ days, entriesByDate }: CalendarViewProps) {
           dayOfYear={today.dayOfYear}
           year={today.date.getFullYear()}
           defaultOpen={true}
+        />
+
+        {/* Days still being sent, or changed on another device */}
+        <UnsentDays
+          onOpenDay={(dateString) => {
+            // Also a day of an earlier year, which the calendar may not list.
+            const [day] = getDaysBeforeYear([dateString], Infinity);
+            if (day) handleOpenDetail(day);
+          }}
         />
 
         {/* Past Days - Quiet, accessible, but visually subdued */}
